@@ -16,9 +16,14 @@ Avoid conventional commit format for issues (no "fix:", "bug:", etc.)
 
 <One line description of the bug.>
 
-## The problem
+## Job it breaks
 
-<What's broken and why it matters to users or contributors.>
+<The one thing the person can no longer do.>
+
+<!--
+Bugs skip the story machinery — the broken job is usually obvious. No
+behavior-change field either: bugs restore behavior, they don't create it.
+-->
 
 ## Expected behavior
 
@@ -28,9 +33,22 @@ Avoid conventional commit format for issues (no "fix:", "bug:", etc.)
 
 <What actually happens (include error messages, logs, screenshots).>
 
+## Fix vs. workaround
+
+- **Fix**: <the proper repair>
+- **Workaround**: <what unblocks the person today, or "none">
+
+<!-- Keeps the cheap option visible next to the expensive one. -->
+
 ## Proposed solution
 
 <How we'll fix it (technical approach if known).>
+
+## Ongoing tax
+
+<none | local | permanent — what must be supported forever once this is fixed.>
+
+<!-- How often people hit this is a `frequency:` label, not a field here. -->
 
 ## Acceptance criteria (testable)
 
@@ -52,64 +70,5 @@ Avoid vanity tests that only verify framework behavior or trivial operations
 
 ## Links
 
-- **User stories**: `US-XXX`
 - **ADRs**: `ADR-XXX`
 - **Related issues**: `#XXX`
-
-## Project fields
-
-<!--
-Set these fields in GitHub's project interface after creating the issue
-Issues start as Backlog and move to Todo after review
-
-Using GitHub CLI to set fields after creating issue:
-
-# Add repository labels (simple, repository-scoped)
-gh issue edit ISSUE_NUM --add-label "type:bug,area:frontend"
-
-# Add to project
-gh issue edit ISSUE_NUM --add-project "Project Name"
-
-# Set project custom fields (requires GraphQL, project-scoped)
-# First, get field and option IDs from your project:
-gh api graphql -f query='query($project: ID!) {
-  node(id: $project) {
-    ... on ProjectV2 {
-      fields(first: 20) {
-        nodes {
-          ... on ProjectV2SingleSelectField { id name options { id name } }
-        }
-      }
-    }
-  }
-}' -F project="PROJECT_ID"
-
-# Then update field values:
-gh api graphql -f query='mutation {
-  updateProjectV2ItemFieldValue(input: {
-    projectId: "PROJECT_ID"
-    itemId: "ITEM_ID"
-    fieldId: "VALUE_FIELD_ID"
-    value: {singleSelectOptionId: "ESSENTIAL_OPTION_ID"}
-  }) { projectV2Item { id } }
-}'
--->
-
-**Project custom fields** (project-scoped, set via UI or GraphQL):
-
-- **Value (impact)**: Essential (must-have, critical to success) | Useful (adds clear benefit but not critical) | Nice-to-have (optional, polish or long-term benefit)
-- **Effort (scope)**: Heavy (large scope, multi-step or cross-cutting) | Moderate (medium scope, single feature/module) | Light (small, contained, quick to complete)
-- **Status**: Backlog (awaiting review/prioritization) | Todo (ready to start) | Doing (actively being worked) | Done (completed and merged)
-- **Relationship**: Parent (larger body of work containing sub-issues) | Child of `#…` (sub-issue of a parent issue) | Standalone (independent issue)
-- **Blocked by**: Notes or links to dependencies preventing progress
-
-**Repository labels** (repository-scoped, set via CLI):
-
-- **Type**: bug | feature | chore | docs
-- **Area**: frontend | backend | api | infra
-- **Labels**: Apply with `gh issue edit NUM --add-label "type:bug,area:frontend"`
-
-**Native GitHub fields**:
-
-- **Parent issue**: Link if this is a sub-issue (use **Add sub-issue** in parent issue)
-- **Assignees**: Assign team members responsible
