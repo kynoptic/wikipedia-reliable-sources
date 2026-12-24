@@ -7,10 +7,9 @@ import json
 from dataclasses import asdict
 from typing import List, Optional
 
-import requests
 import mwparserfromhell
 
-from scripts.common import HEADERS
+from scripts.common import get_json
 from scripts.fetch_perennial_sources import (
     SourceEntry,
     STATUS_MAP,
@@ -40,9 +39,7 @@ def fetch_page(title: str) -> str:
         "rvprop": "content",
         "titles": title,
     }
-    response = requests.get(MEDIAWIKI_API, params=params, timeout=30, headers=HEADERS)
-    response.raise_for_status()
-    data = response.json()
+    data = get_json(MEDIAWIKI_API, params)
     pages = data.get("query", {}).get("pages", {})
     page = next(iter(pages.values()))
     return page.get("revisions", [])[0]["*"] if "revisions" in page else ""
@@ -207,7 +204,9 @@ def save_to_csv(entries: List[SourceEntry], path: str) -> None:
     """Write entries to a CSV file."""
     with open(path, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(
-            fh, fieldnames=["source_name", "reliability_status", "notes"]
+            fh,
+            fieldnames=["source_name", "reliability_status", "notes"],
+            extrasaction="ignore",  # these pages have no "Uses" column
         )
         writer.writeheader()
         for e in entries:

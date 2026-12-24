@@ -17,6 +17,8 @@ def test_fetch_page(monkeypatch: Any) -> None:
         assert headers == HEADERS
 
         class Response:
+            status_code = 200
+
             def raise_for_status(self) -> None:
                 pass
 
