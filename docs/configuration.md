@@ -21,7 +21,7 @@ Maps a rated source to its domains when the upstream "Uses" column is missing or
 | Column | Description |
 |--------|-------------|
 | `source_name` | Name from the rating list. Trailing qualifiers such as `(AA)` can be left off; a full name takes priority over a shortened one. |
-| `domain` | Domain to rate. Leave it blank for a source with no site of its own. |
+| `domain` | Domain to rate. Leave it blank for a source that should get no rule: it has no site of its own, or its old domain now belongs to someone else. |
 | `reason` | Why the override exists. |
 
 ## `data/boost_exceptions.csv`

@@ -723,6 +723,8 @@ def test_build_notes_an_exception_that_no_longer_applies(
 @pytest.mark.parametrize("domain", [
     "sputniknews.com", "sputnikglobe.com", "heritage.org",
     "foxnews.com", "allmovie.com", "catholic-hierarchy.org",
+    "animetric.com", "gamedaily.com", "gamefaqs.gamespot.com", "music-news.com",
+    "musicmight.com", "praise.com", "rockdetector.com",
 ])
 def test_committed_goggles_discard_domains_whose_boost_was_dropped(domain: str) -> None:
     root = Path(__file__).resolve().parents[1]
@@ -730,6 +732,17 @@ def test_committed_goggles_discard_domains_whose_boost_was_dropped(domain: str) 
         text = path.read_text(encoding="utf-8")
         assert f"$discard,site={domain}\n" in text
         assert f"$boost=2,site={domain}\n" not in text
+
+
+@pytest.mark.parametrize("domain", [
+    "boardgamegeek.com", "rpg.net",  # rated unreliable, exempted as useful
+    "activeanime.com", "bassquarterly.de",  # rated reliable, since taken over
+])
+def test_committed_goggles_have_no_rule_for_exempted_domains(domain: str) -> None:
+    """A blank row in ``data/domain_overrides.csv`` keeps a rated site rule-free."""
+    root = Path(__file__).resolve().parents[1]
+    for path in root.glob("*.goggle"):
+        assert f"site={domain}\n" not in path.read_text(encoding="utf-8")
 
 
 def test_find_dead_path_rules_flags_only_paths_under_a_site_wide_discard() -> None:

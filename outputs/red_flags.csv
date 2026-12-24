@@ -1,24 +1,26 @@
 source_name,status,domain,total_citations,fa_citations,ga_citations,distinct_articles
 YouTube,gu,youtube.com,239096,875,7035,119940
-IMDb (Internet Movie Database),gu,imdb.com,79587,111,1076,47538
+IMDb; IMDb (Internet Movie Database); Internet Movie Database (IMDB),gu,imdb.com,79587,111,1076,47538
 X (Twitter),gu,twitter.com,65642,156,1497,35010
 Facebook (Meta),gu,facebook.com,59493,68,739,33378
 Discogs,gu,discogs.com,56545,44,660,29784
-Blogger (blogspot.com),gu,blogspot.com,53029,109,930,41108
+Blogger; Blogger (blogspot.com),gu,blogspot.com,53029,109,930,41108
 WordPress.com,gu,wordpress.com,47017,118,896,38693
-Forbes.com (5 August 2010present); Forbes.com (pre–5 August 2010) and Forbes (print issue); Forbes.com non-staff authored articles,gu,forbes.com,44413,316,1513,30962
+Forbes.com; Forbes.com (5 August 2010present); Forbes.com (pre–5 August 2010) and Forbes (print issue); Forbes.com non-staff authored articles,gu,forbes.com,44413,316,1513,30962
 Amazon,gu,amazon.com,29951,179,1739,19715
 HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post); HuffPost contributors (The Huffington Post),gu,huffingtonpost.com,28706,202,1386,21743
 "AllMovie (2024–present); RhythmOne (AllMusic, AllMovie pre–2024, AllGame, All Media Guide, AllRovi)",gu,allmovie.com,21403,52,345,7798
 "Instagram (IG, Insta, The Gram)",gu,instagram.com,20553,36,355,12518
 Fox News (news excluding politics and science); Fox News (politics and science); Fox News (talk shows),gu,foxnews.com,19853,181,915,14267
 Our Campaigns,gu,ourcampaigns.com,17490,0,71,5693
+Sports Illustrated (June 2019present); Sports Illustrated (pre–June 2019); Sports Illustrated (since 2023 only),gu,si.com,15880,131,1239,11139
 "New York Post (NY Post, New York Evening Post, Page Six) (excluding entertainment); New York Post (NY Post, New York Evening Post, Page Six, Decider) (entertainment)",gu,nypost.com,15237,93,1094,11611
 PR Newswire,gu,prnewswire.com,14254,90,520,11063
 BroadwayWorld,gu,broadwayworld.com,12629,46,435,8620
 CNET (November 2022present); CNET (October 2020October 2022); CNET (pre–October 2020),gu,cnet.com,11690,95,613,7810
 Amazon,gu,amazon.co.uk,11615,110,794,6793
 Metro (UK); Metro (UK) (soap operas),gu,metro.co.uk,10558,61,752,7863
+Bleacher Report,gu,bleacherreport.com,10393,51,728,7286
 Catholic-Hierarchy.org,gu,catholic-hierarchy.org,9766,2,19,6842
 Ancestry.com,gu,ancestry.com,8937,24,146,6893
 Medium,gu,medium.com,8060,24,194,6859
@@ -30,6 +32,7 @@ LinkedIn (LinkedIn Pulse),gu,linkedin.com,7730,1,52,6710
 HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post); HuffPost contributors (The Huffington Post),gu,huffpost.com,7685,61,373,6135
 Scribd,gu,scribd.com,7651,22,202,5825
 GlobalSecurity.org,gu,globalsecurity.org,6451,15,94,4913
+Online World of Wrestling,gu,onlineworldofwrestling.com,6284,1,597,1962
 Daily Express,gu,express.co.uk,6232,39,260,5392
 "International Business Times (IBT, IBTimes)",gu,ibtimes.co.in,6069,56,574,3024
 Wikipedia (including The Signpost),gu,wikipedia.org,6052,1,41,4399
@@ -40,32 +43,41 @@ Who's Who (UK),gu,ukwhoswho.com,4794,25,49,3522
 Mashable (non-sponsored content); Mashable (sponsored content),gu,mashable.com,4557,23,279,3780
 "Anadolu Agency (controversial topics, international politics) (AA); Anadolu Agency (general topics) (AA)",gu,aa.com.tr,4192,3,71,2815
 Sportskeeda,gu,sportskeeda.com,3934,6,150,2743
-"International Business Times (IBT, IBTimes)",gu,ibtimes.com,3911,40,173,3481
+"International Business Times; International Business Times (IBT, IBTimes)",gu,ibtimes.com,3911,40,173,3481
 "History (History Channel, History.com)",gu,history.com,3819,48,139,3223
+Allkpop,gu,allkpop.com,3749,0,17,1462
+Soompi,gu,soompi.com,3547,2,23,1729
 Geni.com,d,geni.com,3463,3,33,2797
 Kickstarter,gu,kickstarter.com,3456,5,67,2223
+45cat,gu,45cat.com,3440,0,27,2315
+Setlist.FM,gu,setlist.fm,3367,9,61,2005
 Jewish Virtual Library (JVL),gu,jewishvirtuallibrary.org,3205,5,59,2366
 Amazon,gu,amazon.de,3015,34,526,2143
 "TASS (ITAR-TASS, Telegraph Agency of the Soviet Union, Information Telegraph Agency of Russia)",gu,tass.ru,3000,6,33,1866
 Reddit,gu,reddit.com,2933,19,103,2254
 LiveJournal,gu,livejournal.com,2536,4,76,1771
+Music Feeds,gu,musicfeeds.com.au,2464,11,93,1616
 "TASS (ITAR-TASS, Telegraph Agency of the Soviet Union, Information Telegraph Agency of Russia)",gu,tass.com,2434,6,36,1325
 "International Business Times (IBT, IBTimes)",gu,ibtimes.co.uk,2348,9,133,2088
 Daily Sabah,gu,dailysabah.com,2339,4,62,1720
-"Encyclopaedia Metallum (Metal Archives, MA)",d,metal-archives.com,2205,1,20,1704
+"Encyclopaedia Metallum (Metal Archives, MA); Encyclopaedia Metallum (The Metal Archives)",d,metal-archives.com,2205,1,20,1704
 Pinkvilla,gu,pinkvilla.com,2154,1,33,1345
 Statista,gu,statista.com,2074,16,35,1638
+Songfacts,gu,songfacts.com,2064,3,69,1887
 Last.fm,d,last.fm,2042,4,27,1877
 Bild,gu,bild.de,1968,2,65,1171
-"Rate Your Music (RYM, Cinemos, Glitchwave, Sonemic)",d,rateyourmusic.com,1955,2,23,1658
+"Rate Your Music; Rate Your Music (RYM, Cinemos, Glitchwave, Sonemic)",d,rateyourmusic.com,1955,2,23,1658
 Daily Kos,gu,dailykos.com,1917,4,16,1579
 Investopedia,gu,investopedia.com,1878,2,4,1448
 Advameg (City-Data),gu,fundinguniverse.com,1849,6,11,1648
 NNDB (Notable Names Database),d,nndb.com,1728,3,23,1149
 Planespotters.net,gu,planespotters.net,1724,7,17,1297
+Tokyo Hive,gu,tokyohive.com,1639,6,12,935
+Wrestling Inc,gu,wrestlinginc.com,1552,2,61,990
 WhoSampled,gu,whosampled.com,1551,0,31,1226
 Answers.com (WikiAnswers),gu,answers.com,1525,4,18,1437
 FilmAffinity,gu,filmaffinity.com,1518,1,10,1081
+RockOnTheNet; Rockpasta,gu,rockonthenet.com,1476,17,120,787
 "Anti-Defamation League (ADL) (Israeli–Palestinian conflict, including related antisemitism); Anti-Defamation League (ADL) (antisemitism, excluding Israel or Zionism); Anti-Defamation League (ADL) (excluding the Israeli–Palestinian conflict and Zionism)",gu,adl.org,1472,4,26,922
 Advameg (City-Data),gu,city-data.com,1454,2,13,1306
 Findmypast,gu,findmypast.co.uk,1437,31,36,871
@@ -74,16 +86,21 @@ Army Recognition,gu,armyrecognition.com,1370,0,3,730
 Simple Flying,d,simpleflying.com,1349,5,62,795
 Tasnim News Agency,d,tasnimnews.com,1347,0,2,987
 Lenta.ru (March 2014present),d,lenta.ru,1335,5,41,981
-Inquisitr,gu,inquisitr.com,1277,15,71,1177
+Inquisitr; Inquistr,gu,inquisitr.com,1277,15,71,1177
 LionhearTV,gu,lionheartv.net,1238,1,6,530
 Sputnik,d,sputniknews.com,1165,0,25,711
 Army Recognition,gu,navyrecognition.com,1164,0,9,643
+PopCrush,gu,popcrush.com,1084,7,186,890
 Gawker,gu,gawker.com,1052,3,50,892
 WikiLeaks,gu,wikileaks.org,1051,3,5,689
+DJBooth,gu,djbooth.net,1051,2,70,877
 Amazon,gu,amazon.fr,1044,12,173,745
+MusicMight,gu,musicmight.com,1043,0,17,340
 Antiwar.com,gu,antiwar.com,971,0,4,171
 The Heritage Foundation (The Daily Signal),d,heritage.org,971,5,24,744
 Amazon,gu,amazon.ca,954,9,127,738
+Jezebel,gu,jezebel.com,926,2,62,856
+Headline Planet,gu,headlineplanet.com,895,5,48,652
 Healthline,d,healthline.com,870,2,11,767
 iNaturalist,gu,inaturalist.org,865,1,4,811
 Far Out,gu,faroutmagazine.co.uk,853,17,81,758
@@ -92,115 +109,250 @@ Acclaimed Music,gu,acclaimedmusic.net,835,43,139,705
 "Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,stackexchange.com,830,2,4,693
 Patheos,gu,patheos.com,810,1,16,694
 Indiegogo,gu,indiegogo.com,796,3,7,664
+OhmyNews,gu,ohmynews.com,765,2,7,660
+Album of the Year,gu,albumoftheyear.org,762,2,22,661
+Cageside Seats,gu,cagesideseats.com,743,0,30,525
 "Joshua Project (Believers in Christ from a Muslim Background: A Global Census, WEC International)",gu,joshuaproject.net,738,0,3,552
-MEAWW (Media Entertainment Arts WorldWide),gu,meaww.com,670,1,24,580
+Tunefind,gu,tunefind.com,699,0,18,511
+FanSided,gu,fansided.com,679,1,27,629
+MEAWW (Media Entertainment Arts WorldWide); Meaww,gu,meaww.com,670,1,24,580
 We Got This Covered,gu,wegotthiscovered.com,632,3,29,542
 Spirit of Metal,gu,spirit-of-metal.com,612,0,2,467
 Wikidata,gu,wikidata.org,590,0,2,462
+K-pop Starz,gu,kpopstarz.com,553,0,8,411
 Amazon,gu,amazon.in,549,3,39,392
 Raw Story,gu,rawstory.com,549,1,9,482
+GameDaily; GameDaily.com (2025 -),gu,gamedaily.com,549,25,129,390
+Music-News,gu,music-news.com,548,5,26,506
 PR Newswire,gu,prnewswire.co.uk,543,5,23,511
 Daily Star (UK),d,dailystar.co.uk,542,0,60,424
 Preprints,gu,biorxiv.org,541,7,21,472
 Distractify,gu,distractify.com,511,2,23,476
+Under the Gun Review,gu,underthegunreview.net,510,0,18,394
 Preprints,gu,arxiv.org,488,5,11,376
 TikTok (Douyin),gu,tiktok.com,488,0,9,381
+That Grape Juice,gu,thatgrapejuice.net,467,4,37,362
 AlterNet,gu,alternet.org,457,1,12,423
+Substream Magazine,gu,substreammagazine.com,449,1,20,383
+Diva Dirt,gu,diva-dirt.com,437,0,20,207
 Flags of the World (FOTW),gu,fotw.info,425,1,6,253
+Wrestling News,gu,wrestling-news.net,423,0,3,276
 Wen Wei Po,d,wenweipo.com,420,1,5,368
+Give Me Sport,gu,givemesport.com,408,2,33,354
 "Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,stackoverflow.com,403,1,2,311
+Perez Hilton,gu,perezhilton.com,400,3,27,352
+Kayfabe Memories,gu,kayfabememories.com,396,0,34,189
 Worldometer (Worldometers),gu,worldometers.info,389,1,1,304
+Koreaboo,gu,koreaboo.com,389,1,6,298
+Prog Archives,gu,progarchives.com,388,0,5,334
+Cryptic Rock,gu,crypticrock.com,384,0,11,365
+Gerweck.net,gu,gerweck.net,383,0,9,199
+Seaoftranquility,gu,seaoftranquility.org,373,0,5,328
+AtariAge.com (website),gu,atariage.com,369,1,45,231
+WrestleZone,gu,wrestlezone.com,367,0,20,271
 DeviantArt,gu,deviantart.com,356,8,33,245
 The Washington Free Beacon (2012–2018); The Washington Free Beacon (2019–present),gu,freebeacon.com,356,1,7,309
+theqoo,gu,theqoo.net,335,0,1,118
+J-pop Asia (defunct),gu,jpopasia.com,319,5,5,276
+Everything2.com,gu,everything2.com,306,1,7,298
 Cracked.com,gu,cracked.com,302,4,14,271
 "International Business Times (IBT, IBTimes)",gu,ibtimes.sg,296,0,11,256
+MetroLyrics,gu,metrolyrics.com,295,1,35,239
 Amazon,gu,amazon.it,289,0,62,247
+Arcade History,gu,arcade-history.com,289,0,4,232
 Benzinga,gu,benzinga.com,277,0,5,260
 "Indymedia (Independent Media Center, IMC)",gu,indymedia.org,276,0,5,238
 Royal Central,d,royalcentral.co.uk,275,2,3,229
+MusicMight,gu,rockdetector.com,262,5,4,190
 An Phoblacht,gu,anphoblacht.com,259,3,4,216
 The EurAsian Times,gu,eurasiantimes.com,255,0,8,197
 Amazon,gu,amazon.es,250,2,54,202
 The Electronic Intifada (EI),gu,electronicintifada.net,249,1,3,193
 Al-Manar (controversial topics); Al-Manar (general topics),gu,almanar.com.lb,238,0,0,168
+PWMania,gu,pwmania.com,231,1,2,170
+Our Culture Mag,gu,ourculturemag.com,228,0,29,204
+TheSportster,gu,thesportster.com,226,0,13,201
+K-Drama Stars,gu,kdramastars.com,225,0,0,188
 Quora,gu,quora.com,220,1,2,201
+Ringside News,gu,ringsidenews.com,209,0,7,171
 Sixth Tone (general topics); Sixth Tone (politics),gu,sixthtone.com,206,0,4,179
+Tistory,gu,tistory.com,205,0,3,179
+The Young Folks,gu,theyoungfolks.com,196,1,18,188
 SourceWatch,gu,sourcewatch.org,192,0,2,147
+Musixmatch,gu,musixmatch.com,191,0,1,149
 "International Business Times (IBT, IBTimes)",gu,ibtimes.com.au,187,1,12,178
+Equipboard,gu,equipboard.com,185,1,4,122
 Amazon,gu,amazon.com.au,184,2,10,136
 Know Your Meme (KYM),gu,knowyourmeme.com,184,2,7,159
 LADbible,gu,ladbible.com,183,1,6,171
+PropertyOfZack.com,gu,propertyofzack.com,183,0,3,141
+Hello K-pop,gu,hellokpop.com,182,0,0,154
 Sputnik,d,voiceofrussia.com,180,1,6,152
 TV Tropes,gu,tvtropes.org,180,1,5,172
 Wikinews,gu,wikinews.org,177,1,3,153
+TotalNtertainment,gu,totalntertainment.com,173,0,5,155
 "Indymedia (Independent Media Center, IMC)",gu,indymedia.org.uk,172,0,8,129
+PM Studio,gu,pmstudio.com,170,0,3,156
+SEScoops,gu,sescoops.com,167,0,5,152
 PanAm Post,gu,panampost.com,166,0,8,120
+Vintage Synth Explorer,gu,vintagesynth.com,166,0,2,124
 Findmypast,gu,findmypast.com,165,0,6,150
+Blogger,gu,blogger.com,164,0,3,145
 "Fandom wikis (Wikia, Wikicities)",gu,gamepedia.com,160,0,1,123
 "Indymedia (Independent Media Center, IMC)",gu,indybay.org,159,0,5,122
-"Fandom wikis (Wikia, Wikicities)",gu,wikia.com,154,0,6,94
-"Fandom wikis (Wikia, Wikicities)",gu,fandom.com,145,1,10,83
+No Clean Singing,gu,nocleansinging.com,158,1,1,134
+Seoul Beats,gu,seoulbeats.com,155,0,2,131
+"Fandom; Fandom wikis (Wikia, Wikicities)",gu,wikia.com,154,0,6,94
+GamePolitics.com,gu,gamepolitics.com,154,1,14,91
+Namuwiki,gu,namu.wiki,154,0,1,111
+Smackdown Hotel,gu,thesmackdownhotel.com,149,0,38,63
+WrestlingNews.co,gu,wrestlingnews.co,146,0,12,135
+"Fandom; Fandom wikis (Wikia, Wikicities)",gu,fandom.com,145,1,10,83
+Daily KPOP News (defunct),gu,dkpopnews.net,143,0,1,123
 The Heritage Foundation (The Daily Signal),d,dailysignal.com,142,1,6,129
 Marquis Who's Who (Who's Who in America),gu,marquiswhoswho.com,140,1,2,135
 The Onion,gu,theonion.com,138,1,9,78
+Grande-rock,gu,grande-rock.com,137,0,0,61
 "CESNUR (Centro Studi sulle Nuove Religioni, Center for Studies on New Religions, Bitter Winter)",gu,cesnur.org,132,0,1,101
 Metro (UK); Metro (UK) (soap operas),gu,metro.news,132,1,4,128
 Al Mayadeen,d,almayadeen.net,131,0,3,117
+ewrestlingnews,gu,ewrestlingnews.com,130,0,5,121
+prowrestling.com,gu,prowrestling.com,129,0,2,121
+Saving Country Music,gu,savingcountrymusic.com,128,0,3,107
+Bossip,gu,bossip.com,126,0,3,113
 Weather2Travel.com,gu,weather2travel.com,125,0,0,90
+The Metal Onslaught,gu,themetalonslaught.com,124,0,0,64
 EurAsia Daily (EADaily),d,eadaily.com,121,0,0,108
+The Honey Pop,gu,thehoneypop.com,121,0,2,91
+Wrestling Headlines / Lords of Pain,gu,wrestlingheadlines.com,120,0,3,107
 "Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,mathoverflow.net,118,0,2,102
+ITR Wrestling,gu,itrwrestling.com,118,0,4,88
 CounterPunch,gu,counterpunch.org,109,0,2,73
+Korea.com,gu,korea.com,108,0,0,97
 Daily Mail (MailOnline),d,dailymail.com,107,0,3,89
 Land Transport Guru,gu,landtransportguru.net,106,0,1,58
+WrestleTalk,gu,wrestletalk.com,105,0,7,95
+Dailian,gu,dailian.co.kr,105,0,1,96
+Josepvinaixa,gu,josepvinaixa.com,97,0,2,91
 Preprints,gu,medrxiv.org,94,0,0,62
 "Indymedia (Independent Media Center, IMC)",gu,indymedia.ie,93,0,1,82
 The Truth About Guns (TTAG),gu,thetruthaboutguns.com,93,0,0,78
+Cultaholic,gu,cultaholic.com,93,0,1,80
+Audiophile Audition,gu,audaud.com,92,1,2,83
+SongMeanings,gu,songmeanings.com,86,0,0,80
+Out Now Magazine,gu,outnowmagazine.com,85,1,3,80
+K-pop Map,gu,kpopmap.com,85,0,0,74
+Musician Guide,gu,musicianguide.com,83,2,1,80
 Venezuelanalysis,gu,venezuelanalysis.com,81,0,1,66
 Correo del Orinoco,gu,correodelorinoco.gob.ve,80,0,0,74
+Epinions,gu,epinions.com,80,1,10,77
 NGO Monitor (Non-governmental Organization Monitor),gu,ngo-monitor.org,79,0,0,56
 Amazon,gu,amazon.cn,78,1,13,66
+Everyeye.it,gu,everyeye.it,78,1,9,75
 Quadrant,gu,quadrant.org.au,76,0,0,59
+Officially K-Music,gu,officiallykmusic.com,75,0,0,67
 112 Ukraine,gu,112.international,74,0,1,61
+MMOsite.com,gu,mmosite.com,74,0,3,59
 GoFundMe (YouCaring),gu,gofundme.com,72,0,2,66
 Consortium News,gu,consortiumnews.com,71,0,1,59
+WikiTree (news site),gu,wikitree.co.kr,71,0,0,65
+Dsogaming.com,gu,dsogaming.com,70,0,5,69
+MyAnimeList (MAL),gu,myanimelist.net,70,0,1,46
+Metalmusicarchives,gu,metalmusicarchives.com,69,0,1,67
+Win.GG,gu,win.gg,68,0,3,61
+Wrestling News Source,gu,wrestlingnewssource.com,66,1,0,58
+Life in Korea,gu,lifeinkorea.com,66,0,0,57
+Kworb,gu,kworb.net,64,0,0,24
+MMOs.com,gu,mmos.com,63,0,2,51
 Advameg (City-Data),gu,company-histories.com,62,0,0,60
 Victims of Communism Memorial Foundation (VOC),gu,victimsofcommunism.org,62,0,4,52
 VGChartz,gu,vgchartz.com,60,0,2,51
+Video Games Blogger,gu,videogamesblogger.com,60,3,6,60
+Korea Star Daily,gu,koreastardaily.com,57,0,0,45
+Board Game Quest,gu,boardgamequest.com,57,0,0,45
+Bnrmetal.com,gu,bnrmetal.com,55,0,0,54
+Rajah.com,gu,rajah.com,55,0,5,47
+Daily DDT,gu,dailyddt.com,54,0,2,49
 Daily Star (UK),d,thestar.ie,53,0,0,49
 "RT (Russia Today, ANO TV-Novosti, Ruptly, Redfish, Maffick)",d,rt.com,50,0,0,6
+ITNWWE.com,gu,itnwwe.com,49,0,0,42
+Angry Video Game Nerd (AVGN),gu,cinemassacre.com,48,0,10,12
+One Hallyu (defunct),gu,onehallyu.com,48,0,0,44
+Korea Exposé,gu,koreaexpose.com,47,0,0,45
+Anime-Planet,gu,anime-planet.com,46,0,5,34
 The Canary,gu,thecanary.co,45,0,0,37
+Songmeaningsandfacts,gu,songmeaningsandfacts.com,44,0,2,42
+Asian Junkie,gu,asianjunkie.com,42,0,0,38
 Journal of Scientific Exploration,d,scientificexploration.org,41,0,1,33
-Daily Mail (MailOnline),d,dailymail.co.uk,40,0,0,17
+The Needle Drop,gu,theneedledrop.com,41,0,3,40
+Daily Mail; Daily Mail (MailOnline),d,dailymail.co.uk,40,0,0,17
 universeguide.com,d,universeguide.com,40,1,0,38
 "Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,superuser.com,39,0,0,35
-WatchMojo,gu,watchmojo.com,38,0,9,33
+WatchMojo; WatchMojo.com,gu,watchmojo.com,38,0,9,33
+Channel Korea (defunct),gu,channel-korea.com,38,0,0,36
 "RT (Russia Today, ANO TV-Novosti, Ruptly, Redfish, Maffick)",d,russiatoday.ru,37,0,1,35
+Meeple Mountain,gu,meeplemountain.com,37,0,2,30
+Metalheadzone,gu,metalheadzone.com,35,2,5,30
+We Are the Pit,gu,wearethepit.com,34,1,1,34
+BodySlam.net,gu,bodyslam.net,33,0,0,33
+Firefox News,gu,firefox.org,33,0,4,31
 "Office of Cuba Broadcasting (Radio y Televisión Martí, RyTM, martinoticias.com)",d,martinoticias.com,32,0,1,32
 Amazon,gu,amazon.com.br,31,0,0,25
 Heat Street,gu,heatst.com,31,0,1,27
+Instiz,gu,instiz.net,31,0,2,29
+Otaku News,gu,otakunews.com,31,0,4,28
 "The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,ntdtv.com,30,0,0,28
+NoDQ,gu,nodq.com,30,0,3,29
+All Wrestling,gu,allwrestling.com,29,0,0,20
+Wrestling Rumors,gu,wrestlingrumors.net,29,0,2,29
+TPWW (The People's Wrestling Website),gu,tpww.net,28,0,3,24
+Egloos,gu,egloos.com,28,0,0,26
+Piero Scaruffi,gu,scaruffi.com,27,0,2,27
+Gaygamer.net,gu,gaygamer.net,26,0,0,22
+PWPIX,gu,pwpix.net,26,0,2,25
+Sankaku Complex,gu,sankakucomplex.com,26,0,0,20
 Tasnim News Agency,d,tn.ai,25,0,0,18
+K-Star Live,gu,kstarlive.com,25,0,0,24
 The Daily Wire,gu,dailywire.com,24,0,0,7
 "Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,askubuntu.com,23,0,0,17
+MMObomb.com,gu,mmobomb.com,23,0,0,22
+Multi-Player Online Gaming Directory,gu,mpogd.com,22,0,6,16
 "The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,visiontimes.com,21,0,0,21
+United K-pop,gu,unitedkpop.com,21,0,0,17
+Zapzee,gu,zapzee.net,21,0,0,21
 "Blaze Media (BlazeTV, Conservative Review, CRTV, TheBlaze)",gu,theblaze.com,20,0,1,6
+Brunch Story,gu,brunch.co.kr,20,0,0,20
 The Debrief,d,thedebrief.org,19,0,0,18
 "The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,secretchina.com,19,0,0,18
 The Skwawkbox,gu,skwawkbox.org,18,0,0,11
+Wrestling-Edge,gu,wrestling-edge.com,18,0,2,18
+K-Profiles,gu,kprofiles.com,18,0,0,17
 Amazon,gu,amazon.com.mx,17,0,1,14
+SOOP,gu,afreecatv.com,17,0,0,6
 GoFundMe (YouCaring),gu,youcaring.com,16,0,0,13
 The Points Guy (TPG),d,thepointsguy.com,16,0,0,15
+Scott Floman,gu,sfloman.com,16,0,3,13
+Japako Music (defunct),gu,japakomusic.com,16,0,1,16
 "Indymedia (Independent Media Center, IMC)",gu,midiaindependente.org,14,0,0,13
 "Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,serverfault.com,14,0,0,14
+KBIZoom,gu,kbizoom.com,14,0,0,12
+Skye Daily (non-political topics); Skye Daily (politics),gu,skyedaily.com,14,0,0,13
 "The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes-romania.com,13,0,0,11
 "Zero Hedge (ZeroHedge, ZH)",d,zerohedge.com,13,0,0,2
+Glitter Magazine,gu,glittermagazine.co,13,0,2,13
 The Cradle,d,thecradle.co,12,0,0,12
 The Daily Caller,d,dailycaller.com,12,0,0,3
 The Dorchester Review,gu,dorchesterreview.ca,12,0,0,6
 Guido Fawkes,gu,order-order.com,12,0,0,3
 "Indymedia (Independent Media Center, IMC)",gu,ucimc.org,12,0,0,11
+News Every Day,gu,newseveryday.com,12,0,1,12
+Baka-Updates Manga,gu,mangaupdates.com,12,0,0,8
+Alternative Vision,gu,alternativevision.co.uk,11,0,1,11
+Audiopinions,gu,audiopinions.net,11,0,0,11
+Cult Following,gu,cultfollowing.co.uk,11,0,0,11
 Change.org,gu,change.org,10,0,0,7
-"The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,thesun.co.uk,10,0,0,4
+"The Sun (UK); The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,thesun.co.uk,10,0,0,4
+DevMaster.net,gu,devmaster.net,10,0,1,10
 "The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.de,9,0,1,9
 "Infowars (NewsWars, Banned.video, National File)",d,nationalfile.com,9,0,0,8
 The New American,gu,thenewamerican.com,9,0,0,4
@@ -209,19 +361,35 @@ CoinDesk,gu,coindesk.com,8,0,0,4
 "Media Research Center (MRC, CNSNews.com, Cybercast News Service, MRCTV, NewsBusters)",gu,mrc.org,8,0,1,3
 "The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,dreamteamfc.com,8,0,0,8
 Urban Dictionary,gu,urbandictionary.com,8,0,0,7
+BBGSite.com,gu,bbgsite.com,8,0,0,7
+CPU Gamer (2404.org PC Gaming),gu,2404.org,8,0,0,8
+The Worship Community,gu,theworshipcommunity.com,8,0,0,6
+Wrestling Attitude,gu,wrestlingattitude.com,8,0,0,7
+Nihon Review,gu,nihonreview.com,8,0,2,8
 "CESNUR (Centro Studi sulle Nuove Religioni, Center for Studies on New Religions, Bitter Winter)",gu,bitterwinter.org,7,0,0,4
 The Federalist,gu,thefederalist.com,7,0,0,3
 "Indymedia (Independent Media Center, IMC)",gu,phillyimc.org,7,0,0,7
 Metal-experience.com,gu,metal-experience.com,7,0,1,7
+Wrestling World (1),gu,wrestlingworld.co,7,0,0,7
+Wrestling World (2),gu,wrestling-world.com,7,0,0,7
+K-pop Fans,gu,kpopfans.net,7,0,0,7
 Best Gore,d,bestgore.com,6,0,0,1
 "The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.ru,6,0,0,6
 "Fandom wikis (Wikia, Wikicities)",gu,wikia.org,6,0,0,5
 Quillette,gu,quillette.com,6,0,0,3
+Rigveda Wiki,gu,rigvedawiki.net,6,0,0,2
+Jedisjeux,gu,jedisjeux.net,6,0,0,6
 "The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epoch-archive.com,5,0,0,5
 "The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.co.kr,5,0,0,5
 Marquis Who's Who (Who's Who in America),gu,whoswhoinamerica.com,5,0,0,5
 "Media Research Center (MRC, CNSNews.com, Cybercast News Service, MRCTV, NewsBusters)",gu,newsbusters.org,5,0,0,1
 RedState,gu,redstate.com,5,0,0,2
+GLITCHED.online / GLITCHED.africa,gu,glitched.online,5,0,0,5
+MMOGChart.com,gu,mmogchart.com,5,0,0,5
+Soundsjustlike.com,gu,soundsjustlike.com,5,0,0,5
+The Wrestling Estate,gu,thewrestlingestate.com,5,0,0,4
+Hallyure (defunct),gu,hallyure.com,5,0,0,5
+Kpop Hit,gu,kpophit.com,5,0,0,4
 Ad Fontes Media,gu,adfontesmedia.com,4,0,0,1
 "The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,trithucvn.net,4,0,0,3
 Examiner.com,gu,examiner.com,4,0,0,4
@@ -230,6 +398,12 @@ HispanTV,d,hispantv.com,4,0,0,1
 MintPress News,d,mintpressnews.com,4,0,0,1
 National Enquirer,d,nationalenquirer.com,4,0,0,1
 "Taki's Magazine (Takimag, Taki's Top Drawer)",d,takimag.com,4,0,0,3
+GamerInfo.net,gu,gamerinfo.net,4,0,2,3
+Bestsellingalbums.org,gu,bestsellingalbums.org,4,0,0,4
+VoxCatch.fr,gu,voxcatch.fr,4,0,0,4
+Kpoppost,gu,kpoppost.com,4,0,0,4
+The Standom,gu,thestandom.com,4,0,0,4
+Zenerate,gu,realzenerate.com,4,0,0,4
 "Blaze Media (BlazeTV, Conservative Review, CRTV, TheBlaze)",gu,conservativereview.com,3,0,0,1
 "China Global Television Network (CGTN, CCTV International)",d,cgtn.com,3,0,0,2
 "The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.se,3,0,0,3
@@ -240,6 +414,10 @@ New Eastern Outlook,d,journal-neo.org,3,0,0,2
 Occupy Democrats (Washington Press),d,washingtonpress.com,3,0,0,3
 The Post Millennial,gu,thepostmillennial.com,3,0,0,2
 "The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,thescottishsun.co.uk,3,0,0,2
+VGReleases.com,gu,vgreleases.com,3,1,0,3
+Australian Wrestling,gu,australianwrestling.org,3,0,0,2
+Wrestling News Plus,gu,wrestlingnewsplus.com,3,0,0,3
+Pennmike,gu,pennmike.com,3,0,0,3
 Amazon,gu,amazon.com.tr,2,0,0,2
 "ANNA News (Abkhazian Network News Agency, Analytical Network News Agency)",d,anna-news.info,2,0,0,1
 CelebrityNetWorth (CNW),gu,celebritynetworth.com,2,0,0,2
@@ -257,6 +435,10 @@ The Unz Review,d,unz.com,2,0,0,2
 VDARE,d,vdare.com,2,0,0,2
 The Western Journal (Western Journalism),gu,westernjournal.com,2,0,0,1
 WorldNetDaily (WND),d,wnd.com,2,0,0,1
+Suikosource.com,gu,suikosource.com,2,0,0,1
+PopCrave,gu,popcrave.com,2,0,0,2
+Ddanzi Ilbo,gu,ddanzi.com,2,0,0,2
+K-popping,gu,kpopping.com,2,0,0,2
 Amazon,gu,amazon.nl,1,0,0,1
 Breitbart News,d,breitbart.com,1,0,0,1
 Daily Mail (MailOnline),d,thisismoney.co.uk,1,0,0,1
@@ -284,3 +466,13 @@ Sputnik,d,sputniknews.in,1,0,0,1
 Swarajya,gu,swarajyamag.com,1,0,0,1
 Voltaire Network,d,voltairenet.org,1,0,1,1
 X (Twitter),gu,x.com,1,0,0,1
+Animetric,gu,animetric.com,1,0,0,1
+Browsergamez.com,gu,browsergamez.com,1,0,0,1
+Soundofmetal.se,gu,soundofmetal.se,1,0,0,1
+TouringData,gu,touringdata.org,1,0,0,1
+WorldOfWrestling.it,gu,worldofwrestling.it,1,0,0,1
+Inki News (defunct),gu,inkinews.com,1,0,0,1
+K-pop Source,gu,kpopsource.com,1,0,0,1
+MyDramaList,d,mydramalist.com,1,0,0,1
+AniList,gu,anilist.co,1,0,0,1
+Anime Maru,gu,animemaru.com,1,0,1,1

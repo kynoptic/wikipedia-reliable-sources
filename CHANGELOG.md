@@ -10,15 +10,12 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
 
 ### Added
 
-- The reliability bridge can now ingest WikiProject source ratings: a bridge
-  run with `--wikiproject` joins `wikiproject_sources.csv` alongside the
-  Perennial Sources list, so domains from the six WikiProject source guides
-  surface as generated `.goggle` rules on the next data regeneration (the
-  committed ranking and goggle files are not yet regenerated)
-- `fetch_wikiproject_sources.py` now covers three more WikiProject pages —
-  Anime and manga/Online reliable sources, Board and table games/Sources,
-  and National Basketball Association/References — so their ratings will
-  surface once the ranking is regenerated
+- Ratings from nine WikiProject source guides now feed the goggles alongside the
+  Perennial Sources list, more than doubling the rated domains. New to the list
+  are Anime and manga, Board and table games, and National Basketball
+  Association
+- BoardGameGeek and RPGnet get no rule: Wikipedia avoids citing them because
+  users write them, but they are useful search results
 - The goggle header's documented page list now matches what the fetch layer
   actually consumes; `WikiProject_Video_games/Search_engine` was removed
   since its bare-URL inclusion/exclusion format does not fit the
@@ -43,6 +40,8 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
   both are now discarded
 - `foxnews.com`, `allmovie.com`, and `catholic-hierarchy.org` are now discarded,
   matching their "generally unreliable" ratings, instead of boosted
+- Seven sites that WikiProjects rate unreliable, including
+  `gamefaqs.gamespot.com`, are now discarded instead of boosted
 - Rated sources whose domain lookup failed were dropped without notice
 - Rules caused by wrong domain guesses are gone, including discards of all of
   `india.com` and `baidu.com`
