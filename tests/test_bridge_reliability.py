@@ -382,7 +382,9 @@ def test_main_joins_wikiproject_only_domain(tmp_path: Any, monkeypatch: Any) -> 
     perennial_path = tmp_path / "perennial.csv"
     perennial_path.write_text("source_name,reliability_status,notes\nNYT,gr,n\n")
     wikiproject_path = tmp_path / "wikiproject.csv"
-    wikiproject_path.write_text("source_name,reliability_status,notes\nIGN,gr,n\n")
+    wikiproject_path.write_text(
+        "source_name,reliability_status,notes,domains,paths\nIGN,gr,n,ign.com,\n"
+    )
     citations_path = tmp_path / "citations.csv"
     citations_path.write_text(
         "domain_url,suffix_url,total_citations,fa_citations,ga_citations,distinct_articles\n"
@@ -392,7 +394,7 @@ def test_main_joins_wikiproject_only_domain(tmp_path: Any, monkeypatch: Any) -> 
     outdir = tmp_path / "outputs"
 
     def fake_resolve_domains(names: list[str]) -> dict[str, set[str]]:
-        return {"NYT": {"nytimes.com"}, "IGN": {"ign.com"}}
+        return {"NYT": {"nytimes.com"}}
 
     monkeypatch.setattr(br, "resolve_domains", fake_resolve_domains)
 
@@ -495,8 +497,8 @@ def test_main_missing_wikiproject_file_degrades_to_perennial_only(
 def test_main_wikiproject_source_with_no_resolvable_domain_is_skipped(
     tmp_path: Any, monkeypatch: Any
 ) -> None:
-    # A WikiProject source Wikidata can't resolve to a domain must be dropped
-    # (same behavior as an unresolved perennial source), not error out.
+    # A WikiProject source whose page gives no domain must be dropped (same
+    # behavior as an unresolved perennial source), not error out.
     perennial_path = tmp_path / "perennial.csv"
     perennial_path.write_text("source_name,reliability_status,notes\nNYT,gr,n\n")
     wikiproject_path = tmp_path / "wikiproject.csv"
@@ -509,7 +511,8 @@ def test_main_wikiproject_source_with_no_resolvable_domain_is_skipped(
     outdir = tmp_path / "outputs"
 
     def fake_resolve_domains(names: list[str]) -> dict[str, set[str]]:
-        return {"NYT": {"nytimes.com"}}  # "Unmapped" absent
+        assert "Unmapped" not in names  # ambiguous names are never guessed
+        return {"NYT": {"nytimes.com"}}
 
     monkeypatch.setattr(br, "resolve_domains", fake_resolve_domains)
 
@@ -539,7 +542,9 @@ def test_wikiproject_only_domain_becomes_generated_base_rule(
     perennial_path = tmp_path / "perennial.csv"
     perennial_path.write_text("source_name,reliability_status,notes\nNYT,gr,n\n")
     wikiproject_path = tmp_path / "wikiproject.csv"
-    wikiproject_path.write_text("source_name,reliability_status,notes\nIGN,gr,n\n")
+    wikiproject_path.write_text(
+        "source_name,reliability_status,notes,domains,paths\nIGN,gr,n,ign.com,\n"
+    )
     citations_path = tmp_path / "citations.csv"
     citations_path.write_text(
         "domain_url,suffix_url,total_citations,fa_citations,ga_citations,distinct_articles\n"
@@ -549,7 +554,7 @@ def test_wikiproject_only_domain_becomes_generated_base_rule(
     outdir = tmp_path / "outputs"
 
     def fake_resolve_domains(names: list[str]) -> dict[str, set[str]]:
-        return {"NYT": {"nytimes.com"}, "IGN": {"ign.com"}}
+        return {"NYT": {"nytimes.com"}}
 
     monkeypatch.setattr(br, "resolve_domains", fake_resolve_domains)
 
@@ -761,3 +766,56 @@ def test_main_prefers_override_then_listed_domain_then_wikidata(
     rows = csv.DictReader((tmp_path / "out" / "reliability_ranking.csv").open())
     assert {r["domain"] for r in rows} == {"hansard.parliament.uk", "time.com", "chorus.fm"}
     assert asked == ["Chorus"]
+
+
+# --- domains listed by WikiProject pages ---------------------------------------
+
+
+def _run_with_wikiproject(
+    tmp_path: Path, monkeypatch: Any, perennial: str, wikiproject: str
+) -> tuple[dict[str, str], list[str], list[str]]:
+    """Run the bridge; return ``({domain: status}, looked-up names, unresolved names)``."""
+    header = "source_name,reliability_status,notes,domains,paths\n"
+    args = _write_bridge_inputs(tmp_path, "")
+    (tmp_path / "perennial.csv").write_text(header + perennial, encoding="utf-8")
+    (tmp_path / "wikiproject.csv").write_text(header + wikiproject, encoding="utf-8")
+    args[args.index("--wikiproject") + 1] = str(tmp_path / "wikiproject.csv")
+    looked_up: list[str] = []
+
+    def fake_resolve_domains(names: list[str]) -> dict[str, set[str]]:
+        looked_up.extend(names)
+        return {}
+
+    monkeypatch.setattr(br, "resolve_domains", fake_resolve_domains)
+    assert br.main(args) == 0
+    with (tmp_path / "out" / "reliability_ranking.csv").open(encoding="utf-8") as f:
+        ranking = {row["domain"]: row["status"] for row in csv.DictReader(f)}
+    with (tmp_path / "out" / "unresolved_sources.csv").open(encoding="utf-8") as f:
+        unresolved = [row["source_name"] for row in csv.DictReader(f)]
+    return ranking, looked_up, unresolved
+
+
+def test_should_use_wikiproject_domains_and_never_guess_from_the_name(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    ranking, looked_up, unresolved = _run_with_wikiproject(
+        tmp_path,
+        monkeypatch,
+        "Zee News,gu,n,,\n",
+        "Decibel,gr,n,decibelmagazine.com,\nClash,gu,n,,\nOrchestra,gr,n,,orchestra-magazine.com/x\n",
+    )
+    assert ranking == {"decibelmagazine.com": "gr"}  # a section path rates no whole site
+    assert looked_up == ["Zee News"]
+    assert unresolved == ["Clash", "Zee News"]
+
+
+def test_should_prefer_perennial_domains_when_both_lists_name_a_source(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    ranking, _, _ = _run_with_wikiproject(
+        tmp_path,
+        monkeypatch,
+        "TechCrunch,nc,n,techcrunch.com,\nIGN,gr,n,,\n",
+        "TechCrunch,gr,n,tc.example.com,\nIGN,gr,n,ign.com,\n",
+    )
+    assert ranking == {"techcrunch.com": "nc", "ign.com": "gr"}

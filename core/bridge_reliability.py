@@ -2,7 +2,8 @@
 
 Ratings are keyed by source name; the citation tables by domain. Each source's
 domains come from the first of these that has an answer: the hand-curated
-override file, the Perennial Sources table's own "Uses" column, then Wikidata's
+override file, the Perennial Sources table's own "Uses" column, the website a
+WikiProject page links, then (for Perennial Sources names only) Wikidata's
 official-website property (P856). The result is joined against a per-domain
 citation table to surface:
 
@@ -81,7 +82,7 @@ def load_listed_domains(path: Path) -> dict[str, set[str]]:
 
     A source whose only listed values are paths maps to an empty set: its rating
     covers one section, so there is no whole site to rate. A source with neither
-    is omitted and left to Wikidata.
+    is omitted, leaving it to the caller's next way of finding a domain.
     """
     out: dict[str, set[str]] = {}
     with path.open(newline="", encoding="utf-8") as f:
@@ -541,14 +542,20 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     reliability = load_reliability(args.perennial)
+    # Only these names may be looked up on Wikidata. WikiProject pages use short
+    # names ("Clash", "Google") that match unrelated articles or a parent site.
+    lookup_names = set(reliability)
+    upstream = load_listed_domains(args.perennial)
     if args.wikiproject.exists():
         reliability = merge_reliability(reliability, load_reliability(args.wikiproject))
+        upstream = {**load_listed_domains(args.wikiproject), **upstream}
     else:
         print(f"Skipping WikiProject ratings: {args.wikiproject} not found")
     names = list(reliability)
     overrides = load_overrides(args.overrides)
-    listed = apply_overrides(names, load_listed_domains(args.perennial), overrides)
-    name_domains = {**resolve_domains([n for n in names if n not in listed]), **listed}
+    listed = apply_overrides(names, upstream, overrides)
+    guessed = resolve_domains([n for n in names if n in lookup_names and n not in listed])
+    name_domains = {**guessed, **listed}
     unresolved = unresolved_sources(reliability, name_domains)
     citations = load_domain_citations(args.citations)
     matched = collapse_by_domain(
