@@ -24,7 +24,7 @@ class Reply:
         return self._data
 
 
-def test_fetchers_retry_when_rate_limited(monkeypatch: Any) -> None:
+def test_should_retry_when_rate_limited(monkeypatch: Any) -> None:
     page = {"query": {"pages": {"1": {"revisions": [{"*": "text"}]}}}}
     replies = iter([Reply(429), Reply(503), Reply(200, page)])
     slept: list[float] = []

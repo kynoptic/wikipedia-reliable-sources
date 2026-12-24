@@ -69,7 +69,7 @@ _ROW = """class="s-d" id="Sputnik"
 | {{WP:RSPUSES|www.sputniknews.com|TV.com|sputniknews.com|google.com/maps|cmhansrd|aa.com.tr/en/}}"""
 
 
-def test_parse_row_reads_the_uses_column() -> None:
+def test_should_read_domains_when_row_has_a_uses_column() -> None:
     # Whole-site entries only: a path names one section, and rating the whole
     # domain by it would overreach. Values that are not hostnames are dropped.
     entry = parse_row(_ROW)
@@ -77,13 +77,13 @@ def test_parse_row_reads_the_uses_column() -> None:
     assert entry.paths == ["google.com/maps", "aa.com.tr/en"]
 
 
-def test_parse_row_without_a_uses_column_has_no_domains() -> None:
+def test_should_have_no_domains_when_row_lacks_a_uses_column() -> None:
     entry = parse_row(_ROW.rsplit("\n", 1)[0])
     assert entry.domains == []
     assert entry.paths == []
 
 
-def test_save_to_csv_joins_domains_with_spaces(tmp_path: Path) -> None:
+def test_should_join_domains_with_spaces_when_saving_csv(tmp_path: Path) -> None:
     out = tmp_path / "p.csv"
     save_to_csv([parse_row(_ROW)], str(out))
     row = next(csv.DictReader(out.open(encoding="utf-8")))

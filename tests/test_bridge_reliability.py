@@ -604,7 +604,7 @@ def _write_bridge_inputs(tmp_path: Path, perennial: str, overrides: str | None =
     ]
 
 
-def test_should_strip_every_trailing_qualifier() -> None:
+def test_should_strip_every_qualifier_when_name_has_several() -> None:
     assert br._strip_qualifier("Anadolu Agency (general topics) (AA)") == "Anadolu Agency"
 
 
@@ -623,7 +623,7 @@ def test_should_keep_every_name_when_titles_redirect_to_one_article(monkeypatch:
     }
 
 
-def test_load_overrides_groups_domains_and_keeps_explicit_blanks(tmp_path: Path) -> None:
+def test_should_group_domains_and_keep_blanks_when_loading_overrides(tmp_path: Path) -> None:
     path = tmp_path / "o.csv"
     path.write_text(
         "source_name,domain,reason\n"
@@ -637,11 +637,11 @@ def test_load_overrides_groups_domains_and_keeps_explicit_blanks(tmp_path: Path)
     }
 
 
-def test_load_overrides_missing_file_is_empty(tmp_path: Path) -> None:
+def test_should_load_no_overrides_when_file_is_missing(tmp_path: Path) -> None:
     assert br.load_overrides(tmp_path / "absent.csv") == {}
 
 
-def test_override_matches_full_name_before_qualifier_stripped_name() -> None:
+def test_should_match_full_name_first_when_stripped_name_also_has_override() -> None:
     overrides = {
         "The Heritage Foundation (The Daily Signal)": {"dailysignal.com"},
         "The Heritage Foundation": {"heritage.org"},
@@ -661,14 +661,14 @@ def test_override_matches_full_name_before_qualifier_stripped_name() -> None:
     }
 
 
-def test_override_wins_when_wikidata_also_resolves() -> None:
+def test_should_use_override_when_wikidata_also_resolves() -> None:
     # A hand-resolved domain that later gains a Wikidata resolution stays put.
     assert br.apply_overrides(
         ["Last.fm"], {"Last.fm": {"wrong.example"}}, {"Last.fm": {"last.fm"}}
     ) == {"Last.fm": {"last.fm"}}
 
 
-def test_main_keeps_hand_resolved_domain_when_wikidata_fails(
+def test_should_keep_hand_resolved_domain_when_wikidata_fails(
     tmp_path: Path, monkeypatch: Any
 ) -> None:
     monkeypatch.setattr(br, "resolve_domains", lambda names: {})
@@ -680,7 +680,7 @@ def test_main_keeps_hand_resolved_domain_when_wikidata_fails(
     ]
 
 
-def test_main_does_not_query_wikidata_for_overridden_names(
+def test_should_not_query_wikidata_when_name_is_overridden(
     tmp_path: Path, monkeypatch: Any
 ) -> None:
     asked: list[str] = []
@@ -690,7 +690,7 @@ def test_main_does_not_query_wikidata_for_overridden_names(
     assert asked == ["NYT"]
 
 
-def test_main_reports_unresolved_sources_most_cautious_first(
+def test_should_report_most_cautious_first_when_sources_are_unresolved(
     tmp_path: Path, monkeypatch: Any, capsys: Any
 ) -> None:
     monkeypatch.setattr(br, "resolve_domains", lambda names: {})
@@ -704,7 +704,7 @@ def test_main_reports_unresolved_sources_most_cautious_first(
     assert "2 unresolved (1 unreliable or deprecated)" in capsys.readouterr().out
 
 
-def test_bridge_gives_each_listed_domain_its_own_row() -> None:
+def test_should_give_each_domain_its_own_row_when_upstream_lists_several() -> None:
     # Wikidata variants still collapse onto the most-cited one; explicitly
     # listed domains are deliberate, so each must reach the goggle.
     citations = {
@@ -725,7 +725,7 @@ def test_bridge_gives_each_listed_domain_its_own_row() -> None:
     ]
 
 
-def test_load_listed_domains_reads_the_upstream_columns(tmp_path: Path) -> None:
+def test_should_load_listed_domains_when_csv_has_the_columns(tmp_path: Path) -> None:
     path = tmp_path / "p.csv"
     path.write_text(
         "source_name,reliability_status,notes,domains,paths\n"
@@ -741,13 +741,13 @@ def test_load_listed_domains_reads_the_upstream_columns(tmp_path: Path) -> None:
     }
 
 
-def test_load_listed_domains_tolerates_a_csv_without_the_columns(tmp_path: Path) -> None:
+def test_should_load_no_domains_when_csv_lacks_the_columns(tmp_path: Path) -> None:
     path = tmp_path / "p.csv"
     path.write_text("source_name,reliability_status,notes\nNYT,gr,n\n")
     assert br.load_listed_domains(path) == {}
 
 
-def test_main_prefers_override_then_listed_domain_then_wikidata(
+def test_should_prefer_override_then_listed_domain_when_sources_disagree(
     tmp_path: Path, monkeypatch: Any
 ) -> None:
     asked: list[str] = []
@@ -795,7 +795,7 @@ def _run_with_wikiproject(
     return ranking, looked_up, unresolved
 
 
-def test_should_use_wikiproject_domains_and_never_guess_from_the_name(
+def test_should_not_guess_from_the_name_when_wikiproject_lists_no_domain(
     tmp_path: Path, monkeypatch: Any
 ) -> None:
     ranking, looked_up, unresolved = _run_with_wikiproject(

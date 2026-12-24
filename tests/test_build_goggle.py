@@ -488,7 +488,7 @@ def test_safe_add_excludes_domain_already_rated() -> None:
     assert proposals == []
 
 
-def test_safe_add_excludes_domain_with_rated_subdomain() -> None:
+def test_should_not_propose_safe_add_when_a_subdomain_is_rated() -> None:
     """Parent-domain evidence may belong to the subdomain that is rated."""
     citations = {"umbrella.com": _citations(fa=DEFAULT_SAFE_ADD_FA_THRESHOLD)}
     proposals = safe_add_candidates(
@@ -675,7 +675,7 @@ def _guard_args(tmp_path: Path, overlay: str, exceptions: str | None = None) -> 
     ]
 
 
-def test_find_unreviewed_boosts_flags_only_plain_boosts_of_unreliable_domains() -> None:
+def test_should_flag_only_plain_boosts_when_domain_is_unreliable() -> None:
     status = {"dep.com": "d", "unrel.com": "gu", "mixed.com": "nc", "ok.com": "gr"}
     rules = [
         Rule("boost", 2, "dep.com"),
@@ -690,7 +690,7 @@ def test_find_unreviewed_boosts_flags_only_plain_boosts_of_unreliable_domains() 
     assert find_unreviewed_boosts(status, rules, {"unrel.com": "split"}) == ["dep.com"]
 
 
-def test_load_boost_exceptions_requires_a_reason(tmp_path: Path) -> None:
+def test_should_reject_boost_exception_when_reason_is_missing(tmp_path: Path) -> None:
     path = tmp_path / "e.csv"
     path.write_text("domain,reason\nFoxNews.com,rated per section\n")
     assert load_boost_exceptions(path) == {"foxnews.com": "rated per section"}
@@ -699,7 +699,7 @@ def test_load_boost_exceptions_requires_a_reason(tmp_path: Path) -> None:
         load_boost_exceptions(path)
 
 
-def test_build_fails_without_writing_when_overlay_boosts_an_unreliable_domain(
+def test_should_fail_without_writing_when_overlay_boosts_an_unreliable_domain(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert main(_guard_args(tmp_path, "$boost=2,site=bad.com")) == 1
@@ -707,13 +707,13 @@ def test_build_fails_without_writing_when_overlay_boosts_an_unreliable_domain(
     assert not list(tmp_path.glob("*.goggle"))
 
 
-def test_build_allows_a_listed_exception(tmp_path: Path) -> None:
+def test_should_build_when_unreliable_boost_is_a_listed_exception(tmp_path: Path) -> None:
     args = _guard_args(tmp_path, "$boost=2,site=bad.com", "bad.com,rated per section")
     assert main(args) == 0
     assert "$boost=2,site=bad.com" in (tmp_path / "wikipedia-reliable-sources.goggle").read_text()
 
 
-def test_build_notes_an_exception_that_no_longer_applies(
+def test_should_print_a_notice_when_an_exception_no_longer_applies(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert main(_guard_args(tmp_path, "$boost=2,site=ok.com", "bad.com,old")) == 0
@@ -726,7 +726,7 @@ def test_build_notes_an_exception_that_no_longer_applies(
     "animetric.com", "gamedaily.com", "gamefaqs.gamespot.com", "music-news.com",
     "musicmight.com", "praise.com", "rockdetector.com",
 ])
-def test_committed_goggles_discard_domains_whose_boost_was_dropped(domain: str) -> None:
+def test_should_discard_domain_in_committed_goggles_when_its_boost_was_dropped(domain: str) -> None:
     root = Path(__file__).resolve().parents[1]
     for path in root.glob("*.goggle"):
         text = path.read_text(encoding="utf-8")
@@ -738,14 +738,14 @@ def test_committed_goggles_discard_domains_whose_boost_was_dropped(domain: str) 
     "boardgamegeek.com", "rpg.net",  # rated unreliable, exempted as useful
     "activeanime.com", "bassquarterly.de",  # rated reliable, since taken over
 ])
-def test_committed_goggles_have_no_rule_for_exempted_domains(domain: str) -> None:
+def test_should_have_no_rule_in_committed_goggles_when_domain_is_exempted(domain: str) -> None:
     """A blank row in ``data/domain_overrides.csv`` keeps a rated site rule-free."""
     root = Path(__file__).resolve().parents[1]
     for path in root.glob("*.goggle"):
         assert f"site={domain}\n" not in path.read_text(encoding="utf-8")
 
 
-def test_find_dead_path_rules_flags_only_paths_under_a_site_wide_discard() -> None:
+def test_should_flag_path_rule_only_when_whole_site_is_discarded() -> None:
     rules = [
         Rule("discard", None, "gone.com"),
         Rule("boost", 2, "gone.com", prefix="music^"),       # cancelled

@@ -366,18 +366,18 @@ def test_should_drop_bullet_when_it_is_not_a_source(line: str) -> None:
 @pytest.mark.parametrize(
     "heading", ["Finding reliable sources", "Locating reliable sources"]
 )
-def test_should_not_rate_bullets_under_how_to_headings(heading: str) -> None:
+def test_should_not_rate_bullet_when_under_a_how_to_heading(heading: str) -> None:
     wikitext = f"=={heading}==\n* '''The Internet.''' Often looked at first.\n* Foo Site\n"
     assert all(e.reliability_status is None for e in parse_page(wikitext))
 
 
-def test_should_rate_limited_sources_as_marginal() -> None:
+def test_should_rate_as_marginal_when_heading_says_limited() -> None:
     """Wrestling's 'Limited reliable sources' are 'use with caution', not reliable."""
     entries = _bullet("* 411mania", heading="Limited reliable sources")
     assert [e.reliability_status for e in entries] == ["m"]
 
 
-def test_should_skip_sections_that_list_people_or_books() -> None:
+def test_should_skip_section_when_it_lists_people_or_books() -> None:
     wikitext = (
         "==Reliable==\n"
         "=====Individuals=====\n"
@@ -390,7 +390,7 @@ def test_should_skip_sections_that_list_people_or_books() -> None:
     assert _summary(parse_page(wikitext)) == [("Mantan Web", ["mantan-web.jp"], [])]
 
 
-def test_should_ignore_sources_inside_html_comments() -> None:
+def test_should_ignore_source_when_inside_an_html_comment() -> None:
     wikitext = "==Unreliable==\n* Foo\n<!-- * Bar\n* Baz -->\n* Qux\n"
     assert [e.source_name for e in parse_page(wikitext)] == ["Foo", "Qux"]
 
@@ -470,7 +470,7 @@ def test_should_ignore_sources_inside_html_comments() -> None:
         ("*[[Forbes.com]] contributors ([[WP:FORBESCON]])", ("Forbes.com contributors", [], [])),
     ],
 )
-def test_should_extract_domains_from_bullet(
+def test_should_extract_domains_when_bullet_links_a_site(
     line: str, expected: tuple[str, list[str], list[str]]
 ) -> None:
     assert _summary(_bullet(line)) == [expected]
@@ -514,7 +514,7 @@ def test_should_skip_continuation_row_when_name_cell_spans_rows() -> None:
     assert _summary(parse_page(wikitext)) == [("Polygon", ["polygon.com"], [])]
 
 
-def test_should_read_korea_name_cell_and_uses_column() -> None:
+def test_should_read_name_cell_and_uses_column_when_page_is_korea() -> None:
     wikitext = (
         "==Sources==\n"
         "{| class=\"wikitable\"\n"
@@ -538,7 +538,7 @@ def test_should_read_korea_name_cell_and_uses_column() -> None:
     assert [e.reliability_status for e in entries] == ["gu", "d"]
 
 
-def test_should_read_every_site_in_a_list_template() -> None:
+def test_should_read_every_site_when_cell_uses_a_list_template() -> None:
     wikitext = (
         '{| class="wikitable"\n! Source\n! Use\n|- class="ko-unrel"\n'
         "| [[Naver]] user-generated content platforms\n"
@@ -561,7 +561,7 @@ def test_should_leave_domain_empty_when_site_was_usurped() -> None:
     assert _summary(parse_page(wikitext)) == [("7ball", [], [])]
 
 
-def test_should_take_domain_from_website_column_only() -> None:
+def test_should_ignore_other_columns_when_table_has_a_website_column() -> None:
     """Back-issue archives, discussion links and citations are not the source's site."""
     wikitext = (
         "==Reliable sources==\n"
@@ -635,13 +635,13 @@ def test_should_use_linksearch_only_when_row_has_no_site_link() -> None:
         ("Game.EXE", None),
     ],
 )
-def test_should_split_site_url_into_host_and_path(
+def test_should_split_host_and_path_when_parsing_a_site_url(
     url: str, expected: tuple[str, str] | None
 ) -> None:
     assert parse_site_url(url) == expected
 
 
-def test_should_write_domains_and_paths_to_csv(tmp_path: Path) -> None:
+def test_should_write_domains_and_paths_when_saving_csv(tmp_path: Path) -> None:
     out = tmp_path / "wikiproject.csv"
     save_to_csv([SourceEntry("Foo", "gr", "n", ["foo.com", "foo.org"], ["bar.com/x"])], str(out))
     with out.open(newline="", encoding="utf-8") as fh:
