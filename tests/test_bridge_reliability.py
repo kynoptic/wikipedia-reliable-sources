@@ -819,3 +819,15 @@ def test_should_prefer_perennial_domains_when_both_lists_name_a_source(
         "TechCrunch,gr,n,tc.example.com,\nIGN,gr,n,ign.com,\n",
     )
     assert ranking == {"techcrunch.com": "nc", "ign.com": "gr"}
+
+
+def test_should_report_a_coverage_gap_when_the_listed_site_has_no_rating(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    ranking, _, _ = _run_with_wikiproject(
+        tmp_path, monkeypatch, "IGN,gr,n,ign.com,\n", "Last.fm,,n,last.fm,\n"
+    )
+    with (tmp_path / "out" / "coverage_gaps.csv").open(encoding="utf-8") as f:
+        gaps = [row["domain"] for row in csv.DictReader(f)]
+    assert ranking == {"ign.com": "gr"}
+    assert gaps == ["last.fm"]

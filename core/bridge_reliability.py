@@ -45,7 +45,8 @@ UNRELIABLE = {"gu", "d"}
 
 # Most cautious first. When several rated source-splits resolve to one domain
 # (RSP lists outlets per era/section), the domain inherits the most cautious
-# rating so a Goggle never boosts a domain that is unreliable for some topics.
+# rating. A split listed only by path does not count towards the domain, so an
+# unreliable section of a boosted site needs a path rule in goggle_overlay.txt.
 # Unknown statuses sort after all known ratings and are superseded by any known
 # rating (an unknown paired only with ``gr`` resolves to ``gr``).
 _STATUS_PRECEDENCE = ["d", "gu", "nc", "m", "gr"]
@@ -551,6 +552,9 @@ def main(argv: list[str] | None = None) -> int:
         upstream = {**load_listed_domains(args.wikiproject), **upstream}
     else:
         print(f"Skipping WikiProject ratings: {args.wikiproject} not found")
+    # WikiProject pages also list sites they have not rated. Those stay out, or
+    # they would count as rated and drop from the coverage-gap report.
+    upstream = {name: domains for name, domains in upstream.items() if name in reliability}
     names = list(reliability)
     overrides = load_overrides(args.overrides)
     listed = apply_overrides(names, upstream, overrides)
