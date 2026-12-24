@@ -98,6 +98,13 @@ def load_listed_domains(path: Path) -> dict[str, set[str]]:
     return out
 
 
+def lacks_domain_columns(path: Path) -> bool:
+    """Return whether a source CSV predates the ``domains`` and ``paths`` columns."""
+    with path.open(newline="", encoding="utf-8") as f:
+        header = csv.DictReader(f).fieldnames or []
+    return not {"domains", "paths"} <= set(header)
+
+
 def merge_reliability(
     base: dict[str, str], addition: dict[str, str]
 ) -> dict[str, str]:
@@ -544,6 +551,26 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--outdir", type=Path, default=Path("outputs"))
     parser.add_argument("--top", type=int, default=50)
     args = parser.parse_args(argv)
+
+    # Without these columns every source would fall back to a Wikidata guess or
+    # drop out, quietly replacing good rows in the committed ranking.
+    outdated = [
+        (path, module)
+        for path, module in (
+            (args.perennial, "scripts.fetch_perennial_sources"),
+            (args.wikiproject, "scripts.fetch_wikiproject_sources"),
+        )
+        if path.exists() and lacks_domain_columns(path)
+    ]
+    if outdated:
+        for path, module in outdated:
+            print(
+                f"bridge_reliability: {path} has no domains and paths columns; "
+                f"fetch it again with: python -m {module}",
+                file=sys.stderr,
+            )
+        print("Nothing was written.", file=sys.stderr)
+        return 1
 
     reliability = load_reliability(args.perennial)
     # Only these names may be looked up on Wikidata. WikiProject pages use short

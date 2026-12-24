@@ -95,6 +95,8 @@ Domains from the first three each get their own ranking row. Variants found thro
 
 Sources with no domain from any of these are written to `outputs/unresolved_sources.csv`, worst rating first, and counted in the run's output. Their ratings do not reach the goggles until they are mapped in the override file.
 
+The bridge stops, writing nothing, when either source file has no `domains` and `paths` columns. Run the matching fetch script again to replace the file.
+
 By default it reads `perennial_sources.csv` and, if present, `wikiproject_sources.csv` — the `--wikiproject` input is optional and the bridge falls back to perennial-only (with a printed skip notice) when the file is absent, which is always the case in CI since both source files are gitignored. The committed ranking includes the WikiProject ratings, so fetch that file before regenerating it: a perennial-only run drops about half of the rated domains. When a source is rated by both the Perennial Sources list and a WikiProject list, or by more than one WikiProject list, the merged rating is the most cautious of the two before domain resolution runs; domains that end up shared across inputs after resolution are collapsed the same way. A domain untouched by any WikiProject source is unaffected — its row is unchanged from a perennial-only run.
 
 ## Build the goggles

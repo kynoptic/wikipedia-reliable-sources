@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import pytest
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -380,7 +381,7 @@ def test_main_joins_wikiproject_only_domain(tmp_path: Any, monkeypatch: Any) -> 
     # GIVEN wikiproject_sources.csv WHEN the bridge runs THEN its rated sources
     # are resolved to domains and joined into reliability_ranking.csv.
     perennial_path = tmp_path / "perennial.csv"
-    perennial_path.write_text("source_name,reliability_status,notes\nNYT,gr,n\n")
+    perennial_path.write_text("source_name,reliability_status,notes,domains,paths\nNYT,gr,n\n")
     wikiproject_path = tmp_path / "wikiproject.csv"
     wikiproject_path.write_text(
         "source_name,reliability_status,notes,domains,paths\nIGN,gr,n,ign.com,\n"
@@ -422,9 +423,9 @@ def test_main_domain_rated_by_both_lists_gets_most_cautious_status(
     # GIVEN a domain rated by both a WikiProject and the perennial list THEN the
     # merged row carries the most cautious status.
     perennial_path = tmp_path / "perennial.csv"
-    perennial_path.write_text("source_name,reliability_status,notes\nForbes,gr,n\n")
+    perennial_path.write_text("source_name,reliability_status,notes,domains,paths\nForbes,gr,n\n")
     wikiproject_path = tmp_path / "wikiproject.csv"
-    wikiproject_path.write_text("source_name,reliability_status,notes\nForbes,d,n\n")
+    wikiproject_path.write_text("source_name,reliability_status,notes,domains,paths\nForbes,d,n\n")
     citations_path = tmp_path / "citations.csv"
     citations_path.write_text(
         "domain_url,suffix_url,total_citations,fa_citations,ga_citations,distinct_articles\n"
@@ -461,7 +462,7 @@ def test_main_missing_wikiproject_file_degrades_to_perennial_only(
     # A missing --wikiproject file (the default gitignored path) must not error;
     # the bridge runs perennial-only with a printed skip notice.
     perennial_path = tmp_path / "perennial.csv"
-    perennial_path.write_text("source_name,reliability_status,notes\nNYT,gr,n\n")
+    perennial_path.write_text("source_name,reliability_status,notes,domains,paths\nNYT,gr,n\n")
     citations_path = tmp_path / "citations.csv"
     citations_path.write_text(
         "domain_url,suffix_url,total_citations,fa_citations,ga_citations,distinct_articles\n"
@@ -500,9 +501,9 @@ def test_main_wikiproject_source_with_no_resolvable_domain_is_skipped(
     # A WikiProject source whose page gives no domain must be dropped (same
     # behavior as an unresolved perennial source), not error out.
     perennial_path = tmp_path / "perennial.csv"
-    perennial_path.write_text("source_name,reliability_status,notes\nNYT,gr,n\n")
+    perennial_path.write_text("source_name,reliability_status,notes,domains,paths\nNYT,gr,n\n")
     wikiproject_path = tmp_path / "wikiproject.csv"
-    wikiproject_path.write_text("source_name,reliability_status,notes\nUnmapped,gr,n\n")
+    wikiproject_path.write_text("source_name,reliability_status,notes,domains,paths\nUnmapped,gr,n\n")
     citations_path = tmp_path / "citations.csv"
     citations_path.write_text(
         "domain_url,suffix_url,total_citations,fa_citations,ga_citations,distinct_articles\n"
@@ -540,7 +541,7 @@ def test_wikiproject_only_domain_becomes_generated_base_rule(
     # appear as generated base rules (mirrors build_goggle's own consumption of
     # reliability_ranking.csv, which is domain-agnostic to the row's source).
     perennial_path = tmp_path / "perennial.csv"
-    perennial_path.write_text("source_name,reliability_status,notes\nNYT,gr,n\n")
+    perennial_path.write_text("source_name,reliability_status,notes,domains,paths\nNYT,gr,n\n")
     wikiproject_path = tmp_path / "wikiproject.csv"
     wikiproject_path.write_text(
         "source_name,reliability_status,notes,domains,paths\nIGN,gr,n,ign.com,\n"
@@ -585,7 +586,7 @@ def test_wikiproject_only_domain_becomes_generated_base_rule(
 def _write_bridge_inputs(tmp_path: Path, perennial: str, overrides: str | None = None) -> list[str]:
     """Write minimal bridge inputs and return the matching CLI arguments."""
     (tmp_path / "perennial.csv").write_text(
-        "source_name,reliability_status,notes\n" + perennial, encoding="utf-8"
+        "source_name,reliability_status,notes,domains,paths\n" + perennial, encoding="utf-8"
     )
     (tmp_path / "citations.csv").write_text(
         "domain_url,suffix_url,total_citations,fa_citations,ga_citations,distinct_articles\n"
@@ -846,3 +847,26 @@ def test_should_not_rate_the_whole_site_when_only_a_section_is_rated(
     assert ranking == {}
     assert looked_up == []
     assert unresolved == []
+
+
+@pytest.mark.parametrize("outdated", ["perennial.csv", "wikiproject.csv"])
+def test_should_stop_without_writing_when_a_source_list_has_no_domain_columns(
+    tmp_path: Path, monkeypatch: Any, capsys: Any, outdated: str
+) -> None:
+    def fail(names: list[str]) -> dict[str, set[str]]:
+        raise AssertionError("looked up domains from an outdated list")
+
+    monkeypatch.setattr(br, "resolve_domains", fail)
+    args = _write_bridge_inputs(tmp_path, "NYT,gr,n,nytimes.com,\n")
+    args[args.index("--wikiproject") + 1] = str(tmp_path / "wikiproject.csv")
+    (tmp_path / "wikiproject.csv").write_text(
+        "source_name,reliability_status,notes,domains,paths\nIGN,gr,n,ign.com,\n"
+    )
+    (tmp_path / outdated).write_text("source_name,reliability_status,notes\nNYT,gr,n\n")
+
+    assert br.main(args) == 1
+
+    message = capsys.readouterr().err
+    assert str(tmp_path / outdated) in message
+    assert f"scripts.fetch_{'perennial' if outdated.startswith('p') else 'wikiproject'}_sources" in message
+    assert not (tmp_path / "out").exists()

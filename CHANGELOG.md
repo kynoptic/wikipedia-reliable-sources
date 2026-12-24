@@ -35,6 +35,8 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
   "generally reliable" rating, except for its UFO section, which stays discarded
 - The build now fails when the curated overlay boosts a domain rated unreliable
   or deprecated, unless `data/boost_exceptions.csv` records why
+- Rebuilding the ranking now stops when a saved source list has no website
+  columns, and names the command that fetches it again
 
 ### Fixed
 
