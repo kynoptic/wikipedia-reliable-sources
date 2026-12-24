@@ -121,6 +121,7 @@ Heavily-cited domains with no reliability rating surface in the gap report above
 - it carries no reliability rating at all (so anything rated unreliable/deprecated anywhere is excluded, since a rated domain always appears in the ranking);
 - it clears the FA-weighted threshold — `fa_citations >= --safe-add-fa-threshold` (default **450**) — or the secondary GA route: `fa_citations >= --safe-add-fa-floor` (default **100**) **and** `ga_citations >= --safe-add-ga-threshold` (default **3500**). GA is a weaker signal than FA, so it never qualifies a domain on its own — it only adds evidence once the FA floor is met;
 - it passes the same editorial/infrastructure filter as the gap report (drops government/education/military and archive/catalogue domains);
+- none of its subdomains is rated, because citations are counted per registrable domain (`yahoo.com`'s count includes the rated `news.yahoo.com`);
 - it is not in `PRODUCT_PORTAL_DOMAINS`;
 - it is not already covered by any rule in `goggle_overlay.txt`.
 

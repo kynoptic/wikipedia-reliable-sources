@@ -1,370 +1,759 @@
 source_name,status,domain,total_citations,fa_citations,ga_citations,distinct_articles
-Google Maps (Google Street View),nc,google.com,1512133,15230,65808,559405
-BBC (British Broadcasting Corporation),gr,bbc.co.uk,573321,5492,27755,207548
-The New York Times (NYT),gr,nytimes.com,495111,6520,40695,227818
-"The Guardian (TheGuardian.com, The Manchester Guardian, The Guardian Weekly, The Observer)",gr,theguardian.com,268366,3130,13583,139439
-YouTube,gu,youtube.com,239096,867,6995,119940
-"The Washington Post (The Post, WaPo, TWP)",gr,washingtonpost.com,121121,1060,5345,68755
-Los Angeles Times (L.A. Times),gr,latimes.com,118282,1485,6551,73034
-CNN (Cable News Network),gr,cnn.com,96626,953,4376,54290
-Deadline Hollywood,gr,deadline.com,88529,513,3933,30129
-Reuters,gr,reuters.com,87834,375,2438,47273
-ABC News (USA),gr,go.com,86355,1096,6818,40555
-The Independent,gr,independent.co.uk,81319,1009,4428,55185
-IMDb (Internet Movie Database),gu,imdb.com,79587,115,1053,47538
-The Hollywood Reporter (THR),gr,hollywoodreporter.com,71730,822,5062,36258
-USA Today,gr,usatoday.com,69235,987,4546,43819
-The Hindu,gr,thehindu.com,68179,417,2592,34915
-IGN (Imagine Games Network),gr,ign.com,62808,2864,12136,25663
-Yahoo News,gr,yahoo.com,62537,458,3348,45826
-Facebook (Meta),gu,facebook.com,59493,69,731,33378
-Discogs,gu,discogs.com,56545,46,646,29784
-Metacritic (GameRankings),gr,metacritic.com,50663,865,3883,32870
-WordPress.com,gu,wordpress.com,47017,114,886,38693
-The Wall Street Journal (WSJ),gr,wsj.com,44923,266,1905,31427
-The Sydney Morning Herald (SMH),gr,smh.com.au,44628,373,1336,25421
-Forbes.com (5 August 2010present),nc,forbes.com,44413,302,1491,30962
-NPR (National Public Radio),gr,npr.org,37444,311,1586,28584
-The Indian Express,gr,indianexpress.com,36910,279,1139,20661
-Digital Spy,gr,digitalspy.co.uk,36717,297,3868,14404
-GameSpot,gr,gamespot.com,34691,1355,5400,13173
-Rotten Tomatoes,gr,rottentomatoes.com,31810,480,1694,23964
-Encyclopædia Britannica (Britannica.com),nc,britannica.com,31795,284,884,23579
-NME (New Musical Express),gr,nme.com,30526,553,3361,16782
-The New Zealand Herald (NZ Herald),gr,nzherald.co.nz,27010,80,629,12882
-NBC News,gr,nbcnews.com,23274,180,842,15966
-CBS News,gr,cbsnews.com,22939,279,1139,16971
-Financial Times (FT),gr,ft.com,22790,83,487,16264
-"The Times (The Times of London, The London Times, The Sunday Times)",gr,thetimes.co.uk,22068,182,835,16722
-"Rolling Stone (Culture Council); Rolling Stone (culture); Rolling Stone (politics and society, 2011–present)",gu,rollingstone.com,21847,286,1378,16104
-The Globe and Mail,gr,theglobeandmail.com,21452,178,699,14079
-AllMovie (2024–present),gu,allmovie.com,21403,52,343,7798
-New York Daily News (Illustrated Daily News),gr,nydailynews.com,20854,340,2193,14658
-"Instagram (IG, Insta, The Gram)",gu,instagram.com,20553,34,352,12518
-Entertainment Weekly (EW),gr,ew.com,20432,215,1738,15112
-Politico,gr,politico.com,19917,93,545,9257
-Fox News (news excluding politics and science); Fox News (politics and science); Fox News (talk shows),gu,foxnews.com,19853,181,912,14267
-The A.V. Club,gr,avclub.com,19443,327,2549,15921
-The Age,gr,theage.com.au,19352,161,658,11380
-Business Insider (culture),gr,businessinsider.com,18031,83,692,13331
-The Straits Times (ST),gr,straitstimes.com,18001,70,622,7246
-"Vice Media (Garage, Vice, Vice News, Motherboard)",nc,vice.com,17536,109,940,13916
-"South China Morning Post (SCMP, Sunday Morning Post)",gr,scmp.com,17170,32,373,9536
-"Hansard (UK Parliament transcripts, House of Commons, House of Lords)",nc,parliament.uk,16836,129,415,9155
-TechCrunch,nc,techcrunch.com,16363,5,157,7948
-Sports Illustrated (June 2019present); Sports Illustrated (pre–June 2019),nc,si.com,15880,131,1240,11139
-The Verge,gr,theverge.com,15741,119,1230,8056
-PBS (Public Broadcasting Service),gr,pbs.org,15626,144,523,11654
-Haaretz (Ḥadashot Ha'aretz),gr,haaretz.com,15248,20,254,8506
-Eurogamer (USgamer),gr,eurogamer.net,14476,634,2848,7267
-PR Newswire,gu,prnewswire.com,14254,92,525,11063
-The Jerusalem Post,gr,jpost.com,13346,16,215,7244
-The Atlantic (The Atlantic Monthly),gr,theatlantic.com,13065,171,745,10782
-Evening Standard (London Evening Standard),nc,standard.co.uk,12803,106,619,9468
-BroadwayWorld,gu,broadwayworld.com,12629,45,434,8620
-The Economist,gr,economist.com,12605,48,369,9935
-Rappler,gr,rappler.com,12496,19,142,5370
-Screen Rant,nc,screenrant.com,12309,196,1483,6957
-The Times of Israel (ToI),gr,timesofisrael.com,12286,16,169,6534
-CNET (November 2022present); CNET (October 2020October 2022); CNET (pre–October 2020),gu,cnet.com,11690,96,609,7810
-Daily Mirror (Mirror),nc,mirror.co.uk,11487,67,644,8602
-"Deutsche Welle (DW, DW-TV)",gr,dw.com,10762,29,291,7603
-The Australian,gr,theaustralian.com.au,10681,63,284,7328
-Metro (UK); Metro (UK) (soap operas),gu,metro.co.uk,10558,59,739,7863
-Newsweek (2013–present); Newsweek (pre-2013),nc,newsweek.com,10361,93,512,8453
+The New York Times (NYT),gr,nytimes.com,495111,6537,40636,227818
+BBC (British Broadcasting Corporation),gr,bbc.co.uk,466990,4766,24449,150983
+"The Guardian (TheGuardian.com, The Manchester Guardian, The Guardian Weekly, The Observer)",gr,theguardian.com,268366,3121,13794,139439
+YouTube,gu,youtube.com,239096,875,7035,119940
+"RhythmOne (AllMusic, AllMovie pre–2024, AllGame, All Media Guide, AllRovi)",nc,allmusic.com,131082,885,6683,75299
+"The Washington Post (The Post, WaPo, TWP)",gr,washingtonpost.com,121121,1063,5381,68755
+Los Angeles Times (L.A. Times),gr,latimes.com,118282,1481,6608,73034
+BBC (British Broadcasting Corporation),gr,bbc.com,106331,721,3574,56565
+CNN (Cable News Network),gr,cnn.com,96626,967,4414,54290
+Variety,gr,variety.com,94585,1081,6069,48406
+"The Daily Telegraph (UK) (excluding transgender topics) (The Telegraph, The Sunday Telegraph); The Daily Telegraph (UK) (transgender topics) (The Telegraph, The Sunday Telegraph)",nc,telegraph.co.uk,94406,1368,5824,60292
+Deadline Hollywood,gr,deadline.com,88529,515,4001,30129
+Reuters,gr,reuters.com,87834,392,2469,47273
+The Independent,gr,independent.co.uk,81319,998,4500,55185
+IMDb (Internet Movie Database),gu,imdb.com,79587,111,1076,47538
+The Hollywood Reporter (THR),gr,hollywoodreporter.com,71730,827,5135,36258
+USA Today,gr,usatoday.com,69235,993,4572,43819
+The Hindu,gr,thehindu.com,68179,417,2599,34915
+X (Twitter),gu,twitter.com,65642,156,1497,35010
+IGN (Imagine Games Network),gr,ign.com,62806,2827,12167,25661
+Facebook (Meta),gu,facebook.com,59493,68,739,33378
+Discogs,gu,discogs.com,56545,44,660,29784
+Blogger (blogspot.com),gu,blogspot.com,53029,109,930,41108
+Metacritic (GameRankings),gr,metacritic.com,50663,849,3907,32870
+WordPress.com,gu,wordpress.com,47017,118,896,38693
+The Wall Street Journal (WSJ),gr,wsj.com,44923,265,1905,31427
+The Sydney Morning Herald (SMH),gr,smh.com.au,44628,384,1346,25421
+Forbes.com (5 August 2010present); Forbes.com (pre–5 August 2010) and Forbes (print issue); Forbes.com non-staff authored articles,gu,forbes.com,44413,316,1513,30962
+"Bloomberg (Bloomberg News, Bloomberg Businessweek); Bloomberg profiles",nc,bloomberg.com,38744,126,933,26700
+NPR (National Public Radio),gr,npr.org,37444,314,1600,28584
+The Indian Express,gr,indianexpress.com,36910,268,1164,20661
+Academic repositories,nc,researchgate.net,35518,548,1425,26241
+GameSpot,gr,gamespot.com,34691,1344,5415,13173
+Rotten Tomatoes,gr,rottentomatoes.com,31810,472,1717,23964
+Encyclopædia Britannica (Britannica.com),nc,britannica.com,31795,292,900,23579
+NME (New Musical Express),gr,nme.com,30526,557,3413,16782
+Amazon,gu,amazon.com,29951,179,1739,19715
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post); HuffPost contributors (The Huffington Post),gu,huffingtonpost.com,28706,202,1386,21743
+The New Zealand Herald (NZ Herald),gr,nzherald.co.nz,27010,79,611,12882
+Academic repositories,nc,academia.edu,25283,336,936,18343
+Associated Press (AP),gr,apnews.com,24313,149,733,16631
+NBC News,gr,nbcnews.com,23274,184,852,15966
+CBS News,gr,cbsnews.com,22939,279,1146,16971
+Financial Times (FT),gr,ft.com,22790,90,491,16264
+Al Jazeera,gr,aljazeera.com,22311,28,359,12170
+"The Times (The Times of London, The London Times, The Sunday Times)",gr,thetimes.co.uk,22068,182,842,16722
+Rolling Stone (culture),gr,rollingstone.com,21847,284,1422,16104
+The Globe and Mail,gr,theglobeandmail.com,21452,178,702,14079
+"AllMovie (2024–present); RhythmOne (AllMusic, AllMovie pre–2024, AllGame, All Media Guide, AllRovi)",gu,allmovie.com,21403,52,345,7798
+People,gr,people.com,20891,374,1483,13018
+New York Daily News (Illustrated Daily News),gr,nydailynews.com,20854,342,2190,14658
+"Instagram (IG, Insta, The Gram)",gu,instagram.com,20553,36,355,12518
+Entertainment Weekly (EW),gr,ew.com,20432,219,1742,15112
+Politico,gr,politico.com,19917,90,549,9257
+Fox News (news excluding politics and science); Fox News (politics and science); Fox News (talk shows),gu,foxnews.com,19853,181,915,14267
+The A.V. Club,gr,avclub.com,19443,328,2565,15921
+The Age,gr,theage.com.au,19352,161,661,11380
+Digital Spy,gr,digitalspy.co.uk,18773,100,2041,6596
+Time,gr,time.com,18448,266,990,15206
+The Straits Times (ST),gr,straitstimes.com,18001,74,650,7246
+Digital Spy,gr,digitalspy.com,17944,197,1886,7808
+"Business Insider (excluding culture) (Insider, Markets Insider, Tech Insider)",nc,businessinsider.com,17773,83,704,13099
+"Vice Media (Garage, Vice, Vice News, Motherboard)",nc,vice.com,17536,111,935,13916
+Our Campaigns,gu,ourcampaigns.com,17490,0,71,5693
+"South China Morning Post (SCMP, Sunday Morning Post)",gr,scmp.com,17170,39,389,9536
+TechCrunch,nc,techcrunch.com,16363,5,149,7948
+Sports Illustrated (June 2019present); Sports Illustrated (pre–June 2019),nc,si.com,15880,131,1239,11139
+The Verge,gr,theverge.com,15741,123,1229,8056
+PBS (Public Broadcasting Service),gr,pbs.org,15626,145,522,11654
+"New York Post (NY Post, New York Evening Post, Page Six) (excluding entertainment); New York Post (NY Post, New York Evening Post, Page Six, Decider) (entertainment)",gu,nypost.com,15237,93,1094,11611
+Polygon (May 2025present); Polygon (pre–May 2025),m,polygon.com,14948,503,2851,6991
+The Hill,gr,thehill.com,14750,33,375,6998
+TV Guide,gr,tvguide.com,14548,135,1196,10390
+Eurogamer (USgamer),gr,eurogamer.net,14476,631,2840,7267
+PR Newswire,gu,prnewswire.com,14254,90,520,11063
+Haaretz (Ḥadashot Ha'aretz),gr,haaretz.com,13820,19,235,7486
+Academic repositories,nc,zenodo.org,13393,330,642,10463
+The Jerusalem Post,gr,jpost.com,13346,16,222,7244
+The Atlantic (The Atlantic Monthly),gr,theatlantic.com,13065,171,753,10782
+Evening Standard (London Evening Standard),nc,standard.co.uk,12803,106,624,9468
+BroadwayWorld,gu,broadwayworld.com,12629,46,435,8620
+The Economist,gr,economist.com,12605,53,379,9935
+Rappler,gr,rappler.com,12496,19,149,5370
+Screen Rant,nc,screenrant.com,12309,196,1490,6957
+The Times of Israel (ToI),gr,timesofisrael.com,12286,16,163,6534
+"The Times (The Times of London, The London Times, The Sunday Times)",gr,timesonline.co.uk,12284,225,874,9488
+CNET (November 2022present); CNET (October 2020October 2022); CNET (pre–October 2020),gu,cnet.com,11690,95,613,7810
+Amazon,gu,amazon.co.uk,11615,110,794,6793
+"New York (Vulture, The Cut, Grub Street, Daily Intelligencer)",gr,vulture.com,11556,263,1504,8715
+Daily Mirror (Mirror),nc,mirror.co.uk,11487,68,663,8602
+Xinhua News Agency (New China News Agency),nc,xinhuanet.com,11220,46,216,7844
+"Dotdash Meredith (About.com, The Balance, Lifewire, The Spruce, ThoughtCo, TripSavvy, Verywell)",nc,about.com,11006,99,878,9311
+"Deutsche Welle (DW, DW-TV)",gr,dw.com,10762,31,303,7603
+The Australian,gr,theaustralian.com.au,10681,63,293,7328
+Metro (UK); Metro (UK) (soap operas),gu,metro.co.uk,10558,61,752,7863
+Newsweek (2013–present); Newsweek (pre–2013),nc,newsweek.com,10361,95,517,8453
 Catholic-Hierarchy.org,gu,catholic-hierarchy.org,9766,2,19,6842
-U.S. News & World Report,gr,usnews.com,9688,45,336,7419
+U.S. News & World Report,gr,usnews.com,9688,46,337,7419
 "Der Spiegel (Spiegel Online, SPON)",gr,spiegel.de,9566,43,246,6758
-TheWrap,gr,thewrap.com,9382,77,727,6947
+The Times of India (post-1950) (TOI),nc,timesofindia.com,9449,48,164,5382
+TheWrap,gr,thewrap.com,9382,78,733,6947
 Sherdog,nc,sherdog.com,9359,1,172,3237
 Ancestry.com,gu,ancestry.com,8937,24,146,6893
-Ars Technica,gr,arstechnica.com,8794,117,653,5551
-Engadget,gr,engadget.com,8786,152,834,5504
-The Daily Beast,nc,thedailybeast.com,8698,67,420,6754
-Zee News,d,india.com,8500,56,233,6580
-Ballotpedia,gr,ballotpedia.org,8329,0,30,6069
-Kirkus Reviews,gr,kirkusreviews.com,8165,16,166,6377
-Sky News (UK),gr,sky.com,8122,52,300,5756
-Flickr,gu,flickr.com,7906,24,430,5212
-Goodreads,gu,goodreads.com,7870,24,87,5706
+Ars Technica,gr,arstechnica.com,8794,116,655,5551
+Engadget,gr,engadget.com,8786,152,833,5504
+The Daily Beast,nc,thedailybeast.com,8698,68,422,6754
+Ballotpedia,gr,ballotpedia.org,8329,0,28,6069
+CNA (Channel NewsAsia),gr,channelnewsasia.com,8205,43,345,3878
+Kirkus Reviews,gr,kirkusreviews.com,8165,16,165,6377
+Medium,gu,medium.com,8060,24,194,6859
+Flickr,gu,flickr.com,7906,24,424,5212
+Goodreads,gu,goodreads.com,7870,23,87,5706
 FamilySearch,gu,familysearch.org,7825,28,198,4998
 Find a Grave,gu,findagrave.com,7795,8,56,6970
-National Post (Postmedia Network),gr,nationalpost.com,7764,78,321,5667
-LinkedIn (LinkedIn Pulse),gu,linkedin.com,7730,1,50,6710
-"National Geographic (The National Geographic Magazine, Nat Geo)",gr,nationalgeographic.com,7689,177,354,6214
-HuffPost contributors (The Huffington Post),gu,huffpost.com,7685,60,368,6135
-Scribd,gu,scribd.com,7651,22,207,5825
-Encyclopedia.com,nc,encyclopedia.com,7650,27,209,6837
-"Voice of America (VOA, VoA)",gr,voanews.com,7285,22,124,5526
-The New Yorker,gr,newyorker.com,7268,54,201,5679
-Radio Free Europe/Radio Liberty (RFE/RL),nc,rferl.org,7213,4,130,4520
-VentureBeat,nc,venturebeat.com,6756,90,572,4584
-China Daily,nc,chinadaily.com.cn,6751,31,138,4922
-"The Christian Science Monitor (CSM, CS Monitor)",gr,csmonitor.com,6481,81,260,5833
-GlobalSecurity.org,gu,globalsecurity.org,6451,16,95,4913
+National Post (Postmedia Network),gr,nationalpost.com,7764,78,328,5667
+LinkedIn (LinkedIn Pulse),gu,linkedin.com,7730,1,52,6710
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post); HuffPost contributors (The Huffington Post),gu,huffpost.com,7685,61,373,6135
+"National Geographic (The National Geographic Magazine, Nat Geo)",gr,nationalgeographic.com,7678,179,355,6203
+Scribd,gu,scribd.com,7651,22,202,5825
+Encyclopedia.com,nc,encyclopedia.com,7650,27,215,6837
+Game Developer (Gamasutra),gr,gamasutra.com,7392,418,1398,4174
+Metacritic (GameRankings),gr,gamerankings.com,7347,184,684,3694
+"Bloomberg (Bloomberg News, Bloomberg Businessweek)",gr,businessweek.com,7328,34,228,6336
+"Voice of America (VOA, VoA)",gr,voanews.com,7285,22,120,5526
+The New Yorker,gr,newyorker.com,7268,54,205,5679
+Radio Free Europe/Radio Liberty (RFE/RL),nc,rferl.org,7213,4,133,4520
+Salon,nc,salon.com,7197,130,506,6105
+Deseret News,gr,deseretnews.com,7194,71,316,4386
+"New York (Vulture, The Cut, Grub Street, Daily Intelligencer)",gr,nymag.com,6979,85,607,5735
+Vox (Recode),gr,vox.com,6763,56,376,5168
+VentureBeat,nc,venturebeat.com,6756,91,571,4584
+China Daily,nc,chinadaily.com.cn,6751,36,139,4922
+Wired (Wired UK),gr,wired.com,6745,67,300,5651
+"The Christian Science Monitor (CSM, CS Monitor)",gr,csmonitor.com,6481,83,259,5833
+GlobalSecurity.org,gu,globalsecurity.org,6451,15,94,4913
 Encyclopædia Iranica,gr,iranicaonline.org,6329,11,275,3653
-Destructoid,nc,destructoid.com,6319,194,1090,4182
-"International Business Times (IBT, IBTimes)",gu,ibtimes.com,6259,48,301,5569
-Daily Express,gu,express.co.uk,6232,39,255,5392
-Wikipedia (including The Signpost),gu,wikipedia.org,6052,1,40,4399
-The Washington Times,nc,washingtontimes.com,5866,40,225,4971
-Den of Geek,gr,denofgeek.com,5804,205,777,4517
-The Village Voice,gr,villagevoice.com,5666,112,660,4907
-Gizmodo,gr,gizmodo.com,5232,71,399,4193
-ZDNET (October 2020present); ZDNET (pre-October 2020),gu,zdnet.com,5008,15,153,3433
-Space.com,gr,space.com,5004,170,339,2884
-"Amnesty International (Amnesty, AI)",gr,amnesty.org,4796,6,85,3001
-Who's Who (UK),gu,ukwhoswho.com,4794,25,48,3522
-Associated Press (AP),gr,ap.org,4756,24,138,3208
-Mashable (non-sponsored content); Mashable (sponsored content),gu,mashable.com,4557,22,279,3780
-BuzzFeed,nc,buzzfeed.com,4487,24,294,3696
-Al Arabiya,nc,alarabiya.net,4164,0,41,2732
-Deseret News,gr,deseret.com,4112,33,169,2806
-"Scientific American (SA, SciAm)",gr,scientificamerican.com,4097,70,148,3581
-Mail & Guardian,gr,mg.co.za,4052,11,59,2272
-"Guinness World Records (The Guinness Book of Records, The Guinness Book of World Records)",nc,guinnessworldrecords.com,4034,59,183,2829
-RIA Novosti,nc,ria.ru,3913,4,48,2528
-Al Jazeera,gr,aljazeera.net,3848,6,67,2266
-Us Weekly,nc,usmagazine.com,3729,35,265,2766
-Arab News,nc,arabnews.com,3548,6,61,2539
-Geni.com,d,geni.com,3463,3,32,2797
-Kickstarter,gu,kickstarter.com,3456,5,62,2223
-Encyclopedia Astronautica,nc,astronautix.com,3447,11,75,1652
-Kommersant,gr,kommersant.ru,3282,2,41,2086
-Jewish Virtual Library (JVL),gu,jewishvirtuallibrary.org,3205,6,59,2366
-The Daily Dot,nc,dailydot.com,3129,26,181,2163
-The Spectator,nc,spectator.co.uk,3033,41,101,2616
-"TASS (ITAR-TASS, Telegraph Agency of the Soviet Union, Information Telegraph Agency of Russia)",gu,tass.ru,3000,6,32,1866
-The Wire (India),gr,thewire.in,2985,3,78,2083
-Reddit,gu,reddit.com,2933,19,102,2254
+Destructoid,nc,destructoid.com,6319,196,1094,4182
+Daily Express,gu,express.co.uk,6232,39,260,5392
+"International Business Times (IBT, IBTimes)",gu,ibtimes.co.in,6069,56,574,3024
+Behind the Voice Actors (BTVA),gr,behindthevoiceactors.com,6059,21,229,3005
+Wikipedia (including The Signpost),gu,wikipedia.org,6052,1,41,4399
+The Washington Times,nc,washingtontimes.com,5866,41,226,4971
+Den of Geek,gr,denofgeek.com,5804,205,785,4517
+"The Guardian (TheGuardian.com, The Manchester Guardian, The Guardian Weekly, The Observer)",gr,guardian.co.uk,5698,102,329,4488
+The Village Voice (pre-2020),gr,villagevoice.com,5666,112,663,4907
+Vanity Fair,gr,vanityfair.com,5600,131,596,4673
+Idolator,gr,idolator.com,5581,65,1372,3425
+Gizmodo,gr,gizmodo.com,5232,70,397,4193
+The Conversation,gr,theconversation.com,5189,60,123,4272
+Amazon,gu,amazon.co.jp,5074,16,445,2146
+Space.com,gr,space.com,5004,170,350,2884
+ZDNET (October 2020present); ZDNET (pre–October 2020),gu,zdnet.com,4958,15,153,3388
+TV.com,gu,tv.com,4885,29,290,3314
+Who's Who (UK),gu,ukwhoswho.com,4794,25,49,3522
+"Amnesty International (Amnesty, AI)",gr,amnesty.org,4785,4,92,2991
+Associated Press (AP),gr,ap.org,4756,29,138,3208
+Vogue,gr,vogue.com,4586,74,299,3320
+Genius (Rap Genius),nc,genius.com,4582,23,209,3100
+Mashable (non-sponsored content); Mashable (sponsored content),gu,mashable.com,4557,23,279,3780
+BuzzFeed; BuzzFeed News,nc,buzzfeed.com,4487,24,297,3696
+"RhythmOne (AllMusic, AllMovie pre–2024, AllGame, All Media Guide, AllRovi)",nc,allgame.com,4437,143,438,2857
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.co.uk,4405,31,235,3609
+"Anadolu Agency (controversial topics, international politics) (AA); Anadolu Agency (general topics) (AA)",gu,aa.com.tr,4192,3,71,2815
+Al Arabiya,nc,alarabiya.net,4164,0,43,2732
+Deseret News,gr,deseret.com,4112,33,171,2806
+"Scientific American (SA, SciAm)",gr,scientificamerican.com,4097,70,150,3581
+Mail & Guardian,gr,mg.co.za,4052,11,60,2272
+"Guinness World Records (The Guinness Book of Records, The Guinness Book of World Records)",nc,guinnessworldrecords.com,4008,61,184,2806
+Sportskeeda,gu,sportskeeda.com,3934,6,150,2743
+"The Register (""El Reg"")",gr,theregister.co.uk,3923,13,99,2878
+RIA Novosti,nc,ria.ru,3913,4,50,2528
+"International Business Times (IBT, IBTimes)",gu,ibtimes.com,3911,40,173,3481
+Al Jazeera,gr,aljazeera.net,3848,6,68,2266
+"History (History Channel, History.com)",gu,history.com,3819,48,139,3223
+Us Weekly,nc,usmagazine.com,3729,37,271,2766
+Bustle,nc,bustle.com,3686,27,290,3102
+The Diplomat,gr,thediplomat.com,3668,10,46,2671
+Arab News,nc,arabnews.com,3548,6,59,2539
+Geni.com,d,geni.com,3463,3,33,2797
+Kickstarter,gu,kickstarter.com,3456,5,67,2223
+Encyclopedia Astronautica,nc,astronautix.com,3447,11,76,1652
+PinkNews,gr,pinknews.co.uk,3257,18,127,1976
+Jewish Virtual Library (JVL),gu,jewishvirtuallibrary.org,3205,5,59,2366
+The Daily Dot,nc,dailydot.com,3129,26,186,2163
+Kommersant,gr,kommersant.ru,3043,2,36,1897
+The Spectator,nc,spectator.co.uk,3033,41,103,2616
+Amazon,gu,amazon.de,3015,34,526,2143
+"TASS (ITAR-TASS, Telegraph Agency of the Soviet Union, Information Telegraph Agency of Russia)",gu,tass.ru,3000,6,33,1866
+The Wire (India),gr,thewire.in,2985,3,79,2083
+Reddit,gu,reddit.com,2933,19,103,2254
 The Jewish Chronicle (The JC),nc,thejc.com,2895,4,62,1793
-National Review (NR),nc,nationalreview.com,2880,22,89,2270
-Times Now,nc,timesnownews.com,2693,6,55,2280
-TMZ,nc,tmz.com,2577,11,97,1924
-The Nation,gr,thenation.com,2568,14,53,2248
-LiveJournal,gu,livejournal.com,2536,4,80,1771
-Daily Sabah,gu,dailysabah.com,2339,4,55,1720
-GQ (GQ Magazine),gr,gq.com,2266,40,218,1973
-BuzzFeed News,gr,buzzfeednews.com,2223,9,126,1790
-Washington Examiner,nc,washingtonexaminer.com,2222,8,68,1850
+National Review (NR),nc,nationalreview.com,2880,22,92,2270
+Times Now,nc,timesnownews.com,2693,6,58,2280
+Axios,gr,axios.com,2677,4,51,1951
+"AVN (Adult Video News, AVN Magazine)",gr,avn.com,2634,1,50,704
+TMZ,nc,tmz.com,2577,12,101,1924
+The Nation,gr,thenation.com,2568,14,55,2248
+LiveJournal,gu,livejournal.com,2536,4,76,1771
+TED,nc,ted.com,2527,5,31,1908
+"Business Insider (culture); Business Insider (excluding culture) (Insider, Markets Insider, Tech Insider)",nc,insider.com,2525,40,324,2036
+Mother Jones (MoJo),gr,motherjones.com,2467,7,76,2076
+"TASS (ITAR-TASS, Telegraph Agency of the Soviet Union, Information Telegraph Agency of Russia)",gu,tass.com,2434,6,36,1325
+"International Business Times (IBT, IBTimes)",gu,ibtimes.co.uk,2348,9,133,2088
+MS NOW (MSNBC),gr,msnbc.com,2343,19,96,1962
+Daily Sabah,gu,dailysabah.com,2339,4,62,1720
+GQ (GQ Magazine),gr,gq.com,2266,41,224,1973
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.ca,2236,7,78,1802
+BuzzFeed News,gr,buzzfeednews.com,2223,9,128,1790
+Washington Examiner,nc,washingtonexaminer.com,2222,8,70,1850
 "Encyclopaedia Metallum (Metal Archives, MA)",d,metal-archives.com,2205,1,20,1704
 Gazeta Wyborcza,gr,wyborcza.pl,2191,1,25,1477
-Heavy.com,nc,heavy.com,2181,11,106,1971
+Heavy.com,nc,heavy.com,2181,11,108,1971
+Pinkvilla,gu,pinkvilla.com,2154,1,33,1345
 "RealClearPolitics (RCP, RealClearInvestigations)",nc,realclearpolitics.com,2097,5,26,1629
-Statista,gu,statista.com,2074,12,32,1638
-Pew Research Center,gr,pewresearch.org,2048,3,52,1328
+Statista,gu,statista.com,2074,16,35,1638
+Pew Research Center,gr,pewresearch.org,2048,4,52,1328
 Last.fm,d,last.fm,2042,4,27,1877
-"Atlas Obscura (""articles"" articles); Atlas Obscura (""places"" articles)",gu,atlasobscura.com,2013,12,53,1914
+"Vice Media (Garage, Vice, Vice News, Motherboard)",nc,refinery29.com,2032,17,148,1753
+Eurogamer (USgamer),gr,usgamer.net,1990,99,536,1409
 Snopes,gr,snopes.com,1985,18,84,1533
+Pew Research Center,gr,pewforum.org,1983,8,42,1051
+"New York Post (NY Post, New York Evening Post, Page Six, Decider) (entertainment)",nc,decider.com,1982,10,115,1749
 Common Sense Media (CSM),gr,commonsensemedia.org,1976,15,121,1852
 Bild,gu,bild.de,1968,2,65,1171
-Southern Poverty Law Center (SPLC),gr,splcenter.org,1960,5,39,1059
+Southern Poverty Law Center (SPLC),gr,splcenter.org,1960,5,38,1059
 ProPublica,gr,propublica.org,1956,5,30,1465
 "Rate Your Music (RYM, Cinemos, Glitchwave, Sonemic)",d,rateyourmusic.com,1955,2,23,1658
-Daily Kos,gu,dailykos.com,1917,4,17,1579
+Daily Kos,gu,dailykos.com,1917,4,16,1579
+Reason,gr,reason.com,1900,7,83,1380
 The Intercept,gr,theintercept.com,1891,0,30,1453
 Investopedia,gu,investopedia.com,1878,2,4,1448
-Digital Trends,gr,digitaltrends.com,1870,23,157,1660
-Game Informer,gr,gameinformer.com,1743,44,286,1352
+Digital Trends,gr,digitaltrends.com,1870,23,155,1660
+Advameg (City-Data),gu,fundinguniverse.com,1849,6,11,1648
+Cosmopolitan,nc,cosmopolitan.com,1821,16,152,1583
+MetalSucks,nc,metalsucks.net,1788,12,72,1243
+Game Informer,gr,gameinformer.com,1743,43,290,1352
 PolitiFact (PunditFact),gr,politifact.com,1743,8,46,1117
 NNDB (Notable Names Database),d,nndb.com,1728,3,23,1149
-Radio Free Asia (RFA),gr,rfa.org,1726,5,10,1093
+Radio Free Asia (RFA),gr,rfa.org,1726,5,8,1093
+Planespotters.net,gu,planespotters.net,1724,7,17,1297
 The Next Web (TNW),nc,thenextweb.com,1673,2,27,1333
+Entrepreneur (Entrepreneur India),nc,entrepreneur.com,1662,1,15,1421
 Meduza,gr,meduza.io,1635,0,9,920
 GLAAD,gr,glaad.org,1609,9,44,915
-WhoSampled,gu,whosampled.com,1551,0,32,1226
-Asian News International (ANI),nc,aninews.in,1547,2,16,1328
+WhoSampled,gu,whosampled.com,1551,0,31,1226
+Asian News International (ANI),nc,aninews.in,1547,3,16,1328
+Fox News (news excluding politics and science),nc,foxbusiness.com,1529,8,32,1330
 Answers.com (WikiAnswers),gu,answers.com,1525,4,18,1437
 FilmAffinity,gu,filmaffinity.com,1518,1,10,1081
-Hardcore Gaming 101,gr,hardcoregaming101.net,1515,61,211,1015
+Hardcore Gaming 101,gr,hardcoregaming101.net,1515,62,213,1015
+"Popular Mechanics (UFOs, UAPs) (PopMech)",nc,popularmechanics.com,1490,20,54,1336
 Democracy Now!,nc,democracynow.org,1483,5,35,1166
-XBIZ,nc,xbiz.com,1461,0,23,460
+"Anti-Defamation League (ADL) (Israeli–Palestinian conflict, including related antisemitism); Anti-Defamation League (ADL) (antisemitism, excluding Israel or Zionism); Anti-Defamation League (ADL) (excluding the Israeli–Palestinian conflict and Zionism)",gu,adl.org,1472,4,26,922
+XBIZ,nc,xbiz.com,1461,0,22,460
 Advameg (City-Data),gu,city-data.com,1454,2,13,1306
+Findmypast,gu,findmypast.co.uk,1437,31,36,871
+Haaretz (Ḥadashot Ha'aretz),gr,haaretz.co.il,1428,1,17,1020
+"New York (Vulture, The Cut, Grub Street, Daily Intelligencer)",gr,thecut.com,1402,25,74,1217
+"New York Post (NY Post, New York Evening Post, Page Six) (excluding entertainment); New York Post (NY Post, New York Evening Post, Page Six, Decider) (entertainment)",gu,pagesix.com,1396,11,82,1165
+Army Recognition,gu,armyrecognition.com,1370,0,3,730
+Simple Flying,d,simpleflying.com,1349,5,62,795
 Tasnim News Agency,d,tasnimnews.com,1347,0,2,987
-Lenta.ru (March 2014present),d,lenta.ru,1335,5,40,981
-Boing Boing,nc,boingboing.net,1332,7,48,1147
+Lenta.ru (March 2014present),d,lenta.ru,1335,5,41,981
+Boing Boing,nc,boingboing.net,1332,7,50,1147
 La Patilla,nc,lapatilla.com,1332,0,23,276
+"Dotdash Meredith (About.com, The Balance, Lifewire, The Spruce, ThoughtCo, TripSavvy, Verywell)",nc,thoughtco.com,1277,12,46,1172
+Inquisitr,gu,inquisitr.com,1277,15,71,1177
+LionhearTV,gu,lionheartv.net,1238,1,6,530
 SCOTUSblog,gr,scotusblog.com,1220,5,55,769
-Middle East Monitor (MEMO),nc,middleeastmonitor.com,1141,0,4,829
-Debrett's,gr,debretts.com,1106,5,11,942
-The Mary Sue,gr,themarysue.com,1065,17,85,907
-Gawker,gu,gawker.com,1052,3,51,892
-WikiLeaks,gu,wikileaks.org,1051,3,4,689
-Christian Broadcasting Network (CBN),nc,cbn.com,1047,3,56,868
-Cato Institute,nc,cato.org,1029,1,26,683
+Sputnik,d,sputniknews.com,1165,0,25,711
+Army Recognition,gu,navyrecognition.com,1164,0,9,643
+Middle East Monitor (MEMO),nc,middleeastmonitor.com,1141,0,10,829
+GQ (GQ Magazine),gr,gq-magazine.co.uk,1131,25,134,984
+Debrett's,gr,debretts.com,1106,5,12,942
+The Mary Sue,gr,themarysue.com,1065,17,87,907
+Wired (Wired UK),gr,wired.co.uk,1063,3,25,987
+Gawker,gu,gawker.com,1052,3,50,892
+WikiLeaks,gu,wikileaks.org,1051,3,5,689
+Christian Broadcasting Network (CBN),nc,cbn.com,1047,4,56,868
+Amazon,gu,amazon.fr,1044,12,173,745
+Cato Institute,nc,cato.org,1029,2,26,683
+"The Times (The Times of London, The London Times, The Sunday Times)",gr,thesundaytimes.co.uk,1028,10,37,930
 World Socialist Web Site (WSWS),nc,wsws.org,1022,4,37,884
 The Green Papers,nc,thegreenpapers.com,1007,1,5,598
 TorrentFreak (TF),gr,torrentfreak.com,1007,0,28,392
-Mediaite,nc,mediaite.com,997,5,29,766
+Mediaite,nc,mediaite.com,997,5,30,766
 ThinkProgress,nc,thinkprogress.org,987,4,35,859
 Antiwar.com,gu,antiwar.com,971,0,4,171
-The Heritage Foundation (The Daily Signal),d,dailysignal.com,0,0,0,0
-"The Register (""El Reg"")",gr,theregister.com,945,5,29,732
-JAMA (The Journal of the American Medical Association),gr,jamanetwork.com,937,2,19,811
-International Fact-Checking Network (IFCN),gr,poynter.org,925,3,15,720
+The Heritage Foundation (The Daily Signal),d,heritage.org,971,5,24,744
+Amazon,gu,amazon.ca,954,9,127,738
+Jacobin,nc,jacobinmag.com,952,0,24,778
+Inter Press Service (IPS),gr,ipsnews.net,946,3,19,869
+"The Register (""El Reg"")",gr,theregister.com,945,5,30,732
+JAMA (The Journal of the American Medical Association),gr,jamanetwork.com,937,2,20,811
+Jezebel,nc,jezebel.com,926,2,62,856
 LWN.net (Linux Weekly News),gr,lwn.net,916,0,6,581
-Baidu Baike (Baidu Wiki),d,baidu.com,874,0,1,653
-Healthline,d,healthline.com,870,1,12,767
-iNaturalist,gu,inaturalist.org,865,1,5,811
-Skeptical Inquirer,gr,csicop.org,858,14,18,543
-"Association of Religion Data Archives (ARDA, Pew–Templeton Global Religious Futures)",nc,thearda.com,856,3,13,588
-The New Republic,gr,newrepublic.com,840,2,20,736
-WhatCulture,gu,whatculture.com,840,8,100,746
-Acclaimed Music,gu,acclaimedmusic.net,835,43,136,705
-Sky News Australia,nc,skynews.com.au,833,2,23,705
+The South African,nc,thesouthafrican.com,881,1,8,699
+Healthline,d,healthline.com,870,2,11,767
+iNaturalist,gu,inaturalist.org,865,1,4,811
+"Association of Religion Data Archives (ARDA, Pew–Templeton Global Religious Futures)",nc,thearda.com,856,2,13,588
+Far Out,gu,faroutmagazine.co.uk,853,17,81,758
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.in,840,17,45,724
+The New Republic,gr,newrepublic.com,840,2,22,736
+WhatCulture,gu,whatculture.com,840,8,101,746
+Acclaimed Music,gu,acclaimedmusic.net,835,43,139,705
+Sky News Australia (News24),nc,skynews.com.au,833,2,23,705
 "Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,stackexchange.com,830,2,4,693
-Patheos,gu,patheos.com,810,1,14,694
+Patheos,gu,patheos.com,810,1,16,694
 Indiegogo,gu,indiegogo.com,796,3,7,664
-"TRT World (TRT, Türkiye Radyo ve Televizyon, Turkish Radio and Television)",nc,trtworld.com,744,1,8,636
+"TRT World (TRT, Türkiye Radyo ve Televizyon, Turkish Radio and Television)",nc,trtworld.com,744,1,9,636
 "Joshua Project (Believers in Christ from a Muslim Background: A Global Census, WEC International)",gu,joshuaproject.net,738,0,3,552
 Social Blade,nc,socialblade.com,732,0,39,323
-AskMen,nc,askmen.com,718,8,70,547
-The Weekly Standard,gr,weeklystandard.com,715,4,23,616
-Xinhua News Agency (New China News Agency),nc,news.cn,643,0,6,533
+AskMen,nc,askmen.com,718,7,71,547
+The Weekly Standard,gr,weeklystandard.com,715,3,23,616
+MEAWW (Media Entertainment Arts WorldWide),gu,meaww.com,670,1,24,580
+Morning Star (UK),nc,morningstaronline.co.uk,658,1,12,497
+Xinhua News Agency (New China News Agency),nc,news.cn,643,1,6,533
+We Got This Covered,gu,wegotthiscovered.com,632,3,29,542
+Spirit of Metal,gu,spirit-of-metal.com,612,0,2,467
 Alexa Internet,nc,alexa.com,605,2,7,412
 Wikidata,gu,wikidata.org,590,0,2,462
 Media Matters for America (MMfA),nc,mediamatters.org,576,2,15,408
+Game Developer (Gamasutra),gr,gamedeveloper.com,558,31,54,372
+Amazon,gu,amazon.in,549,3,39,392
 Raw Story,gu,rawstory.com,549,1,9,482
-Daily Star (UK),d,dailystar.co.uk,542,0,61,424
-Science-Based Medicine,nc,sciencebasedmedicine.org,535,0,8,338
+PR Newswire,gu,prnewswire.co.uk,543,5,23,511
+Daily Star (UK),d,dailystar.co.uk,542,0,60,424
+Preprints,gu,biorxiv.org,541,7,21,472
+Science-Based Medicine,nc,sciencebasedmedicine.org,535,0,9,338
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.fr,531,0,8,463
 Bellingcat,gr,bellingcat.com,521,0,8,361
-Dexerto,gu,dexerto.com,504,2,15,388
+Distractify,gu,distractify.com,511,2,23,476
+Dexerto,nc,dexerto.com,504,2,16,388
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.it,488,0,3,322
+Preprints,gu,arxiv.org,488,5,11,376
 TikTok (Douyin),gu,tiktok.com,488,0,9,381
-Playboy,gr,playboy.com,483,10,25,392
+Playboy,gr,playboy.com,483,9,26,392
+ABC News (USA),gr,abcnews.com,475,4,27,378
 Agence France-Presse (AFP),gr,afp.com,464,0,4,375
 AlterNet,gu,alternet.org,457,1,12,423
 Newslaundry,gr,newslaundry.com,448,0,14,304
 Daily NK,nc,dailynk.com,446,0,3,278
-Townhall,nc,townhall.com,443,2,13,376
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.es,444,0,14,351
+Townhall,nc,townhall.com,443,2,14,376
 MDPI (Multidisciplinary Digital Publishing Institute),nc,mdpi.com,438,4,3,386
-Wen Wei Po,d,wenweipo.com,420,1,6,368
+Pride.com,nc,pride.com,432,1,31,336
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.com.au,428,3,16,383
+Flags of the World (FOTW),gu,fotw.info,425,1,6,253
+Wen Wei Po,d,wenweipo.com,420,1,5,368
 ScienceBlogs,nc,scienceblogs.com,411,8,23,326
-The American Conservative (TAC),nc,theamericanconservative.com,404,2,10,315
+The American Conservative (TAC),nc,theamericanconservative.com,404,2,11,315
+"Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,stackoverflow.com,403,1,2,311
 Middle East Media Research Institute (MEMRI),nc,memri.org,400,2,9,301
-Worldometer (Worldometers),gu,worldometers.info,389,0,1,304
+Worldometer (Worldometers),gu,worldometers.info,389,1,1,304
+"New York (Vulture, The Cut, Grub Street, Daily Intelligencer)",gr,grubstreet.com,387,1,14,320
+RIA Novosti,nc,rian.ru,373,1,3,285
 DeviantArt,gu,deviantart.com,356,8,33,245
 The Washington Free Beacon (2012–2018); The Washington Free Beacon (2019–present),gu,freebeacon.com,356,1,7,309
-Cracked.com,gu,cracked.com,302,4,13,271
+Skeptical Inquirer,gr,skepticalinquirer.org,328,3,4,241
+Cracked.com,gu,cracked.com,302,4,14,271
+"International Business Times (IBT, IBTimes)",gu,ibtimes.sg,296,0,11,256
+Pew Research Center,gr,pewglobal.org,294,0,1,212
+Amazon,gu,amazon.it,289,0,62,247
+Benzinga,gu,benzinga.com,277,0,5,260
 Quackwatch,nc,quackwatch.org,277,0,4,207
 "Indymedia (Independent Media Center, IMC)",gu,indymedia.org,276,0,5,238
+Royal Central,d,royalcentral.co.uk,275,2,3,229
+"Dotdash Meredith (About.com, The Balance, Lifewire, The Spruce, ThoughtCo, TripSavvy, Verywell)",nc,lifewire.com,260,0,10,223
 An Phoblacht,gu,anphoblacht.com,259,3,4,216
+Le Monde diplomatique,gr,mondediplo.com,258,2,6,240
 Fairness and Accuracy in Reporting (FAIR),nc,fair.org,256,0,7,203
+The EurAsian Times,gu,eurasiantimes.com,255,0,8,197
+Amazon,gu,amazon.es,250,2,54,202
 The Electronic Intifada (EI),gu,electronicintifada.net,249,1,3,193
 SparkNotes,nc,sparknotes.com,244,1,19,208
-Le Monde diplomatique,gr,monde-diplomatique.fr,242,1,2,223
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffpostmaghreb.com,242,0,1,189
+Kommersant,gr,kommersant.com,239,0,5,189
 Al-Manar (controversial topics); Al-Manar (general topics),gu,almanar.com.lb,238,0,0,168
+"Dotdash Meredith (About.com, The Balance, Lifewire, The Spruce, ThoughtCo, TripSavvy, Verywell)",nc,thebalance.com,229,0,6,194
+Le Monde diplomatique,gr,monde-diplomatique.fr,229,1,3,210
 The Skeptic's Dictionary,nc,skepdic.com,224,1,1,187
 Quora,gu,quora.com,220,1,2,201
 Human Events,nc,humanevents.com,216,1,3,190
+"Association of Religion Data Archives (ARDA, Pew–Templeton Global Religious Futures)",nc,globalreligiousfutures.org,213,1,2,159
 Mondoweiss,nc,mondoweiss.net,208,0,1,167
 Sixth Tone (general topics); Sixth Tone (politics),gu,sixthtone.com,206,0,4,179
 OKO.press,gr,oko.press,205,0,2,104
 Burke's Peerage,gr,burkespeerage.com,204,1,1,182
+"Business Insider (culture); Business Insider (excluding culture) (Insider, Markets Insider, Tech Insider)",nc,thisisinsider.com,196,0,14,180
+Pew Research Center,gr,people-press.org,193,1,1,147
+SourceWatch,gu,sourcewatch.org,192,0,2,147
+Pew Research Center,gr,pewinternet.org,188,0,4,122
+"Dotdash Meredith (About.com, The Balance, Lifewire, The Spruce, ThoughtCo, TripSavvy, Verywell)",nc,tripsavvy.com,187,1,0,175
+"International Business Times (IBT, IBTimes)",gu,ibtimes.com.au,187,1,12,178
 Australian Strategic Policy Institute (ASPI),nc,aspi.org.au,185,17,6,138
-Hope not Hate (Searchlight),gr,hopenothate.org.uk,184,0,9,135
-Know Your Meme (KYM),gu,knowyourmeme.com,184,2,9,159
-LADbible,gu,ladbible.com,183,1,5,171
-TV Tropes,gu,tvtropes.org,180,1,4,172
+Amazon,gu,amazon.com.au,184,2,10,136
+Know Your Meme (KYM),gu,knowyourmeme.com,184,2,7,159
+LADbible,gu,ladbible.com,183,1,6,171
+Hope not Hate (Searchlight),gr,hopenothate.org.uk,182,0,9,133
+Sputnik,d,voiceofrussia.com,180,1,6,152
+TV Tropes,gu,tvtropes.org,180,1,5,172
 Wikinews,gu,wikinews.org,177,1,3,153
+"Indymedia (Independent Media Center, IMC)",gu,indymedia.org.uk,172,0,8,129
+"Dotdash Meredith (About.com, The Balance, Lifewire, The Spruce, ThoughtCo, TripSavvy, Verywell)",nc,thespruce.com,166,2,4,159
 PanAm Post,gu,panampost.com,166,0,8,120
 Findmypast,gu,findmypast.com,165,0,6,150
-"NewsNation (UFOs, UAPs); NewsNation (general topics)",gu,newsnationnow.com,147,0,2,50
+"Fandom wikis (Wikia, Wikicities)",gu,gamepedia.com,160,0,1,123
+"Indymedia (Independent Media Center, IMC)",gu,indybay.org,159,0,5,122
+Aon,gr,aon.com,158,0,13,116
+"Fandom wikis (Wikia, Wikicities)",gu,wikia.com,154,0,6,94
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.jp,147,1,7,136
+NewsNation (general topics),gr,newsnationnow.com,147,0,2,50
 Center for Economic and Policy Research (CEPR),nc,cepr.net,145,0,2,109
+"Fandom wikis (Wikia, Wikicities)",gu,fandom.com,145,1,10,83
+The Heritage Foundation (The Daily Signal),d,dailysignal.com,142,1,6,129
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.kr,142,0,0,117
 Marquis Who's Who (Who's Who in America),gu,marquiswhoswho.com,140,1,2,135
 The Onion,gu,theonion.com,138,1,9,78
 "CESNUR (Centro Studi sulle Nuove Religioni, Center for Studies on New Religions, Bitter Winter)",gu,cesnur.org,132,0,1,101
+Metro (UK); Metro (UK) (soap operas),gu,metro.news,132,1,4,128
+Pew Research Center,gr,pewsocialtrends.org,132,0,6,100
 Al Mayadeen,d,almayadeen.net,131,0,3,117
+Ars Technica,gr,arstechnica.co.uk,131,0,6,118
+Pew Research Center,gr,pewhispanic.org,130,0,1,77
+Weather2Travel.com,gu,weather2travel.com,125,0,0,90
 EurAsia Daily (EADaily),d,eadaily.com,121,0,0,108
+Pew Research Center,gr,journalism.org,120,0,3,82
+China Daily,nc,chinadailyhk.com,118,0,1,110
+"Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,mathoverflow.net,118,0,2,102
 Coda Media (Coda Story),gr,codastory.com,109,0,3,98
-CounterPunch,gu,counterpunch.org,109,0,1,73
+CounterPunch,gu,counterpunch.org,109,0,2,73
+China Daily,nc,chinadailyasia.com,108,0,1,102
+Daily Mail (MailOnline),d,dailymail.com,107,0,3,89
+Land Transport Guru,gu,landtransportguru.net,106,0,1,58
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.gr,104,0,1,80
+TV Guide,gr,tvguidemagazine.com,104,1,15,87
+Eurogamer (USgamer),gr,eurogamer.de,95,6,15,78
+GameSpot,gr,gamespot.co.uk,95,3,26,63
+Preprints,gu,medrxiv.org,94,0,0,62
+"Indymedia (Independent Media Center, IMC)",gu,indymedia.ie,93,0,1,82
 The Truth About Guns (TTAG),gu,thetruthaboutguns.com,93,0,0,78
+The Spectator,nc,spectator.us,88,0,2,76
+Deadline Hollywood,gr,deadlinehollywooddaily.com,82,0,7,41
+"Association of Religion Data Archives (ARDA, Pew–Templeton Global Religious Futures)",nc,gordonconwell.edu,81,0,0,48
+Genius (Rap Genius),nc,rapgenius.com,81,1,0,60
 Venezuelanalysis,gu,venezuelanalysis.com,81,0,1,66
+Correo del Orinoco,gu,correodelorinoco.gob.ve,80,0,0,74
 NGO Monitor (Non-governmental Organization Monitor),gu,ngo-monitor.org,79,0,0,56
+Amazon,gu,amazon.cn,78,1,13,66
+Quadrant,gu,quadrant.org.au,76,0,0,59
+112 Ukraine,gu,112.international,74,0,1,61
 GoFundMe (YouCaring),gu,gofundme.com,72,0,2,66
 Consortium News,gu,consortiumnews.com,71,0,1,59
 PinkNews,gr,thepinknews.com,71,2,3,55
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffpostbrasil.com,67,0,1,60
 Climate Feedback,gr,climatefeedback.org,63,0,0,36
+Advameg (City-Data),gu,company-histories.com,62,0,0,60
 Victims of Communism Memorial Foundation (VOC),gu,victimsofcommunism.org,62,0,4,52
 VGChartz,gu,vgchartz.com,60,0,2,51
+Middle East Media Research Institute (MEMRI),nc,memritv.org,59,0,0,49
+Independent Journal Review (IJR),nc,ijr.com,54,0,6,51
+Daily Star (UK),d,thestar.ie,53,0,0,49
+Hope not Hate (Searchlight),gr,searchlightmagazine.com,53,0,1,34
 IslamQA.info (Islam Question & Answer),nc,islamqa.info,50,0,0,31
+"RT (Russia Today, ANO TV-Novosti, Ruptly, Redfish, Maffick)",d,rt.com,50,0,0,6
 "Euro-Mediterranean Human Rights Monitor (EMHRM, Euro-Med Monitor, Euro-Med HRM)",nc,euromedmonitor.org,48,0,0,37
+The Canary,gu,thecanary.co,45,0,0,37
+Inter Press Service (IPS),gr,ipsnoticias.net,45,0,0,45
+Eurogamer (USgamer),gr,eurogamer.pt,42,0,5,36
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.com.mx,41,1,1,35
+HuffPost (excluding politics) (The Huffington Post); HuffPost (politics) (The Huffington Post),nc,huffingtonpost.de,41,0,0,39
 Journal of Scientific Exploration,d,scientificexploration.org,41,0,1,33
 The Needle Drop,nc,theneedledrop.com,41,0,3,40
 Daily Mail (MailOnline),d,dailymail.co.uk,40,0,0,17
+universeguide.com,d,universeguide.com,40,1,0,38
+"Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,superuser.com,39,0,0,35
 WatchMojo,gu,watchmojo.com,38,0,9,33
-"Media Research Center (MRC, CNSNews.com, Cybercast News Service, MRCTV, NewsBusters)",gu,mediaresearch.org,32,0,3,25
+"RT (Russia Today, ANO TV-Novosti, Ruptly, Redfish, Maffick)",d,russiatoday.ru,37,0,1,35
+Eurogamer (USgamer),gr,eurogamer.es,36,1,7,36
+"Dotdash Meredith (About.com, The Balance, Lifewire, The Spruce, ThoughtCo, TripSavvy, Verywell)",nc,verywell.com,32,0,0,29
 "Office of Cuba Broadcasting (Radio y Televisión Martí, RyTM, martinoticias.com)",d,martinoticias.com,32,0,1,32
+Amazon,gu,amazon.com.br,31,0,0,25
 Heat Street,gu,heatst.com,31,0,1,27
+RIA Novosti,nc,rian.com.ua,31,0,0,26
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,ntdtv.com,30,0,0,28
+Eurogamer (USgamer),gr,eurogamer.pl,27,0,1,27
+Tasnim News Agency,d,tn.ai,25,0,0,18
+The Wire (India),gr,thewirehindi.com,25,0,0,25
 The Daily Wire,gu,dailywire.com,24,0,0,7
-"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.de,22,0,1,22
-Inter Press Service (IPS),gr,ips.org,21,0,0,20
-"Blaze Media (BlazeTV, Conservative Review, CRTV, TheBlaze)",gu,theblaze.com,20,0,0,6
+"Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,askubuntu.com,23,0,0,17
+"Vice Media (Garage, Vice, Vice News, Motherboard)",nc,vicetv.com,22,0,0,22
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,visiontimes.com,21,0,0,21
+"Blaze Media (BlazeTV, Conservative Review, CRTV, TheBlaze)",gu,theblaze.com,20,0,1,6
+The Debrief,d,thedebrief.org,19,0,0,18
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,secretchina.com,19,0,0,18
+Eurogamer (USgamer),gr,eurogamer.cz,18,0,0,12
 The Skwawkbox,gu,skwawkbox.org,18,0,0,11
-SourceWatch,gu,exposedbycmd.org,15,0,0,12
+Amazon,gu,amazon.com.mx,17,0,1,14
+GoFundMe (YouCaring),gu,youcaring.com,16,0,0,13
+The Points Guy (TPG),d,thepointsguy.com,16,0,0,15
+"The Guardian (TheGuardian.com, The Manchester Guardian, The Guardian Weekly, The Observer)",gr,theguardian.co.uk,15,0,1,6
+"Indymedia (Independent Media Center, IMC)",gu,midiaindependente.org,14,0,0,13
+"Stack Exchange (Stack Overflow, MathOverflow, Ask Ubuntu)",gu,serverfault.com,14,0,0,14
+"World Christian Database, World Christian Encyclopedia, and World Religion Database (WCD, WCE, WRD)",nc,worldreligiondatabase.org,14,0,0,12
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes-romania.com,13,0,0,11
 "Zero Hedge (ZeroHedge, ZH)",d,zerohedge.com,13,0,0,2
-Check Your Fact; The Daily Caller,d,dailycaller.com,12,0,0,3
+The Cradle,d,thecradle.co,12,0,0,12
+The Daily Caller,d,dailycaller.com,12,0,0,3
+Dexerto,nc,dexerto.es,12,0,0,6
 The Dorchester Review,gu,dorchesterreview.ca,12,0,0,6
 Guido Fawkes,gu,order-order.com,12,0,0,3
-Red Ventures,gu,redventures.com,11,0,0,5
+"Indymedia (Independent Media Center, IMC)",gu,ucimc.org,12,0,0,11
 Change.org,gu,change.org,10,0,0,7
+Jacobin,nc,catalyst-journal.com,10,0,0,10
 "The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,thesun.co.uk,10,0,0,4
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.de,9,0,1,9
+"Infowars (NewsWars, Banned.video, National File)",d,nationalfile.com,9,0,0,8
 The New American,gu,thenewamerican.com,9,0,0,4
 CoinDesk,gu,coindesk.com,8,0,0,4
-"RhythmOne (AllMusic, AllMovie pre-2024, AllGame, All Media Guide, AllRovi)",nc,rhythmone.com,8,0,0,4
+"Indymedia (Independent Media Center, IMC)",gu,indymedia.nl,8,0,0,8
+"Media Research Center (MRC, CNSNews.com, Cybercast News Service, MRCTV, NewsBusters)",gu,mrc.org,8,0,1,3
+"The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,dreamteamfc.com,8,0,0,8
 Urban Dictionary,gu,urbandictionary.com,8,0,0,7
+"CESNUR (Centro Studi sulle Nuove Religioni, Center for Studies on New Religions, Bitter Winter)",gu,bitterwinter.org,7,0,0,4
+The Federalist,gu,thefederalist.com,7,0,0,3
+"Indymedia (Independent Media Center, IMC)",gu,phillyimc.org,7,0,0,7
+Metal-experience.com,gu,metal-experience.com,7,0,1,7
+"RealClearPolitics (RCP, RealClearInvestigations)",nc,realclearinvestigations.com,7,0,0,7
 Best Gore,d,bestgore.com,6,0,0,1
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.ru,6,0,0,6
+"Fandom wikis (Wikia, Wikicities)",gu,wikia.org,6,0,0,5
 Quillette,gu,quillette.com,6,0,0,3
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epoch-archive.com,5,0,0,5
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.co.kr,5,0,0,5
+Eurogamer (USgamer),gr,eurogamer.nl,5,0,2,5
+Inter Press Service (IPS),gr,ipscuba.net,5,0,0,5
+Marquis Who's Who (Who's Who in America),gu,whoswhoinamerica.com,5,0,0,5
+"Media Research Center (MRC, CNSNews.com, Cybercast News Service, MRCTV, NewsBusters)",gu,newsbusters.org,5,0,0,1
 RedState,gu,redstate.com,5,0,0,2
+"World Christian Database, World Christian Encyclopedia, and World Religion Database (WCD, WCE, WRD)",nc,worldchristiandatabase.org,5,0,2,4
+Xinhua News Agency (New China News Agency),nc,chinaview.cn,5,0,0,5
 Ad Fontes Media,gu,adfontesmedia.com,4,0,0,1
+Check Your Fact,gr,checkyourfact.com,4,0,0,4
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,trithucvn.net,4,0,0,3
 Examiner.com,gu,examiner.com,4,0,0,4
 HispanTV,d,hispantv.com,4,0,0,1
+"Media Research Center (MRC, CNSNews.com, Cybercast News Service, MRCTV, NewsBusters)",gu,cnsnews.com,4,0,0,2
 MintPress News,d,mintpressnews.com,4,0,0,1
 National Enquirer,d,nationalenquirer.com,4,0,0,1
 "Taki's Magazine (Takimag, Taki's Top Drawer)",d,takimag.com,4,0,0,3
+The Wire (India),gr,thewireurdu.com,4,0,0,4
+"Blaze Media (BlazeTV, Conservative Review, CRTV, TheBlaze)",gu,conservativereview.com,3,0,0,1
 "China Global Television Network (CGTN, CCTV International)",d,cgtn.com,3,0,0,2
-Independent Journal Review (IJR),nc,ijr.org,3,0,0,3
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.se,3,0,0,3
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,nspirement.com,3,0,0,3
+GB News,gu,gbnews.uk,3,0,0,1
 The Mail on Sunday,d,mailonsunday.co.uk,3,0,0,3
+New Eastern Outlook,d,journal-neo.org,3,0,0,2
+Occupy Democrats (Washington Press),d,washingtonpress.com,3,0,0,3
 The Post Millennial,gu,thepostmillennial.com,3,0,0,2
+"The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,thescottishsun.co.uk,3,0,0,2
+Amazon,gu,amazon.com.tr,2,0,0,2
 "ANNA News (Abkhazian Network News Agency, Analytical Network News Agency)",d,anna-news.info,2,0,0,1
 CelebrityNetWorth (CNW),gu,celebritynetworth.com,2,0,0,2
+"CESNUR (Centro Studi sulle Nuove Religioni, Center for Studies on New Religions, Bitter Winter)",gu,cesnur.net,2,0,0,1
 Crunchbase,d,crunchbase.com,2,0,0,2
+Dexerto,nc,dexerto.fr,2,0,0,2
+"Dotdash Meredith (About.com, The Balance, Lifewire, The Spruce, ThoughtCo, TripSavvy, Verywell)",nc,verywellfamily.com,2,0,0,2
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.fr,2,0,0,2
+"The Free Press (The FP, Common Sense)",nc,thefp.com,2,0,1,2
+"International Business Times (IBT, IBTimes)",gu,ibtimes.com.cn,2,0,0,2
 Jihad Watch,d,jihadwatch.org,2,0,0,1
+Kommersant,gr,kommersant.uk,2,0,0,2
+LiveLeak,gu,liveleak.com,2,0,0,1
 Newsmax,d,newsmax.com,2,0,0,1
-Pride.com,nc,heremedia.com,2,0,0,1
+"Rate Your Music (RYM, Cinemos, Glitchwave, Sonemic)",d,sonemic.com,2,0,0,1
+"The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,page3.com,2,0,0,2
+"The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,the-sun.com,2,0,0,2
 The Unz Review,d,unz.com,2,0,0,2
 VDARE,d,vdare.com,2,0,0,2
 The Western Journal (Western Journalism),gu,westernjournal.com,2,0,0,1
 WorldNetDaily (WND),d,wnd.com,2,0,0,1
+Amazon,gu,amazon.nl,1,0,0,1
 Breitbart News,d,breitbart.com,1,0,0,1
-California Globe,gu,kenkurson.com,1,0,0,1
+Daily Mail (MailOnline),d,thisismoney.co.uk,1,0,0,1
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.co.il,1,0,0,1
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.cz,1,0,0,1
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.it,1,0,0,1
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,ntd.com,1,0,0,1
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,theepochtimes.com,1,0,0,1
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,visiontimes.com.au,1,0,0,1
 "FrontPage Magazine (FPM, FrontPageMag.com)",d,frontpagemag.com,1,0,0,1
 The Gateway Pundit (TGP),d,thegatewaypundit.com,1,0,0,1
+Journal of Scientific Exploration,d,journalofscientificexploration.org,1,0,0,1
+JRank,gu,jrank.org,1,0,0,1
 LifeSiteNews (Campaign Life Coalition),d,lifesitenews.com,1,0,0,1
 Media Bias/Fact Check (MBFC),gu,mediabiasfactcheck.com,1,0,0,1
 Occupy Democrats (Washington Press),d,occupydemocrats.com,1,0,0,1
 One America News Network (OANN),d,oann.com,1,0,0,1
 OpIndia,gu,opindia.com,1,0,0,1
 Press TV,d,presstv.ir,1,0,0,1
+"Rate Your Music (RYM, Cinemos, Glitchwave, Sonemic)",d,glitchwave.com,1,0,0,1
 "Republic TV (Republic World, Republic Bharat)",d,republicworld.com,1,0,0,1
+"RT (Russia Today, ANO TV-Novosti, Ruptly, Redfish, Maffick)",d,ruptly.tv,1,0,0,1
+Sputnik,d,sputnik-abkhazia.ru,1,0,0,1
+Sputnik,d,sputniknews.in,1,0,0,1
+Swarajya,gu,swarajyamag.com,1,0,0,1
 Voltaire Network,d,voltairenet.org,1,0,1,1
 X (Twitter),gu,x.com,1,0,0,1
+Xinhua News Agency (New China News Agency),nc,mrdx.cn,1,0,0,1
+112 Ukraine,gu,112.ua,0,0,0,0
+ABC News (USA),gr,abcnews.go.com,0,0,0,0
+Al Mayadeen,d,almayadeen.tv,0,0,0,0
 AllSides,nc,allsides.com,0,0,0,0
+Amazon,gu,amazon.com.sg,0,0,0,0
+Antiwar.com,gu,antiwar.org,0,0,0,0
+Apple Daily,nc,hk.appledaily.com,0,0,0,0
+Baidu Baike (Baidu Wiki),d,b.baidu.com,0,0,0,0
+Baidu Baike (Baidu Wiki),d,baike.baidu.com,0,0,0,0
+Baidu Baike (Baidu Wiki),d,baike.baidu.hk,0,0,0,0
+Baidu Baike (Baidu Wiki),d,wapbaike.baidu.com,0,0,0,0
+Breitbart News,d,biggovernment.com,0,0,0,0
+California Globe,gu,californiaglobe.com,0,0,0,0
 "Centre for Research on Globalisation (CRG, Global Research, globalresearch.ca)",gu,globalresearch.ca,0,0,0,0
-"Dotdash Meredith (About.com, The Balance, Lifewire, The Spruce, ThoughtCo, TripSavvy, Verywell)",nc,people.inc,0,0,0,0
+"Centre for Research on Globalisation (CRG, Global Research, globalresearch.ca)",gu,globalresearch.org,0,0,0,0
+"Centre for Research on Globalisation (CRG, Global Research, globalresearch.ca)",gu,mondialisation.ca,0,0,0,0
+CounterPunch,gu,counterpunch.com,0,0,0,0
+The Daily Caller,d,dailycallernewsfoundation.org,0,0,0,0
+Daily Mail (MailOnline),d,dailym.ai,0,0,0,0
+Daily Mail (MailOnline),d,dailymail.com.au,0,0,0,0
+Daily Mail (MailOnline),d,mailonline.pressreader.com,0,0,0,0
+Daily Mail (MailOnline),d,mailplus.co.uk,0,0,0,0
+Daily Mail (MailOnline),d,travelmail.co.uk,0,0,0,0
+"Dotdash Meredith (About.com, The Balance, Lifewire, The Spruce, ThoughtCo, TripSavvy, Verywell)",nc,verywellhealth.com,0,0,0,0
+"Dotdash Meredith (About.com, The Balance, Lifewire, The Spruce, ThoughtCo, TripSavvy, Verywell)",nc,verywellmind.com,0,0,0,0
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epoch.org.il,0,0,0,0
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,epochtimes.com,0,0,0,0
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,etindonesia.com,0,0,0,0
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,ntdtv.ca,0,0,0,0
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,ntdtv.com.tw,0,0,0,0
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,vibrantdot.co,0,0,0,0
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,visiontimes.fr,0,0,0,0
+"The Epoch Times (New Tang Dynasty Television, Vision Times, Vision China Times)",d,visiontimesjp.com,0,0,0,0
+Ethnicity of Celebs,gu,ethnicelebs.com,0,0,0,0
 Famous Birthdays,gu,famousbirthdays.com,0,0,0,0
+"Fandom wikis (Wikia, Wikicities)",gu,wikicities.com,0,0,0,0
+"The Free Press (The FP, Common Sense)",nc,bariweiss.substack.com,0,0,0,0
+"FrontPage Magazine (FPM, FrontPageMag.com)",d,frontpagemagazine.com,0,0,0,0
 GB News,gu,gbnews.com,0,0,0,0
+Genealogy.eu,d,genealogy.eu,0,0,0,0
+Genealogy.eu,d,genealogy.euweb.cz,0,0,0,0
+Geographic Names Information System (GNIS) (feature classes); Geographic Names Information System (GNIS) (names and locations),gu,geonames.usgs.gov,0,0,0,0
+GEOnet Names Server (GNS) (feature classes); GEOnet Names Server (GNS) (names and locations),gu,geonames.nga.mil,0,0,0,0
 Global Times (Huanqiu Shibao),d,globaltimes.cn,0,0,0,0
+Global Times (Huanqiu Shibao),d,huanqiu.com,0,0,0,0
+GoFundMe (YouCaring),gu,gofund.me,0,0,0,0
+Google Maps (Google Street View),nc,maps.google.com,0,0,0,0
 The Grayzone,d,thegrayzone.com,0,0,0,0
-Jeff Sneider (The InSneider),gr,theinsneider.com,0,0,0,0
+"Hansard (UK Parliament transcripts, House of Commons, House of Lords)",nc,hansard.millbanksystems.com,0,0,0,0
+"Hansard (UK Parliament transcripts, House of Commons, House of Lords)",nc,hansard.parliament.uk,0,0,0,0
+HispanTV,d,hispantv.ir,0,0,0,0
+"Indymedia (Independent Media Center, IMC)",gu,antwerpen-indymedia.be,0,0,0,0
+"Indymedia (Independent Media Center, IMC)",gu,bigmuddyimc.org,0,0,0,0
+"Indymedia (Independent Media Center, IMC)",gu,imc-africa.mayfirst.org,0,0,0,0
+"Indymedia (Independent Media Center, IMC)",gu,indymedia.no,0,0,0,0
+"Indymedia (Independent Media Center, IMC)",gu,indymedia.us,0,0,0,0
+"Indymedia (Independent Media Center, IMC)",gu,indymediapr.org,0,0,0,0
+"Indymedia (Independent Media Center, IMC)",gu,michiganimc.org,0,0,0,0
+"Indymedia (Independent Media Center, IMC)",gu,rogueimc.org,0,0,0,0
+"Indymedia (Independent Media Center, IMC)",gu,tnimc.org,0,0,0,0
+"Infowars (NewsWars, Banned.video, National File)",d,banned.video,0,0,0,0
+"Infowars (NewsWars, Banned.video, National File)",d,infowars.com,0,0,0,0
+"Infowars (NewsWars, Banned.video, National File)",d,infowars.net,0,0,0,0
+"Infowars (NewsWars, Banned.video, National File)",d,infowars.tv,0,0,0,0
+"Infowars (NewsWars, Banned.video, National File)",d,newswars.com,0,0,0,0
+"Infowars (NewsWars, Banned.video, National File)",d,prisonplanet.com,0,0,0,0
+International Fact-Checking Network (IFCN),gr,ifcncodeofprinciples.poynter.org,0,0,0,0
+LifeSiteNews (Campaign Life Coalition),d,lifesite.net,0,0,0,0
 Lulu.com (Lulu Press),gu,lulu.com,0,0,0,0
-MetalSucks,nc,metalsucks.com,0,0,0,0
-MS NOW (MSNBC),gr,msnbc.com,0,0,0,0
+The Mail on Sunday,d,mailonsunday.com,0,0,0,0
+"Media Research Center (MRC, CNSNews.com, Cybercast News Service, MRCTV, NewsBusters)",gu,mrctv.org,0,0,0,0
+MintPress News,d,mintpressnews.cn,0,0,0,0
+MintPress News,d,mintpressnews.es,0,0,0,0
+MintPress News,d,mintpressnews.ru,0,0,0,0
 MyLife (Reunion.com),gu,mylife.com,0,0,0,0
+MyLife (Reunion.com),gu,reunion.com,0,0,0,0
 Natural News (NewsTarget),gu,naturalnews.com,0,0,0,0
+Natural News (NewsTarget),gu,newstarget.com,0,0,0,0
 New Eastern Outlook,d,journal-neo.su,0,0,0,0
 News of the World,d,newsoftheworld.co.uk,0,0,0,0
+News of the World,d,newsoftheworld.com,0,0,0,0
+NewsBlaze,d,newsblaze.com,0,0,0,0
+NewsBlaze,d,newsblaze.com.au,0,0,0,0
 NewsBreak (News Break),d,newsbreak.com,0,0,0,0
+NewsFront,d,news-front.info,0,0,0,0
+NewsFront,d,news-front.su,0,0,0,0
+Newsmax,d,newsmaxtv.com,0,0,0,0
+OpIndia,gu,opindia.in,0,0,0,0
+Press TV,d,presstv.co.uk,0,0,0,0
+Press TV,d,presstv.com,0,0,0,0
+Press TV,d,presstv.tv,0,0,0,0
+"Project Veritas (James O'Keefe, O'Keefe Media Group)",d,okeefemediagroup.com,0,0,0,0
 "Project Veritas (James O'Keefe, O'Keefe Media Group)",d,projectveritas.com,0,0,0,0
+"Rate Your Music (RYM, Cinemos, Glitchwave, Sonemic)",d,cinemos.com,0,0,0,0
+"Republic TV (Republic World, Republic Bharat)",d,republicbharat.com,0,0,0,0
+Rolling Stone (Culture Council),gu,council.rollingstone.com,0,0,0,0
+"RT (Russia Today, ANO TV-Novosti, Ruptly, Redfish, Maffick)",d,actualidad-rt.com,0,0,0,0
+"RT (Russia Today, ANO TV-Novosti, Ruptly, Redfish, Maffick)",d,redfish.media,0,0,0,0
+"RT (Russia Today, ANO TV-Novosti, Ruptly, Redfish, Maffick)",d,rt.rs,0,0,0,0
+"RT (Russia Today, ANO TV-Novosti, Ruptly, Redfish, Maffick)",d,russiatoday.com,0,0,0,0
+"RT (Russia Today, ANO TV-Novosti, Ruptly, Redfish, Maffick)",d,swentr.site,0,0,0,0
+"RT (Russia Today, ANO TV-Novosti, Ruptly, Redfish, Maffick)",d,viory.video,0,0,0,0
+Sky News (UK),gr,news.sky.com,0,0,0,0
+SouthFront (South Front),d,southfront.org,0,0,0,0
+SouthFront (South Front),d,southfront.press,0,0,0,0
+Sputnik,d,armeniasputnik.am,0,0,0,0
+Sputnik,d,latamnews.lat,0,0,0,0
+Sputnik,d,radiosputnik.ria.ru,0,0,0,0
+Sputnik,d,sarabic.ae,0,0,0,0
+Sputnik,d,sputnik-abkhazia.info,0,0,0,0
+Sputnik,d,sputnik-georgia.com,0,0,0,0
+Sputnik,d,sputnik-georgia.ru,0,0,0,0
+Sputnik,d,sputnik-ossetia.com,0,0,0,0
+Sputnik,d,sputnik-ossetia.ru,0,0,0,0
+Sputnik,d,sputnik-tj.com,0,0,0,0
+Sputnik,d,sputnik.az,0,0,0,0
+Sputnik,d,sputnik.by,0,0,0,0
+Sputnik,d,sputnik.kg,0,0,0,0
+Sputnik,d,sputnik.kz,0,0,0,0
+Sputnik,d,sputnik.md,0,0,0,0
+Sputnik,d,sputnikglobe.com,0,0,0,0
+Sputnik,d,sputnikmediabank.com,0,0,0,0
+Sputnik,d,sputniknews-uz.com,0,0,0,0
+Sputnik,d,sputniknews.africa,0,0,0,0
+Sputnik,d,sputniknews.cn,0,0,0,0
+Sputnik,d,sputniknews.gr,0,0,0,0
+Sputnik,d,sputniknews.lat,0,0,0,0
+Sputnik,d,sputniknews.lt,0,0,0,0
+Sputnik,d,sputniknews.ru,0,0,0,0
+Sputnik,d,sputniknews.uz,0,0,0,0
+Sputnik,d,sputniknewslv.com,0,0,0,0
+Sputnik,d,sputnikportal.rs,0,0,0,0
+StarsUnfolded,gu,starsunfolded.com,0,0,0,0
+"The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,sunnation.co.uk,0,0,0,0
+"The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,thesun.ie,0,0,0,0
+"The Sun (UK) (The Sun on Sunday, The Irish Sun, The Scottish Sun, The U.S. Sun)",d,thesun.mobi,0,0,0,0
+Tasnim News Agency,d,tasnimnews.ir,0,0,0,0
+Telesur,d,telesurenglish.net,0,0,0,0
 Telesur,d,telesurtv.net,0,0,0,0
+"The Times (The Times of London, The London Times, The Sunday Times)",gr,thetimes.com,0,0,0,0
+The Times of India (post-1950) (TOI),nc,timesofindia.indiatimes.com,0,0,0,0
+Times Now,nc,timesnow.com,0,0,0,0
+The Unz Review,d,unz.org,0,0,0,0
+Veterans Today,d,veteranstoday.com,0,0,0,0
 Veterans Today,d,vtforeignpolicy.com,0,0,0,0
+WorldNetDaily (WND),d,worldnetdaily.com,0,0,0,0
+Yahoo News,gr,news.yahoo.com,0,0,0,0
 ZoomInfo,gu,zoominfo.com,0,0,0,0

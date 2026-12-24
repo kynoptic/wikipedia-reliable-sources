@@ -28,19 +28,26 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
 
 ### Changed
 
-- The bridge now takes each source's domains from the Perennial Sources table
-  itself, falling back to a Wikidata lookup, and gives each listed domain its
-  own row (the committed ranking is not yet regenerated this way)
+- Each source's domains now come from the Perennial Sources table itself
+  instead of a Wikidata lookup, so every site a source publishes on gets a rule
+  (all 31 Sputnik domains, for example, rather than none)
+- Ratings of one section no longer apply to the whole site: `sciencedirect.com`
+  topic pages, Google Maps, and Rolling Stone's politics coverage no longer set
+  a rule for the entire domain
 - The build now fails when the curated overlay boosts a domain rated unreliable
   or deprecated, unless `data/boost_exceptions.csv` records why
 
 ### Fixed
 
-- `sputniknews.com` (deprecated) and `heritage.org` (blacklisted) are no longer
-  boosted
+- `sputniknews.com` (deprecated) and `heritage.org` (blacklisted) were boosted;
+  both are now discarded
 - `foxnews.com`, `allmovie.com`, and `catholic-hierarchy.org` are now discarded,
   matching their "generally unreliable" ratings, instead of boosted
 - Rated sources whose domain lookup failed were dropped without notice
+- Rules caused by wrong domain guesses are gone, including discards of all of
+  `india.com` and `baidu.com`
+- Path rules for sections of discarded sites (YouTube, Facebook, and four
+  others) are removed, since a site-wide discard always overrides them
 - The fetchers now wait and retry when Wikipedia rate-limits them
 
 ## [0.1.0] - 2026-06-26

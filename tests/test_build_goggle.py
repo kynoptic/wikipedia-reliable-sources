@@ -488,6 +488,15 @@ def test_safe_add_excludes_domain_already_rated() -> None:
     assert proposals == []
 
 
+def test_safe_add_excludes_domain_with_rated_subdomain() -> None:
+    """Parent-domain evidence may belong to the subdomain that is rated."""
+    citations = {"umbrella.com": _citations(fa=DEFAULT_SAFE_ADD_FA_THRESHOLD)}
+    proposals = safe_add_candidates(
+        citations, rated_domains={"news.umbrella.com"}, overlay_domains=set()
+    )
+    assert proposals == []
+
+
 def test_safe_add_excludes_domain_already_in_overlay() -> None:
     citations = {"overlaid.com": _citations(fa=DEFAULT_SAFE_ADD_FA_THRESHOLD)}
     proposals = safe_add_candidates(
@@ -711,14 +720,10 @@ def test_build_notes_an_exception_that_no_longer_applies(
     assert "no longer needed: bad.com" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("domain", ["sputniknews.com", "heritage.org"])
-def test_committed_goggles_do_not_boost_deprecated_domains(domain: str) -> None:
-    root = Path(__file__).resolve().parents[1]
-    text = (root / "wikipedia-reliable-sources.goggle").read_text(encoding="utf-8")
-    assert f"$boost=2,site={domain}\n" not in text
-
-
-@pytest.mark.parametrize("domain", ["foxnews.com", "allmovie.com", "catholic-hierarchy.org"])
+@pytest.mark.parametrize("domain", [
+    "sputniknews.com", "sputnikglobe.com", "heritage.org",
+    "foxnews.com", "allmovie.com", "catholic-hierarchy.org",
+])
 def test_committed_goggles_discard_domains_whose_boost_was_dropped(domain: str) -> None:
     root = Path(__file__).resolve().parents[1]
     for path in root.glob("*.goggle"):

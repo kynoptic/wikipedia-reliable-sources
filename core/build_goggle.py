@@ -618,7 +618,9 @@ def safe_add_candidates(
 
     * it carries no rating at all (not in ``rated_domains`` — this also excludes
       anything rated unreliable/deprecated anywhere, since such domains appear
-      in the ranking);
+      in the ranking), and neither does any of its subdomains: citations are
+      counted per registrable domain, so ``yahoo.com``'s evidence may really be
+      for the rated ``news.yahoo.com``;
     * it clears the FA-weighted threshold: ``fa_citations >= fa_threshold``, or
       the secondary GA route (``fa_citations >= fa_floor`` AND
       ``ga_citations >= ga_threshold``);
@@ -631,9 +633,14 @@ def safe_add_candidates(
     Results are sorted by descending FA citations, then domain, so the
     strongest evidence leads the report.
     """
+    rated_parents = {
+        ".".join(labels[i:])
+        for labels in (domain.split(".") for domain in rated_domains)
+        for i in range(1, len(labels))
+    }
     proposals: list[SafeAddCandidate] = []
     for domain, counts in citations.items():
-        if domain in rated_domains:
+        if domain in rated_domains or domain in rated_parents:
             continue
         if domain in overlay_domains:
             continue

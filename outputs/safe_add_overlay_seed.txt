@@ -4,7 +4,6 @@
 ! evidence and no existing reliability rating. Verify each domain before
 ! adding it to the overlay's manual section.
 
-$boost=2,site=indiatimes.com
 $boost=2,site=newsbank.com
 $boost=2,site=cricinfo.com
 $boost=2,site=ibdb.com
