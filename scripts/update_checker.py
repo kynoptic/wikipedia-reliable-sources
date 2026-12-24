@@ -12,8 +12,7 @@ import json
 import os
 from typing import Dict
 
-import requests
-from scripts.common import HEADERS
+from scripts.common import get_json
 
 from scripts.fetch_perennial_sources import (
     BASE_TITLE,
@@ -37,9 +36,7 @@ def fetch_revision_id(title: str) -> int:
         "rvprop": "ids",
         "titles": title,
     }
-    r = requests.get(MEDIAWIKI_API, params=params, timeout=30, headers=HEADERS)
-    r.raise_for_status()
-    data = r.json()
+    data = get_json(MEDIAWIKI_API, params)
     pages = data.get("query", {}).get("pages", {})
     page = next(iter(pages.values()))
     return page.get("revisions", [])[0]["revid"]

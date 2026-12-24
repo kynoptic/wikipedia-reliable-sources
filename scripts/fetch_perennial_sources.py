@@ -13,12 +13,11 @@ from __future__ import annotations
 import csv
 import json
 import re
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass, field
 from typing import List, Optional
 
-import requests
 import mwparserfromhell
-from scripts.common import HEADERS
+from scripts.common import get_json
 
 MEDIAWIKI_API = "https://en.wikipedia.org/w/api.php"
 BASE_TITLE = "Wikipedia:Reliable_sources/Perennial_sources"
@@ -43,6 +42,10 @@ class SourceEntry:
     source_name: str
     reliability_status: Optional[str] = None
     notes: Optional[str] = None
+    #: Whole sites the entry covers, from the table's "Uses" column.
+    domains: List[str] = field(default_factory=list)
+    #: ``host/path`` values from the same column: ratings of one section only.
+    paths: List[str] = field(default_factory=list)
 
 
 def clean_source_name(name: str) -> str:
@@ -89,11 +92,7 @@ def fetch_subpage(title: str) -> str:
         "rvprop": "content",
         "titles": title,
     }
-    response = requests.get(
-        MEDIAWIKI_API, params=params, timeout=30, headers=HEADERS
-    )
-    response.raise_for_status()
-    data = response.json()
+    data = get_json(MEDIAWIKI_API, params)
     pages = data.get("query", {}).get("pages", {})
     page = next(iter(pages.values()))
     return page.get("revisions", [])[0]["*"] if "revisions" in page else ""
@@ -126,6 +125,32 @@ def _split_cells(row: str) -> List[str]:
     return cells
 
 
+_HOST_RE = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
+
+
+def parse_uses(cell: str) -> tuple[List[str], List[str]]:
+    """Return ``(domains, paths)`` named by a row's ``{{WP:RSPUSES|...}}`` template.
+
+    Values with a path rate one section of a site (``google.com/maps``), so they
+    are kept apart from whole-site domains. Values that are not hostnames, such
+    as Hansard's ``cmhansrd`` search terms, are dropped.
+    """
+    domains: List[str] = []
+    paths: List[str] = []
+    for template in mwparserfromhell.parse(cell).filter_templates():
+        if str(template.name).strip().upper().removeprefix("WP:") != "RSPUSES":
+            continue
+        for param in template.params:
+            value = str(param.value).strip().rstrip("/*").lower().removeprefix("www.")
+            host, _, path = value.partition("/")
+            if not _HOST_RE.match(host):
+                continue
+            target = paths if path else domains
+            if value not in target:
+                target.append(value)
+    return domains, paths
+
+
 def parse_row(row: str) -> SourceEntry:
     """Parse a single wikitext table row into :class:`SourceEntry`."""
     cells = _split_cells(row)
@@ -141,10 +166,14 @@ def parse_row(row: str) -> SourceEntry:
 
     notes = mwparserfromhell.parse(cells[4]).strip_code().strip()
 
+    domains, paths = parse_uses(cells[5]) if len(cells) > 5 else ([], [])
+
     return SourceEntry(
         source_name=source_name,
         reliability_status=reliability_status,
         notes=notes,
+        domains=domains,
+        paths=paths,
     )
 
 
@@ -175,11 +204,14 @@ def save_to_csv(entries: List[SourceEntry], path: str) -> None:
     with open(path, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(
             fh,
-            fieldnames=["source_name", "reliability_status", "notes"],
+            fieldnames=["source_name", "reliability_status", "notes", "domains", "paths"],
         )
         writer.writeheader()
         for e in entries:
-            writer.writerow(asdict(e))
+            row = asdict(e)
+            row["domains"] = " ".join(e.domains)
+            row["paths"] = " ".join(e.paths)
+            writer.writerow(row)
 
 
 def main() -> None:

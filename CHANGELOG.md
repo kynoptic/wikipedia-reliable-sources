@@ -10,20 +10,46 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
 
 ### Added
 
-- The reliability bridge can now ingest WikiProject source ratings: a bridge
-  run with `--wikiproject` joins `wikiproject_sources.csv` alongside the
-  Perennial Sources list, so domains from the six WikiProject source guides
-  surface as generated `.goggle` rules on the next data regeneration (the
-  committed ranking and goggle files are not yet regenerated)
-- `fetch_wikiproject_sources.py` now covers three more WikiProject pages —
-  Anime and manga/Online reliable sources, Board and table games/Sources,
-  and National Basketball Association/References — so their ratings will
-  surface once the ranking is regenerated (tracked in #55, since a full
-  regeneration currently drops hand-edited rows)
+- Ratings from eight WikiProject source guides now feed the goggles alongside the
+  Perennial Sources list, more than doubling the rated domains. New to the list
+  are Anime and manga, Board and table games, and National Basketball
+  Association
+- BoardGameGeek and RPGnet get no rule: Wikipedia avoids citing them because
+  users write them, but they are useful search results
 - The goggle header's documented page list now matches what the fetch layer
   actually consumes; `WikiProject_Video_games/Search_engine` was removed
   since its bare-URL inclusion/exclusion format does not fit the
   reliability-status model the rest of the pipeline expects
+- `data/domain_overrides.csv` corrects or supplies a source's domains by hand,
+  and `outputs/unresolved_sources.csv` lists any rated source left without one
+
+### Changed
+
+- Each source's domains now come from the Perennial Sources table itself
+  instead of a Wikidata lookup, so every site a source publishes on gets a rule
+  (all 31 Sputnik domains, for example, rather than none)
+- Ratings of one section no longer apply to the whole site: `sciencedirect.com`
+  topic pages, Google Maps, and Rolling Stone's politics coverage no longer set
+  a rule for the entire domain
+- `newsnationnow.com` is now boosted instead of discarded, matching its
+  "generally reliable" rating, except for its UFO section, which stays discarded
+- The build now fails when the curated overlay boosts a domain rated unreliable
+  or deprecated, unless `data/boost_exceptions.csv` records why
+
+### Fixed
+
+- `sputniknews.com` (deprecated) and `heritage.org` (blacklisted) were boosted;
+  both are now discarded
+- `foxnews.com`, `allmovie.com`, and `catholic-hierarchy.org` are now discarded,
+  matching their "generally unreliable" ratings, instead of boosted
+- Seven sites that WikiProjects rate unreliable, including
+  `gamefaqs.gamespot.com`, are now discarded instead of boosted
+- Rated sources whose domain lookup failed were dropped without notice
+- Rules caused by wrong domain guesses are gone, including discards of all of
+  `india.com` and `baidu.com`
+- Path rules for sections of discarded sites (YouTube, Facebook, and five
+  others) are removed, since a site-wide discard always overrides them
+- The fetchers now wait and retry when Wikipedia rate-limits them
 
 ## [0.1.0] - 2026-06-26
 

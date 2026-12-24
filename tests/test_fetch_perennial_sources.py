@@ -1,3 +1,4 @@
+import csv
 import sys
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,7 @@ from scripts.fetch_perennial_sources import (
     fetch_subpage,
     extract_rows,
     parse_row,
+    save_to_csv,
 )
 
 
@@ -35,6 +37,8 @@ def test_parse_row(monkeypatch: Any) -> None:
         assert headers == HEADERS
 
         class Response:
+            status_code = 200
+
             def raise_for_status(self) -> None:
                 pass
 
@@ -54,3 +58,34 @@ def test_parse_row(monkeypatch: Any) -> None:
     assert entry.source_name == "Example News"
     assert entry.reliability_status == "gr"
     assert entry.notes == "Some notes here."
+
+
+_ROW = """class="s-d" id="Sputnik"
+| [[Sputnik (news agency)|Sputnik]]
+| {{WP:RSPSTATUS|d}}
+| discussions
+| {{WP:RSPLAST|2022}}
+| Summary
+| {{WP:RSPUSES|www.sputniknews.com|TV.com|sputniknews.com|google.com/maps|cmhansrd|aa.com.tr/en/}}"""
+
+
+def test_should_read_domains_when_row_has_a_uses_column() -> None:
+    # Whole-site entries only: a path names one section, and rating the whole
+    # domain by it would overreach. Values that are not hostnames are dropped.
+    entry = parse_row(_ROW)
+    assert entry.domains == ["sputniknews.com", "tv.com"]
+    assert entry.paths == ["google.com/maps", "aa.com.tr/en"]
+
+
+def test_should_have_no_domains_when_row_lacks_a_uses_column() -> None:
+    entry = parse_row(_ROW.rsplit("\n", 1)[0])
+    assert entry.domains == []
+    assert entry.paths == []
+
+
+def test_should_join_domains_with_spaces_when_saving_csv(tmp_path: Path) -> None:
+    out = tmp_path / "p.csv"
+    save_to_csv([parse_row(_ROW)], str(out))
+    row = next(csv.DictReader(out.open(encoding="utf-8")))
+    assert row["domains"] == "sputniknews.com tv.com"
+    assert row["paths"] == "google.com/maps aa.com.tr/en"

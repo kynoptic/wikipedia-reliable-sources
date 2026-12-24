@@ -6,7 +6,6 @@ top/index.do^$boost=2,site=100.daum.net
 /boards^$discard,site=1up.com
 /do/blogentry^$discard,site=1up.com
 /games/*/screenshot.html^$discard,site=4gamer.net
-/en^$downrank=2,site=aa.com.tr
 /tv/goodgame^$boost=2,site=abc.net.au
 triplej/default.htm^$boost=2,site=abc.net.au
 news^$boost=2,site=abc4.com
@@ -99,7 +98,6 @@ european-union/law_en^$boost=2,site=europa.eu
 ew/music^$boost=2,site=ew.com
 sport/wwe^$discard,site=express.co.uk
 tags/theme/directors%20on%20directors^$boost=2,site=faber.co.uk
-tcmcountdown^$boost=2,site=facebook.com
 /allusions^$discard,site=faqs.org
 /childhood^$discard,site=faqs.org
 /collective-nouns^$discard,site=faqs.org
@@ -119,13 +117,9 @@ filmjournal/index.jsp^$boost=2,site=filmjournal.com
 acatalog/bfi_filmstore_books___magazines_7.html^$boost=2,site=filmstore.bfi.org.uk
 /p/news-articles/daily-mail-london-england-the^$discard,site=findarticles.com
 annonsera^$boost=2,site=fokus.se
-flags^$boost=2,site=fotw.info
 the-simpsons^$boost=2,site=fox.com
-/*politics^$downrank=2,site=foxnews.com
-/*science^$downrank=2,site=foxnews.com
 tag/wwe^$boost=2,site=foxsports.com
 naspf^$boost=2,site=fs.usda.gov
-company-histories^$boost=2,site=fundinguniverse.com
 perfect^$boost=2,site=furious.com
 index.php^$boost=2,site=fxguide.com
 /games/xplay^$boost=2,site=g4tv.com
@@ -292,6 +286,7 @@ music^$boost=2,site=myfavouritemagazines.co.uk
 action/cookieabsent^$boost=2,site=nejm.org
 cathen^$boost=2,site=newadvent.org
 southafrica^$boost=2,site=news24.com
+/space/ufo^$discard,site=newsnationnow.com
 gyrobase/entry^$boost=2,site=newsreview.com
 /forums^$discard,site=nintendolife.com
 /users^$discard,site=nintendolife.com
@@ -392,7 +387,6 @@ tfto/pdf/currentlist.pdf^$boost=2,site=toronto.ca
 music^$boost=2,site=uncut.co.uk
 reviews^$boost=2,site=uncut.co.uk
 issues^$boost=2,site=undertheradarmag.com
-print^$boost=2,site=unz.com
 category/film^$boost=2,site=upress.state.ms.us
 prowrestling^$downrank=2,site=uproxx.com
 rrpehome.html^$boost=2,site=urpe.org
@@ -443,9 +437,6 @@ english^$boost=2,site=world.kbs.co.kr
 search?qt=hotseries&q=se%3a%22rutgers+films+in+print%22^$boost=2,site=worldcat.org
 /tmb/client^$discard,site=www2b.abc.net.au
 wwe^$discard,site=yardbarker.com
-/c/gametrailers^$boost=2,site=youtube.com
-c/gametrailers^$boost=2,site=youtube.com
-user/officialexploremusic^$boost=2,site=youtube.com
 
 ! Source: manual (FA/GA-mined or hand-added; not in rated tables)
 $discard,site=112.ua
@@ -590,7 +581,6 @@ $boost=2,site=angelfire.lycos.com
 $boost=2,site=anglo-saxons.net
 $boost=2,site=animaldiversity.org
 $boost=2,site=animenewsnetwork.com
-$boost=2,site=animetric.com
 $boost=2,site=annieawards.org
 $boost=2,site=anpsa.org.au
 $boost=2,site=ansa.it
@@ -1485,10 +1475,8 @@ $boost=2,site=gamebanshee.com
 $boost=2,site=gamechoiceawards.com
 $boost=2,site=gamecritics.com
 $boost=2,site=gamecriticsawards.com
-$boost=2,site=gamedaily.com
 $boost=2,site=gamedeveloper.com
 $boost=2,site=gamedeveloperresearch.com
-$boost=2,site=gamefaqs.gamespot.com
 $boost=2,site=gamekult.com
 $boost=2,site=gameological.com
 $boost=2,site=gameplanet.co.nz
@@ -1682,7 +1670,6 @@ $discard,site=herbranger.com
 $discard,site=herbreference.com
 $discard,site=herbs.news
 $discard,site=heritage.news
-$boost=2,site=heritage.org
 $discard,site=heritagewhey.newshigher.news
 $boost=2,site=hermitagemuseum.org
 $boost=2,site=heroesneverdie.com
@@ -2248,14 +2235,12 @@ $boost=2,site=museum.ie
 $boost=2,site=museum.tv
 $boost=2,site=museums-ioj.org.jm
 $boost=2,site=mushroomexpert.com
-$boost=2,site=music-news.com
 $boost=2,site=music4games.net
 $boost=2,site=musicalopinion.com
 $boost=2,site=musicaltheatremagazine.com
 $discard,site=musicbanter.com
 $boost=2,site=musiccanada.com
 $boost=2,site=musicline.de
-$boost=2,site=musicmight.com
 $boost=2,site=musicomh.com
 $boost=2,site=musicradar.com
 $boost=2,site=musictimes.com
@@ -2690,7 +2675,6 @@ $boost=2,site=post-gazette.com
 $boost=2,site=postandcourier.com
 $boost=2,site=postwrestling.com
 $discard,site=powergrid.news
-$boost=2,site=praise.com
 $boost=2,site=pravdareport.com
 $discard,site=predictions.news
 $boost=2,site=prefixmag.com
@@ -2844,7 +2828,6 @@ $boost=2,site=rmg.co.uk
 $boost=2,site=rnw.nl
 $boost=2,site=roadrunnerrecords.com
 $boost=2,site=robertchristgau.com
-$boost=2,site=rockdetector.com
 $boost=2,site=rockhall.com
 $boost=2,site=rockhard.de
 $boost=2,site=rocklistmusic.co.uk
@@ -3073,7 +3056,6 @@ $boost=2,site=sportsnet.ca
 $boost=2,site=sportspromedia.com
 $boost=2,site=sptimes.com
 $boost=2,site=sputnikmusic.com
-$boost=2,site=sputniknews.com
 $boost=2,site=square-enix-games.com
 $boost=2,site=square-enix.co.jp
 $boost=2,site=square-enix.com
@@ -3661,14 +3643,11 @@ $boost=2,site=zobbel.de
 $boost=2,site=zoo.sandiegozoo.org
 
 ! Source: conflicts (base disagrees; curated value kept — review)
-$boost=2,site=allmovie.com
 $boost=2,site=astronautix.com
 $downrank=2,site=ballotpedia.org
-$boost=2,site=catholic-hierarchy.org
 $boost=2,site=cnet.com
 $boost=2,site=encyclopedia.com
 $discard,site=forbes.com
-$boost=2,site=foxnews.com
 $downrank=2,site=hopenothate.org.uk
 $downrank=2,site=huffpost.com
 $downrank=2,site=investopedia.com

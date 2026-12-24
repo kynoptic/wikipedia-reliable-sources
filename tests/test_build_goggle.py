@@ -18,7 +18,10 @@ from core.build_goggle import (
     diff_rules,
     domain_status_from_ranking,
     domain_status_from_resolution,
+    find_dead_path_rules,
+    find_unreviewed_boosts,
     generate_base_rules,
+    load_boost_exceptions,
     load_overlay,
     main,
     merge_rules,
@@ -485,6 +488,15 @@ def test_safe_add_excludes_domain_already_rated() -> None:
     assert proposals == []
 
 
+def test_should_not_propose_safe_add_when_a_subdomain_is_rated() -> None:
+    """Parent-domain evidence may belong to the subdomain that is rated."""
+    citations = {"umbrella.com": _citations(fa=DEFAULT_SAFE_ADD_FA_THRESHOLD)}
+    proposals = safe_add_candidates(
+        citations, rated_domains={"news.umbrella.com"}, overlay_domains=set()
+    )
+    assert proposals == []
+
+
 def test_safe_add_excludes_domain_already_in_overlay() -> None:
     citations = {"overlaid.com": _citations(fa=DEFAULT_SAFE_ADD_FA_THRESHOLD)}
     proposals = safe_add_candidates(
@@ -643,3 +655,105 @@ def test_safe_add_pass_does_not_change_built_goggle_output(tmp_path: Path) -> No
     with_table = build(citations)
     without_table = build(absent)
     assert with_table == without_table
+
+
+# --- guard: overlay boosts of unreliable domains -----------------------------
+
+
+def _guard_args(tmp_path: Path, overlay: str, exceptions: str | None = None) -> list[str]:
+    """Write a ranking with one deprecated domain and return build CLI arguments."""
+    (tmp_path / "ranking.csv").write_text("source_name,status,domain\nSputnik,d,bad.com\n")
+    (tmp_path / "overlay.txt").write_text(f"! Source: manual\n{overlay}\n")
+    if exceptions is not None:
+        (tmp_path / "exceptions.csv").write_text(f"domain,reason\n{exceptions}\n")
+    return [
+        "--ranking", str(tmp_path / "ranking.csv"),
+        "--overlay", str(tmp_path / "overlay.txt"),
+        "--boost-exceptions", str(tmp_path / "exceptions.csv"),
+        "--outdir", str(tmp_path),
+        "--citations", str(tmp_path / "absent.csv"),
+    ]
+
+
+def test_should_flag_only_plain_boosts_when_domain_is_unreliable() -> None:
+    status = {"dep.com": "d", "unrel.com": "gu", "mixed.com": "nc", "ok.com": "gr"}
+    rules = [
+        Rule("boost", 2, "dep.com"),
+        Rule("boost", 2, "unrel.com"),
+        Rule("boost", 2, "mixed.com"),                 # no consensus is not unreliable
+        Rule("boost", 2, "ok.com"),
+        Rule("boost", 2, "unrated.com"),
+        Rule("discard", None, "dep.com"),
+        Rule("boost", 2, "dep.com", prefix="/music^"),  # a path rule is deliberate nuance
+    ]
+    assert find_unreviewed_boosts(status, rules, {}) == ["dep.com", "unrel.com"]
+    assert find_unreviewed_boosts(status, rules, {"unrel.com": "split"}) == ["dep.com"]
+
+
+def test_should_reject_boost_exception_when_reason_is_missing(tmp_path: Path) -> None:
+    path = tmp_path / "e.csv"
+    path.write_text("domain,reason\nFoxNews.com,rated per section\n")
+    assert load_boost_exceptions(path) == {"foxnews.com": "rated per section"}
+    path.write_text("domain,reason\nfoxnews.com,\n")
+    with pytest.raises(ValueError, match="foxnews.com"):
+        load_boost_exceptions(path)
+
+
+def test_should_fail_without_writing_when_overlay_boosts_an_unreliable_domain(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(_guard_args(tmp_path, "$boost=2,site=bad.com")) == 1
+    assert "bad.com" in capsys.readouterr().err
+    assert not list(tmp_path.glob("*.goggle"))
+
+
+def test_should_build_when_unreliable_boost_is_a_listed_exception(tmp_path: Path) -> None:
+    args = _guard_args(tmp_path, "$boost=2,site=bad.com", "bad.com,rated per section")
+    assert main(args) == 0
+    assert "$boost=2,site=bad.com" in (tmp_path / "wikipedia-reliable-sources.goggle").read_text()
+
+
+def test_should_print_a_notice_when_an_exception_no_longer_applies(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(_guard_args(tmp_path, "$boost=2,site=ok.com", "bad.com,old")) == 0
+    assert "no longer needed: bad.com" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("domain", [
+    "sputniknews.com", "sputnikglobe.com", "heritage.org",
+    "foxnews.com", "allmovie.com", "catholic-hierarchy.org",
+    "animetric.com", "gamedaily.com", "gamefaqs.gamespot.com", "music-news.com",
+    "musicmight.com", "praise.com", "rockdetector.com",
+])
+def test_should_discard_domain_in_committed_goggles_when_its_boost_was_dropped(domain: str) -> None:
+    root = Path(__file__).resolve().parents[1]
+    for path in root.glob("*.goggle"):
+        text = path.read_text(encoding="utf-8")
+        assert f"$discard,site={domain}\n" in text
+        assert f"$boost=2,site={domain}\n" not in text
+
+
+@pytest.mark.parametrize("domain", [
+    "boardgamegeek.com", "rpg.net",  # rated unreliable, exempted as useful
+    "activeanime.com", "bassquarterly.de",  # rated reliable, since taken over
+])
+def test_should_have_no_rule_in_committed_goggles_when_domain_is_exempted(domain: str) -> None:
+    """A blank row in ``data/domain_overrides.csv`` keeps a rated site rule-free."""
+    root = Path(__file__).resolve().parents[1]
+    for path in root.glob("*.goggle"):
+        assert f"site={domain}\n" not in path.read_text(encoding="utf-8")
+
+
+def test_should_flag_path_rule_only_when_whole_site_is_discarded() -> None:
+    rules = [
+        Rule("discard", None, "gone.com"),
+        Rule("boost", 2, "gone.com", prefix="music^"),       # cancelled
+        Rule("discard", None, "gone.com", prefix="/forum^"),  # redundant, not cancelled
+        Rule("boost", 2, "up.com"),
+        Rule("downrank", 2, "up.com", prefix="/*blog^"),     # works in the demote variant
+        Rule("boost", 2, "alone.com", prefix="news^"),
+    ]
+    assert find_dead_path_rules({rule_key(r): r for r in rules}) == [
+        Rule("boost", 2, "gone.com", prefix="music^")
+    ]

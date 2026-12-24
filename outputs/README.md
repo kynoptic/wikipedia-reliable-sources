@@ -19,6 +19,8 @@ Post-processed reports and summaries generated from the dataset.
   or deprecated
 * **[`coverage_gaps.csv`](./coverage_gaps.csv)** – Heavily-cited editorial domains
   with no reliability rating yet
+* **[`unresolved_sources.csv`](./unresolved_sources.csv)** – Rated sources with no
+  known domain, whose ratings therefore do not reach the goggles
 * **[`goggle_diff.md`](./goggle_diff.md)** – What the data-driven goggle base
   generates versus the committed goggle: additions, conflicts, and the rules
   preserved in the curated overlay
