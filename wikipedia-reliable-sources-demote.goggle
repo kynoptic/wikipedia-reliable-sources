@@ -567,6 +567,14 @@ sport/wwe^$discard,site=express.co.uk
 /sports-science^$discard,site=faqs.org
 /time^$discard,site=faqs.org
 /p/news-articles/daily-mail-london-england-the^$discard,site=findarticles.com
+/advisor^$discard,site=forbes.com
+/councils^$discard,site=forbes.com
+/digital-assets^$discard,site=forbes.com
+/financial-services^$discard,site=forbes.com
+/health^$discard,site=forbes.com
+/home-improvement^$discard,site=forbes.com
+/sites^$discard,site=forbes.com
+/vetted^$discard,site=forbes.com
 /blogs^$discard,site=gamasutra.com
 /view/pressreleases^$discard,site=gamasutra.com
 /forum^$discard,site=gambler.pl
@@ -1634,7 +1642,7 @@ $discard,site=yummy.news
 $discard,site=zeolitescience.com
 ! Source: conflicts (base disagrees; curated value kept — review)
 $downrank=2,site=ballotpedia.org
-$discard,site=forbes.com
+$downrank=2,site=forbes.com
 $downrank=2,site=hopenothate.org.uk
 $downrank=2,site=huffpost.com
 $downrank=2,site=investopedia.com

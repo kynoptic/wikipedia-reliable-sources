@@ -286,6 +286,28 @@ def test_build_reproduces_the_committed_goggles(tmp_path: Path) -> None:
         assert (tmp_path / name).read_text() == (root / name).read_text(), f"{name} drifted"
 
 
+@pytest.mark.parametrize(
+    "name",
+    [
+        "wikipedia-reliable-sources.goggle",
+        "wikipedia-reliable-sources-only.goggle",
+        "wikipedia-reliable-sources-demote.goggle",
+    ],
+)
+def test_forbes_discards_article_sections_but_not_the_whole_site(name: str) -> None:
+    # Staff and contributor articles share /sites, so neither can be kept alone.
+    # A plain discard would also cancel the reliable pre-August 2010 archive.
+    root = Path(__file__).resolve().parents[1]
+    rules = [r for _, r in parse_goggle_rules((root / name).read_text())]
+    forbes = {r.prefix: (r.action, r.value) for r in rules if r.domain == "forbes.com"}
+    sections = (
+        "sites", "councils", "advisor", "health", "home-improvement",
+        "vetted", "digital-assets", "financial-services",
+    )
+    expected = {f"/{section}^": ("discard", None) for section in sections}
+    assert forbes == {"": ("downrank", 2), **expected}
+
+
 def test_main_normal_build_writes_both_merged_variants(tmp_path: Path) -> None:
     ranking = tmp_path / "ranking.csv"
     ranking.write_text("source_name,status,domain\nGood,gr,good.com\nBad,d,bad.com\n")

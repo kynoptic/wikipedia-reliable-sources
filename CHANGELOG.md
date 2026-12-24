@@ -33,6 +33,11 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
   a rule for the entire domain
 - `newsnationnow.com` is now boosted instead of discarded, matching its
   "generally reliable" rating, except for its UFO section, which stays discarded
+- `forbes.com` is no longer discarded as a whole. Its articles from before August
+  2010, lists, and profiles now appear, ranked lower. Newer articles stay
+  discarded, including those by staff, because staff and contributors publish
+  under the same `/sites` address. So do its council posts, advice sections, and
+  shopping guides
 - The build now fails when the curated overlay boosts a domain rated unreliable
   or deprecated, unless `data/boost_exceptions.csv` records why
 - Rebuilding the ranking now stops when a saved source list has no website
