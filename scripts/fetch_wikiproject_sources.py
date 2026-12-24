@@ -2,8 +2,9 @@
 
 Each page is a hand-written mix of tables and bullet lists, so an entry's name
 and website have to be picked out of discussion links, footnotes and prose. When
-in doubt the parser drops the text or leaves the domain empty: a missing rating
-is reported downstream, while a wrong one would silently rerank a site.
+in doubt the parser drops the text or leaves the domain empty: a missing domain
+is reported downstream, while a wrong one would silently rerank a site. A link to
+one section of a site is kept as a path, which is neither rated nor reported.
 """
 
 from __future__ import annotations
@@ -134,7 +135,7 @@ _SCHEME_RE = re.compile(r"^(?:https?:)?/*(?:https?:/*)?", re.I)
 #: Paths that are a site's front page rather than one of its sections, including
 #: the front page of one language edition.
 _HOMEPAGE_PATH_RE = re.compile(
-    r"^(?:(?:(?:index|default|main|home|site|html)(?:[._]\w+)*"
+    r"^(?:(?:(?:index|default|main|mainsite|home|accueil|site|html)(?:-eng?)?(?:[._]\w+)*"
     r"|(?:en|ja|jp|ko|kr|de|fr|es|it|pl|pt)(?:[-_][a-z]{2})?|[a-z]{2}-en|english|eng)(?:/|$))*$",
     re.I,
 )
@@ -642,4 +643,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

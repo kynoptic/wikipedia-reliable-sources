@@ -622,6 +622,11 @@ def test_should_use_linksearch_only_when_row_has_no_site_link() -> None:
         ("https://www.redbull.com/us-en/", ("redbull.com", "")),
         ("https://history.go.kr/en/main/main.do", ("history.go.kr", "")),
         ("http://www.agpc.org/index.php/publications", ("agpc.org", "index.php/publications")),
+        ("http://www.rocknfolk.com/site/accueil.php", ("rocknfolk.com", "")),
+        ("www.orchestra-magazine.com/index-eng.html", ("orchestra-magazine.com", "")),
+        ("https://atarihq.com/mainsite/", ("atarihq.com", "")),
+        ("https://example.com/home-video", ("example.com", "home-video")),
+        ("https://secondhandsongs.com/page/FAQ", ("secondhandsongs.com", "page/FAQ")),
         ("https://en.as.com/meristation/", ("en.as.com", "meristation")),
         (
             "https://web.archive.org/web/20201123160504/https://www.alternativeaddiction.com/",

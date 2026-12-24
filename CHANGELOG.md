@@ -10,7 +10,7 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
 
 ### Added
 
-- Ratings from nine WikiProject source guides now feed the goggles alongside the
+- Ratings from eight WikiProject source guides now feed the goggles alongside the
   Perennial Sources list, more than doubling the rated domains. New to the list
   are Anime and manga, Board and table games, and National Basketball
   Association
@@ -31,6 +31,8 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
 - Ratings of one section no longer apply to the whole site: `sciencedirect.com`
   topic pages, Google Maps, and Rolling Stone's politics coverage no longer set
   a rule for the entire domain
+- `newsnationnow.com` is now boosted instead of discarded, matching its
+  "generally reliable" rating, except for its UFO section, which stays discarded
 - The build now fails when the curated overlay boosts a domain rated unreliable
   or deprecated, unless `data/boost_exceptions.csv` records why
 
@@ -45,7 +47,7 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
 - Rated sources whose domain lookup failed were dropped without notice
 - Rules caused by wrong domain guesses are gone, including discards of all of
   `india.com` and `baidu.com`
-- Path rules for sections of discarded sites (YouTube, Facebook, and four
+- Path rules for sections of discarded sites (YouTube, Facebook, and five
   others) are removed, since a site-wide discard always overrides them
 - The fetchers now wait and retry when Wikipedia rate-limits them
 

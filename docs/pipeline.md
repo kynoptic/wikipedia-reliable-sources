@@ -89,7 +89,7 @@ A source's domains come from the first of these that has an answer:
 3. The `domains` column fetched from the WikiProject pages.
 4. Wikidata's official-website property, looked up by source name. This is a guess: a name can match the wrong article, or an article can list a parent company's site. Only Perennial Sources names are looked up, because WikiProject names such as "Clash" or "Google" are too ambiguous.
 
-A source listed with only `paths` gets no domain, since its rating covers one section.
+A source listed with only `paths` gets no domain, since its rating covers one section, and is not reported as unresolved.
 
 Domains from the first three each get their own ranking row. Variants found through Wikidata collapse onto the most-cited one. Citation counts are per registrable domain, so a subdomain row such as `news.yahoo.com` shows zero.
 

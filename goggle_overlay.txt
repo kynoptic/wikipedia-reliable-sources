@@ -286,6 +286,7 @@ music^$boost=2,site=myfavouritemagazines.co.uk
 action/cookieabsent^$boost=2,site=nejm.org
 cathen^$boost=2,site=newadvent.org
 southafrica^$boost=2,site=news24.com
+/space/ufo^$discard,site=newsnationnow.com
 gyrobase/entry^$boost=2,site=newsreview.com
 /forums^$discard,site=nintendolife.com
 /users^$discard,site=nintendolife.com

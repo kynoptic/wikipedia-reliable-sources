@@ -360,6 +360,7 @@ $downrank=2,site=scienceblogs.com
 $discard,site=scientificexploration.org
 $downrank=2,site=screenrant.com
 $discard,site=scribd.com
+$discard,site=secondhandsongs.com
 $discard,site=secretchina.com
 $downrank=2,site=sherdog.com
 $downrank=2,site=sillok.history.go.kr
@@ -639,6 +640,7 @@ wrestlezone^$discard,site=mandatory.com
 /game/*/user-reviews^$discard,site=metacritic.com
 /forum^$discard,site=miastogier.pl
 forum/theme^$discard,site=mwave.interest.me
+/space/ufo^$discard,site=newsnationnow.com
 /forums^$discard,site=nintendolife.com
 /users^$discard,site=nintendolife.com
 /forums^$discard,site=nintendoworldreport.com
