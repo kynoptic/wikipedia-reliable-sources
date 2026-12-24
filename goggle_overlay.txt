@@ -343,9 +343,11 @@ rhinegold-publishing/magazines/opera-now^$boost=2,site=rhinegold.co.uk
 site/accueil.php^$boost=2,site=rocknfolk.com
 /forums^$discard,site=rockpapershotgun.com
 /politics^$discard,site=rollingstone.com
+/culture-council^$discard,site=rollingstone.com
 topic/wrestling^$boost=2,site=rollingstone.com
 books/series/philosophers_on_film^$boost=2,site=routledge-philosophy.com
 catalog/multibook.shtml?command=search&db=^db/catalog.db&eqprod_linedatarq=scp&startat=1&max=12&wsrelated_seriesdatarq=the%20scarecrow%20filmmakers%20series&year_mosort=1&year_motype=num&year_mosdir=de^$boost=2,site=scarecrowpress.com
+/topics^$discard,site=sciencedirect.com
 news^$boost=2,site=scotsman.com
 blogs^$boost=2,site=seattlepi.com
 page/faq^$discard,site=secondhandsongs.com

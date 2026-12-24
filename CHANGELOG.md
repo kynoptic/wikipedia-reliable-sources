@@ -44,6 +44,8 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
   matching their "generally unreliable" ratings, instead of boosted
 - Seven sites that WikiProjects rate unreliable, including
   `gamefaqs.gamespot.com`, are now discarded instead of boosted
+- ScienceDirect's topic pages and Rolling Stone's Culture Council articles, both
+  rated "generally unreliable", are now discarded instead of boosted
 - Rated sources whose domain lookup failed were dropped without notice
 - Rules caused by wrong domain guesses are gone, including discards of all of
   `india.com` and `baidu.com`
