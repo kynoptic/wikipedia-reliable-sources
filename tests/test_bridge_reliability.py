@@ -831,3 +831,18 @@ def test_should_report_a_coverage_gap_when_the_listed_site_has_no_rating(
         gaps = [row["domain"] for row in csv.DictReader(f)]
     assert ranking == {"ign.com": "gr"}
     assert gaps == ["last.fm"]
+
+
+def test_should_not_rate_the_whole_site_when_only_a_section_is_rated(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    ranking, looked_up, unresolved = _run_with_wikiproject(
+        tmp_path,
+        monkeypatch,
+        "",
+        "Bloody Disgusting,gr,n,,bloody-disgusting.com/video-games\n"
+        "Bloody Disgusting,,n,bloody-disgusting.com,\n",
+    )
+    assert ranking == {}
+    assert looked_up == []
+    assert unresolved == []

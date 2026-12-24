@@ -83,14 +83,17 @@ def load_listed_domains(path: Path) -> dict[str, set[str]]:
 
     A source whose only listed values are paths maps to an empty set: its rating
     covers one section, so there is no whole site to rate. A source with neither
-    is omitted, leaving it to the caller's next way of finding a domain.
+    is omitted, leaving it to the caller's next way of finding a domain. Rows
+    without a status are skipped: WikiProject pages also list unrated sites, and
+    counting those would hide coverage gaps or widen a section's rating.
     """
     out: dict[str, set[str]] = {}
     with path.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             name = (row.get("source_name") or "").strip()
+            status = (row.get("reliability_status") or "").strip()
             domains = (row.get("domains") or "").split()
-            if name and (domains or (row.get("paths") or "").strip()):
+            if name and status and (domains or (row.get("paths") or "").strip()):
                 out.setdefault(name, set()).update(domains)
     return out
 
@@ -552,9 +555,6 @@ def main(argv: list[str] | None = None) -> int:
         upstream = {**load_listed_domains(args.wikiproject), **upstream}
     else:
         print(f"Skipping WikiProject ratings: {args.wikiproject} not found")
-    # WikiProject pages also list sites they have not rated. Those stay out, or
-    # they would count as rated and drop from the coverage-gap report.
-    upstream = {name: domains for name, domains in upstream.items() if name in reliability}
     names = list(reliability)
     overrides = load_overrides(args.overrides)
     listed = apply_overrides(names, upstream, overrides)
