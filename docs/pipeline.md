@@ -99,7 +99,7 @@ The two `.goggle` files are build artifacts of the reliability data, not hand-ed
 python -m core.build_goggle
 ```
 
-This reads `outputs/reliability_ranking.csv` (produced by `core.bridge_reliability`) and `goggle_overlay.txt`, then writes both goggle variants and `outputs/goggle_gap_candidates.csv` (heavily-cited but unrated domains, for manual review — never auto-added). On a conflict, the curated overlay value wins, with one check: the build stops, writing nothing, when the overlay boosts a whole domain that the data rates unreliable or deprecated. Remove the boost, or record why it stays in `data/boost_exceptions.csv` ([format](configuration.md#databoost_exceptionscsv)). Edit `goggle_overlay.txt` by hand to maintain rules the generator can't produce.
+This reads `outputs/reliability_ranking.csv` (produced by `core.bridge_reliability`) and `goggle_overlay.txt`, then writes both goggle variants and `outputs/goggle_gap_candidates.csv` (heavily-cited but unrated domains, for manual review — never auto-added). On a conflict, the curated overlay value wins, with one check: the build stops, writing nothing, when the overlay boosts a whole domain that the data rates unreliable or deprecated. Remove the boost, or record why it stays in `data/boost_exceptions.csv` ([format](configuration.md#databoost_exceptionscsv)). The build also prints any path rule that a site-wide discard on the same domain cancels: Brave ranks discard over boost over downrank, so a path rule cannot rescue part of a discarded site. Edit `goggle_overlay.txt` by hand to maintain rules the generator can't produce.
 
 ### Domain exclusions
 

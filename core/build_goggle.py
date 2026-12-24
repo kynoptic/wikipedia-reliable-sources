@@ -345,6 +345,26 @@ def find_unreviewed_boosts(
     return sorted(d for d in contradicted if d.lower() not in exceptions)
 
 
+def find_dead_path_rules(rules: dict[tuple[str, str], Rule]) -> list[Rule]:
+    """Return path rules that a site-wide ``$discard`` on the same domain cancels.
+
+    Brave resolves conflicts as discard > boost > downrank, so nothing can rescue
+    one section of a discarded site. A path downrank under a site-wide boost is
+    not reported: it still works in the demote variant, which drops boosts.
+    """
+    return sorted(
+        (
+            rule
+            for (prefix, domain), rule in rules.items()
+            if prefix
+            and rule.action != "discard"
+            and ("", domain) in rules
+            and rules[("", domain)].action == "discard"
+        ),
+        key=lambda r: (r.domain, r.prefix),
+    )
+
+
 # --- diff --------------------------------------------------------------------
 
 
@@ -802,6 +822,14 @@ def main(argv: list[str] | None = None) -> int:
     stale = sorted(set(exceptions) - contradicted)
     if stale:
         print(f"build_goggle: exceptions no longer needed: {', '.join(stale)}", file=sys.stderr)
+
+    dead = find_dead_path_rules(merge_rules(base, overlay_rules))
+    if dead:
+        print(
+            "build_goggle: path rules cancelled by a site-wide discard: "
+            + ", ".join(render_rule(r) for r in dead),
+            file=sys.stderr,
+        )
 
     ordered = build_ordered_rules(base, overlay_pairs)
     for variant, cfg in VARIANTS.items():

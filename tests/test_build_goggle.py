@@ -18,6 +18,7 @@ from core.build_goggle import (
     diff_rules,
     domain_status_from_ranking,
     domain_status_from_resolution,
+    find_dead_path_rules,
     find_unreviewed_boosts,
     generate_base_rules,
     load_boost_exceptions,
@@ -724,3 +725,17 @@ def test_committed_goggles_discard_domains_whose_boost_was_dropped(domain: str) 
         text = path.read_text(encoding="utf-8")
         assert f"$discard,site={domain}\n" in text
         assert f"$boost=2,site={domain}\n" not in text
+
+
+def test_find_dead_path_rules_flags_only_paths_under_a_site_wide_discard() -> None:
+    rules = [
+        Rule("discard", None, "gone.com"),
+        Rule("boost", 2, "gone.com", prefix="music^"),       # cancelled
+        Rule("discard", None, "gone.com", prefix="/forum^"),  # redundant, not cancelled
+        Rule("boost", 2, "up.com"),
+        Rule("downrank", 2, "up.com", prefix="/*blog^"),     # works in the demote variant
+        Rule("boost", 2, "alone.com", prefix="news^"),
+    ]
+    assert find_dead_path_rules({rule_key(r): r for r in rules}) == [
+        Rule("boost", 2, "gone.com", prefix="music^")
+    ]
