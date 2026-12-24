@@ -121,8 +121,6 @@ acatalog/bfi_filmstore_books___magazines_7.html^$boost=2,site=filmstore.bfi.org.
 annonsera^$boost=2,site=fokus.se
 flags^$boost=2,site=fotw.info
 the-simpsons^$boost=2,site=fox.com
-/*politics^$downrank=2,site=foxnews.com
-/*science^$downrank=2,site=foxnews.com
 tag/wwe^$boost=2,site=foxsports.com
 naspf^$boost=2,site=fs.usda.gov
 company-histories^$boost=2,site=fundinguniverse.com
@@ -3659,14 +3657,11 @@ $boost=2,site=zobbel.de
 $boost=2,site=zoo.sandiegozoo.org
 
 ! Source: conflicts (base disagrees; curated value kept — review)
-$boost=2,site=allmovie.com
 $boost=2,site=astronautix.com
 $downrank=2,site=ballotpedia.org
-$boost=2,site=catholic-hierarchy.org
 $boost=2,site=cnet.com
 $boost=2,site=encyclopedia.com
 $discard,site=forbes.com
-$boost=2,site=foxnews.com
 $downrank=2,site=hopenothate.org.uk
 $downrank=2,site=huffpost.com
 $downrank=2,site=investopedia.com

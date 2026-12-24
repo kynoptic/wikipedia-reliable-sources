@@ -38,6 +38,8 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
 
 - `sputniknews.com` (deprecated) and `heritage.org` (blacklisted) are no longer
   boosted
+- `foxnews.com`, `allmovie.com`, and `catholic-hierarchy.org` are now discarded,
+  matching their "generally unreliable" ratings, instead of boosted
 - Rated sources whose domain lookup failed were dropped without notice
 - The fetchers now wait and retry when Wikipedia rate-limits them
 

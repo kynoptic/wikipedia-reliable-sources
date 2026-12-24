@@ -715,3 +715,12 @@ def test_committed_goggles_do_not_boost_deprecated_domains(domain: str) -> None:
     root = Path(__file__).resolve().parents[1]
     text = (root / "wikipedia-reliable-sources.goggle").read_text(encoding="utf-8")
     assert f"$boost=2,site={domain}\n" not in text
+
+
+@pytest.mark.parametrize("domain", ["foxnews.com", "allmovie.com", "catholic-hierarchy.org"])
+def test_committed_goggles_discard_domains_whose_boost_was_dropped(domain: str) -> None:
+    root = Path(__file__).resolve().parents[1]
+    for path in root.glob("*.goggle"):
+        text = path.read_text(encoding="utf-8")
+        assert f"$discard,site={domain}\n" in text
+        assert f"$boost=2,site={domain}\n" not in text

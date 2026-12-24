@@ -24,6 +24,7 @@ $discard,site=acclaimedmusic.net
 $discard,site=adfontesmedia.com
 $downrank=2,site=alarabiya.net
 $downrank=2,site=alexa.com
+$discard,site=allmovie.com
 $downrank=2,site=allsides.com
 $discard,site=almanar.com.lb
 $discard,site=almayadeen.net
@@ -46,6 +47,7 @@ $discard,site=breitbart.com
 $downrank=2,site=britannica.com
 $discard,site=broadwayworld.com
 $downrank=2,site=buzzfeed.com
+$discard,site=catholic-hierarchy.org
 $downrank=2,site=cato.org
 $downrank=2,site=cbn.com
 $discard,site=celebritynetworth.com
@@ -90,6 +92,7 @@ $discard,site=filmaffinity.com
 $discard,site=findagrave.com
 $discard,site=findmypast.com
 $discard,site=flickr.com
+$discard,site=foxnews.com
 $discard,site=freebeacon.com
 $discard,site=frontpagemag.com
 $discard,site=gawker.com
@@ -294,8 +297,6 @@ sport/wwe^$discard,site=express.co.uk
 /sports-science^$discard,site=faqs.org
 /time^$discard,site=faqs.org
 /p/news-articles/daily-mail-london-england-the^$discard,site=findarticles.com
-/*politics^$downrank=2,site=foxnews.com
-/*science^$downrank=2,site=foxnews.com
 /blogs^$discard,site=gamasutra.com
 /view/pressreleases^$discard,site=gamasutra.com
 /forum^$discard,site=gambler.pl
