@@ -297,6 +297,54 @@ def load_overlay(text: str) -> list[tuple[str, Rule]]:
     return parse_goggle_rules(text)
 
 
+# --- guard -------------------------------------------------------------------
+
+
+def load_boost_exceptions(path: Path) -> dict[str, str]:
+    """Return ``{domain: reason}`` for boosts kept despite an unreliable rating.
+
+    A missing file yields no exceptions. A row without a reason raises
+    ``ValueError``: the file exists to record why each boost is deliberate.
+    """
+    out: dict[str, str] = {}
+    if not path.exists():
+        return out
+    with path.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            domain = (row.get("domain") or "").strip().lower()
+            reason = (row.get("reason") or "").strip()
+            if not domain:
+                continue
+            if not reason:
+                raise ValueError(f"{path}: {domain} has no reason")
+            out[domain] = reason
+    return out
+
+
+def _contradicted_boosts(domain_status: dict[str, str], overlay: list[Rule]) -> set[str]:
+    """Domains the overlay boosts outright though the data rates them unreliable."""
+    return {
+        rule.domain
+        for rule in overlay
+        if rule.action == "boost"
+        and not rule.prefix
+        and domain_status.get(rule.domain.lower()) in UNRELIABLE
+    }
+
+
+def find_unreviewed_boosts(
+    domain_status: dict[str, str], overlay: list[Rule], exceptions: dict[str, str]
+) -> list[str]:
+    """Return overlay-boosted domains rated unreliable and not listed as exceptions.
+
+    The overlay wins on conflict, so without this check a hand-added boost
+    outlives the source being deprecated. Path-qualified boosts are exempt: they
+    single out one section of a domain on purpose.
+    """
+    contradicted = _contradicted_boosts(domain_status, overlay)
+    return sorted(d for d in contradicted if d.lower() not in exceptions)
+
+
 # --- diff --------------------------------------------------------------------
 
 
@@ -651,6 +699,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ranking", type=Path, default=Path("outputs/reliability_ranking.csv"))
     parser.add_argument("--overlay", type=Path, default=Path("goggle_overlay.txt"))
+    parser.add_argument(
+        "--boost-exceptions",
+        type=Path,
+        default=Path("data/boost_exceptions.csv"),
+        help="Domains the overlay may boost despite an unreliable rating, with reasons.",
+    )
     parser.add_argument("--outdir", type=Path, default=Path("."))
     parser.add_argument(
         "--current",
@@ -732,6 +786,23 @@ def main(argv: list[str] | None = None) -> int:
     overlay_pairs = (
         load_overlay(args.overlay.read_text(encoding="utf-8")) if args.overlay.exists() else []
     )
+    overlay_rules = [rule for _, rule in overlay_pairs]
+    exceptions = load_boost_exceptions(args.boost_exceptions)
+    unreviewed = find_unreviewed_boosts(domain_status, overlay_rules, exceptions)
+    if unreviewed:
+        print(
+            f"build_goggle: {args.overlay} boosts {len(unreviewed)} domain(s) rated unreliable "
+            f"or deprecated: {', '.join(unreviewed)}\n"
+            f"Remove each boost, or record why it stays in {args.boost_exceptions}. "
+            "No goggle was written.",
+            file=sys.stderr,
+        )
+        return 1
+    contradicted = {d.lower() for d in _contradicted_boosts(domain_status, overlay_rules)}
+    stale = sorted(set(exceptions) - contradicted)
+    if stale:
+        print(f"build_goggle: exceptions no longer needed: {', '.join(stale)}", file=sys.stderr)
+
     ordered = build_ordered_rules(base, overlay_pairs)
     for variant, cfg in VARIANTS.items():
         (args.outdir / cfg["filename"]).write_text(render_goggle(ordered, variant), encoding="utf-8")

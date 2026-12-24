@@ -3,6 +3,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import requests
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import core.bridge_reliability as br
@@ -133,7 +135,7 @@ def test_qids_to_domains_keeps_dominant_root_drops_noise(monkeypatch: Any) -> No
         {"mainsnak": {"datavalue": {"value": "https://hdl.loc.gov/x"}}},
     ]
     monkeypatch.setattr(
-        br.requests,
+        requests,
         "get",
         lambda *a, **k: Resp({"entities": {"Q9684": {"claims": {"P856": claims}}}}),
     )
@@ -147,7 +149,7 @@ def test_qids_to_domains_keeps_tld_variants(monkeypatch: Any) -> None:
         {"mainsnak": {"datavalue": {"value": "https://bbc.co.uk"}}},
     ]
     monkeypatch.setattr(
-        br.requests,
+        requests,
         "get",
         lambda *a, **k: Resp({"entities": {"Q9531": {"claims": {"P856": claims}}}}),
     )
@@ -163,7 +165,7 @@ def test_qids_to_domains_ignores_google_books_archive_links(monkeypatch: Any) ->
         {"mainsnak": {"datavalue": {"value": "http://books.google.com/books?id=lY"}}},
     ]
     monkeypatch.setattr(
-        br.requests,
+        requests,
         "get",
         lambda *a, **k: Resp({"entities": {"Q1542536": {"claims": {"P856": claims}}}}),
     )
@@ -179,7 +181,7 @@ def test_qids_to_domains_skips_deprecated_rank_claims(monkeypatch: Any) -> None:
         {"rank": "deprecated", "mainsnak": {"datavalue": {"value": "http://example-mirror.com/y"}}},
     ]
     monkeypatch.setattr(
-        br.requests,
+        requests,
         "get",
         lambda *a, **k: Resp({"entities": {"Q5973845": {"claims": {"P856": claims}}}}),
     )
@@ -195,7 +197,7 @@ def test_should_correct_rebranded_domain_when_known_wrong_resolution(monkeypatch
         {"rank": "deprecated", "mainsnak": {"datavalue": {"value": "https://www.msnbc.com/"}}},
     ]
     monkeypatch.setattr(
-        br.requests,
+        requests,
         "get",
         lambda *a, **k: Resp({"entities": {"Q13973": {"claims": {"P856": claims}}}}),
     )
@@ -210,7 +212,7 @@ def test_qids_to_domains_prefers_preferred_rank(monkeypatch: Any) -> None:
         {"rank": "normal", "mainsnak": {"datavalue": {"value": "https://other.com/x"}}},
     ]
     monkeypatch.setattr(
-        br.requests,
+        requests,
         "get",
         lambda *a, **k: Resp({"entities": {"Q1": {"claims": {"P856": claims}}}}),
     )
@@ -225,7 +227,7 @@ def test_qids_to_domains_preferred_rank_keeps_variant_tlds(monkeypatch: Any) -> 
         {"rank": "normal", "mainsnak": {"datavalue": {"value": "https://www.bbc.co.uk/"}}},
     ]
     monkeypatch.setattr(
-        br.requests,
+        requests,
         "get",
         lambda *a, **k: Resp({"entities": {"Q9531": {"claims": {"P856": claims}}}}),
     )
@@ -266,7 +268,7 @@ def test_qids_to_domains_drops_loc_gov_catalogue_link(monkeypatch: Any) -> None:
         {"mainsnak": {"datavalue": {"value": "https://lccn.loc.gov/12345"}}},
     ]
     monkeypatch.setattr(
-        br.requests,
+        requests,
         "get",
         lambda *a, **k: Resp({"entities": {"Q1": {"claims": {"P856": claims}}}}),
     )
@@ -299,7 +301,7 @@ def test_get_json_honors_fractional_retry_after(monkeypatch: Any) -> None:
             return r
         return Resp({"ok": True})
 
-    monkeypatch.setattr(br.requests, "get", fake_get)
+    monkeypatch.setattr(requests, "get", fake_get)
     monkeypatch.setattr(br.time, "sleep", lambda s: slept.append(s))
     assert br._get_json("http://x", {}) == {"ok": True}
     assert slept == [1.5]
@@ -370,7 +372,7 @@ def test_resolve_domains_end_to_end(monkeypatch: Any) -> None:
             }
         )
 
-    monkeypatch.setattr(br.requests, "get", fake_get)
+    monkeypatch.setattr(requests, "get", fake_get)
     assert resolve_domains(["The New York Times"]) == {"The New York Times": {"nytimes.com"}}
 
 
@@ -570,3 +572,192 @@ def test_wikiproject_only_domain_becomes_generated_base_rule(
     rule_domains = {rule.domain for rule in base_rules.values()}
     assert "ign.com" in rule_domains  # WikiProject-only domain becomes a base rule
     assert "nytimes.com" in rule_domains  # perennial domain unaffected
+
+
+# --- domain overrides and unresolved reporting ---------------------------------
+
+
+def _write_bridge_inputs(tmp_path: Path, perennial: str, overrides: str | None = None) -> list[str]:
+    """Write minimal bridge inputs and return the matching CLI arguments."""
+    (tmp_path / "perennial.csv").write_text(
+        "source_name,reliability_status,notes\n" + perennial, encoding="utf-8"
+    )
+    (tmp_path / "citations.csv").write_text(
+        "domain_url,suffix_url,total_citations,fa_citations,ga_citations,distinct_articles\n"
+        "last,fm,2042,4,27,1877\n"
+    )
+    if overrides is not None:
+        (tmp_path / "overrides.csv").write_text(
+            "source_name,domain,reason\n" + overrides, encoding="utf-8"
+        )
+    return [
+        "--perennial", str(tmp_path / "perennial.csv"),
+        "--wikiproject", str(tmp_path / "absent.csv"),
+        "--citations", str(tmp_path / "citations.csv"),
+        "--overrides", str(tmp_path / "overrides.csv"),
+        "--outdir", str(tmp_path / "out"),
+    ]
+
+
+def test_should_strip_every_trailing_qualifier() -> None:
+    assert br._strip_qualifier("Anadolu Agency (general topics) (AA)") == "Anadolu Agency"
+
+
+def test_should_keep_every_name_when_titles_redirect_to_one_article(monkeypatch: Any) -> None:
+    # Both names land on one page; keeping only the last would drop a rating.
+    reply = {
+        "query": {
+            "redirects": [{"from": "The Huffington Post", "to": "HuffPost"}],
+            "pages": [{"title": "HuffPost", "pageprops": {"wikibase_item": "Q1"}}],
+        }
+    }
+    monkeypatch.setattr(requests, "get", lambda *a, **k: Resp(reply))
+    assert br._titles_to_qids(["The Huffington Post", "HuffPost"]) == {
+        "The Huffington Post": "Q1",
+        "HuffPost": "Q1",
+    }
+
+
+def test_load_overrides_groups_domains_and_keeps_explicit_blanks(tmp_path: Path) -> None:
+    path = tmp_path / "o.csv"
+    path.write_text(
+        "source_name,domain,reason\n"
+        "Sputnik,sputniknews.com,ambiguous title\n"
+        "Sputnik,SputnikGlobe.com,rebrand\n"
+        "Preprints,,not a single site\n"
+    )
+    assert br.load_overrides(path) == {
+        "Sputnik": {"sputniknews.com", "sputnikglobe.com"},
+        "Preprints": set(),
+    }
+
+
+def test_load_overrides_missing_file_is_empty(tmp_path: Path) -> None:
+    assert br.load_overrides(tmp_path / "absent.csv") == {}
+
+
+def test_override_matches_full_name_before_qualifier_stripped_name() -> None:
+    overrides = {
+        "The Heritage Foundation (The Daily Signal)": {"dailysignal.com"},
+        "The Heritage Foundation": {"heritage.org"},
+    }
+    assert br.apply_overrides(
+        [
+            "The Heritage Foundation (The Daily Signal)",
+            "The Heritage Foundation (think tank)",
+            "NYT",
+        ],
+        {"NYT": {"nytimes.com"}},
+        overrides,
+    ) == {
+        "NYT": {"nytimes.com"},
+        "The Heritage Foundation (The Daily Signal)": {"dailysignal.com"},
+        "The Heritage Foundation (think tank)": {"heritage.org"},
+    }
+
+
+def test_override_wins_when_wikidata_also_resolves() -> None:
+    # A hand-resolved domain that later gains a Wikidata resolution stays put.
+    assert br.apply_overrides(
+        ["Last.fm"], {"Last.fm": {"wrong.example"}}, {"Last.fm": {"last.fm"}}
+    ) == {"Last.fm": {"last.fm"}}
+
+
+def test_main_keeps_hand_resolved_domain_when_wikidata_fails(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    monkeypatch.setattr(br, "resolve_domains", lambda names: {})
+    args = _write_bridge_inputs(tmp_path, "Last.fm,d,n\n", "Last.fm,last.fm,no P856\n")
+    assert br.main(args) == 0
+    rows = list(csv.DictReader((tmp_path / "out" / "reliability_ranking.csv").open()))
+    assert [(r["domain"], r["status"], r["total_citations"]) for r in rows] == [
+        ("last.fm", "d", "2042")
+    ]
+
+
+def test_main_does_not_query_wikidata_for_overridden_names(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    asked: list[str] = []
+    monkeypatch.setattr(br, "resolve_domains", lambda names: asked.extend(names) or {})
+    args = _write_bridge_inputs(tmp_path, "Last.fm,d,n\nNYT,gr,n\n", "Last.fm,last.fm,x\n")
+    br.main(args)
+    assert asked == ["NYT"]
+
+
+def test_main_reports_unresolved_sources_most_cautious_first(
+    tmp_path: Path, monkeypatch: Any, capsys: Any
+) -> None:
+    monkeypatch.setattr(br, "resolve_domains", lambda names: {})
+    args = _write_bridge_inputs(
+        tmp_path, "Alpha,gr,n\nSputnik,d,n\nPreprints,gu,n\n", "Preprints,,not one site\n"
+    )
+    br.main(args)
+    rows = list(csv.DictReader((tmp_path / "out" / "unresolved_sources.csv").open()))
+    # Preprints is an explicit "no domain" decision, so it is not a silent loss.
+    assert [(r["source_name"], r["status"]) for r in rows] == [("Sputnik", "d"), ("Alpha", "gr")]
+    assert "2 unresolved (1 unreliable or deprecated)" in capsys.readouterr().out
+
+
+def test_bridge_gives_each_listed_domain_its_own_row() -> None:
+    # Wikidata variants still collapse onto the most-cited one; explicitly
+    # listed domains are deliberate, so each must reach the goggle.
+    citations = {
+        "sputniknews.com": {"total": 9, "fa": 1, "ga": 2, "articles": 5},
+        "bbc.co.uk": {"total": 7, "fa": 1, "ga": 1, "articles": 4},
+        "bbc.com": {"total": 3, "fa": 0, "ga": 0, "articles": 2},
+    }
+    rows = bridge(
+        {"Sputnik": "d", "BBC": "gr"},
+        {"Sputnik": {"sputniknews.com", "sputnikglobe.com"}, "BBC": {"bbc.com", "bbc.co.uk"}},
+        citations,
+        listed={"Sputnik"},
+    )
+    assert [(r["domain"], r["status"], r["total_citations"]) for r in rows] == [
+        ("sputnikglobe.com", "d", 0),
+        ("sputniknews.com", "d", 9),
+        ("bbc.co.uk", "gr", 10),
+    ]
+
+
+def test_load_listed_domains_reads_the_upstream_columns(tmp_path: Path) -> None:
+    path = tmp_path / "p.csv"
+    path.write_text(
+        "source_name,reliability_status,notes,domains,paths\n"
+        "Sputnik,d,n,sputniknews.com sputnikglobe.com,\n"
+        "Google Maps,nc,n,,google.com/maps\n"
+        "Red Ventures,gu,n,,\n"
+    )
+    # A path-only source is a decision (no whole site to rate), not a gap; one
+    # with neither column is left for Wikidata.
+    assert br.load_listed_domains(path) == {
+        "Sputnik": {"sputniknews.com", "sputnikglobe.com"},
+        "Google Maps": set(),
+    }
+
+
+def test_load_listed_domains_tolerates_a_csv_without_the_columns(tmp_path: Path) -> None:
+    path = tmp_path / "p.csv"
+    path.write_text("source_name,reliability_status,notes\nNYT,gr,n\n")
+    assert br.load_listed_domains(path) == {}
+
+
+def test_main_prefers_override_then_listed_domain_then_wikidata(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    asked: list[str] = []
+
+    def fake_resolve_domains(names: list[str]) -> dict[str, set[str]]:
+        asked.extend(names)
+        return {"Chorus": {"chorus.fm"}}
+
+    monkeypatch.setattr(br, "resolve_domains", fake_resolve_domains)
+    args = _write_bridge_inputs(tmp_path, "", "Hansard,hansard.parliament.uk,x\n")
+    (tmp_path / "perennial.csv").write_text(
+        "source_name,reliability_status,notes,domains,paths\n"
+        "Hansard,nc,n,wrong.example,\nTime,gr,n,time.com,\nChorus,gr,n,,\n"
+    )
+    br.main(args)
+    rows = csv.DictReader((tmp_path / "out" / "reliability_ranking.csv").open())
+    assert {r["domain"] for r in rows} == {"hansard.parliament.uk", "time.com", "chorus.fm"}
+    assert asked == ["Chorus"]

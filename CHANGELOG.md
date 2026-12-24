@@ -18,12 +18,28 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
 - `fetch_wikiproject_sources.py` now covers three more WikiProject pages —
   Anime and manga/Online reliable sources, Board and table games/Sources,
   and National Basketball Association/References — so their ratings will
-  surface once the ranking is regenerated (tracked in #55, since a full
-  regeneration currently drops hand-edited rows)
+  surface once the ranking is regenerated
 - The goggle header's documented page list now matches what the fetch layer
   actually consumes; `WikiProject_Video_games/Search_engine` was removed
   since its bare-URL inclusion/exclusion format does not fit the
   reliability-status model the rest of the pipeline expects
+- `data/domain_overrides.csv` corrects or supplies a source's domains by hand,
+  and `outputs/unresolved_sources.csv` lists any rated source left without one
+
+### Changed
+
+- The bridge now takes each source's domains from the Perennial Sources table
+  itself, falling back to a Wikidata lookup, and gives each listed domain its
+  own row (the committed ranking is not yet regenerated this way)
+- The build now fails when the curated overlay boosts a domain rated unreliable
+  or deprecated, unless `data/boost_exceptions.csv` records why
+
+### Fixed
+
+- `sputniknews.com` (deprecated) and `heritage.org` (blacklisted) are no longer
+  boosted
+- Rated sources whose domain lookup failed were dropped without notice
+- The fetchers now wait and retry when Wikipedia rate-limits them
 
 ## [0.1.0] - 2026-06-26
 

@@ -1,8 +1,10 @@
 """Join perennial-source reliability ratings to citation-frequency data.
 
-Perennial sources are identified by name; the citation tables by domain. This
-resolves each source's registrable domain via Wikidata's official-website
-property (P856), then joins against a per-domain citation table to surface:
+Ratings are keyed by source name; the citation tables by domain. Each source's
+domains come from the first of these that has an answer: the hand-curated
+override file, the Perennial Sources table's own "Uses" column, then Wikidata's
+official-website property (P856). The result is joined against a per-domain
+citation table to surface:
 
 * the reliability-rated sources most cited by Featured/Good articles,
 * heavily-cited domains with no reliability rating (coverage gaps),
@@ -17,39 +19,19 @@ import sys
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import Collection
 from urllib.parse import urlsplit
 
-import requests
 import tldextract
 
-from scripts.common import HEADERS
+from scripts.common import get_json as _get_json
 
 WP_API = "https://en.wikipedia.org/w/api.php"
 WD_API = "https://www.wikidata.org/w/api.php"
 _EXTRACT = tldextract.TLDExtract(suffix_list_urls=())
 _BATCH = 50
-_MAX_RETRIES = 6
 _PAGE_DELAY = 0.3  # politeness pause between batched API requests
 
-
-def _get_json(url: str, params: dict) -> dict:
-    """GET a JSON API response, backing off on rate-limit replies (429/503)."""
-    delay = 1.0
-    resp = None
-    for _ in range(_MAX_RETRIES):
-        resp = requests.get(url, params=params, headers=HEADERS, timeout=30)
-        if resp.status_code in (429, 503):
-            try:
-                wait = float(resp.headers.get("Retry-After", ""))
-            except ValueError:
-                wait = delay
-            time.sleep(wait)
-            delay = min(delay * 2, 30.0)
-            continue
-        resp.raise_for_status()
-        return resp.json()
-    resp.raise_for_status()  # retries exhausted; 429/503 always raises here
-    return resp.json()  # unreachable, kept for return-type completeness
 
 STATUS_LABELS = {
     "gr": "generally reliable",
@@ -91,6 +73,23 @@ def load_reliability(path: Path) -> dict[str, str]:
             status = (row.get("reliability_status") or "").strip()
             if name and status:
                 out[name] = _most_cautious([out[name], status]) if name in out else status
+    return out
+
+
+def load_listed_domains(path: Path) -> dict[str, set[str]]:
+    """Return ``{source_name: {domain, ...}}`` as listed upstream in the CSV.
+
+    A source whose only listed values are paths maps to an empty set: its rating
+    covers one section, so there is no whole site to rate. A source with neither
+    is omitted and left to Wikidata.
+    """
+    out: dict[str, set[str]] = {}
+    with path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            name = (row.get("source_name") or "").strip()
+            domains = (row.get("domains") or "").split()
+            if name and (domains or (row.get("paths") or "").strip()):
+                out.setdefault(name, set()).update(domains)
     return out
 
 
@@ -154,16 +153,18 @@ def _titles_to_qids(names: list[str]) -> dict[str, str]:
         query = data.get("query", {})
         norm = {n["from"]: n["to"] for n in query.get("normalized", [])}
         redir = {r["from"]: r["to"] for r in query.get("redirects", [])}
-        final_to_request: dict[str, str] = {}
+        # Several names can land on one page (a source and its redirect), so keep
+        # every requesting name: a one-to-one map would drop all but the last.
+        final_to_requests: dict[str, list[str]] = defaultdict(list)
         for name in batch:
             title = norm.get(name, name)
             title = redir.get(title, title)
-            final_to_request[title] = name
+            final_to_requests[title].append(name)
         for page in query.get("pages", []):
             qid = page.get("pageprops", {}).get("wikibase_item")
-            request = final_to_request.get(page["title"])
-            if qid and request:
-                mapping[request] = qid
+            if qid:
+                for request in final_to_requests.get(page["title"], []):
+                    mapping[request] = qid
     return mapping
 
 
@@ -263,12 +264,81 @@ def _qids_to_domains(qids: list[str]) -> dict[str, set[str]]:
     return out
 
 
-_QUALIFIER_RE = re.compile(r"\s*\([^()]*\)\s*$")
+_QUALIFIER_RE = re.compile(r"(?:\s*\([^()]*\))+\s*$")
 
 
 def _strip_qualifier(name: str) -> str:
-    """Drop a trailing disambiguating parenthetical, e.g. ``"BBC (…)" -> "BBC"``."""
+    """Drop every trailing parenthetical, e.g. ``"BBC (…)" -> "BBC"``.
+
+    RSP stacks them (``Anadolu Agency (general topics) (AA)``), and a name with
+    one left over is still not an article title.
+    """
     return _QUALIFIER_RE.sub("", name)
+
+
+def load_overrides(path: Path) -> dict[str, set[str]]:
+    """Return ``{source_name: {domain, ...}}`` from the hand-curated override CSV.
+
+    A source spanning several domains has one row per domain. A blank domain
+    records that the source has no site of its own to rate, giving an empty set,
+    so it is not reported as unresolved. A missing file yields no overrides.
+    """
+    out: dict[str, set[str]] = {}
+    if not path.exists():
+        return out
+    with path.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            name = (row.get("source_name") or "").strip()
+            domain = (row.get("domain") or "").strip().lower()
+            if name:
+                out.setdefault(name, set()).update({domain} if domain else set())
+    return out
+
+
+def _match_override(name: str, overrides: dict[str, set[str]]) -> set[str] | None:
+    """Return the override for ``name``, or ``None`` when there is none.
+
+    The full name wins over the qualifier-stripped one. Matching the stripped
+    name lets an override survive RSP rewording a qualifier, while the full name
+    stays available for a section with its own site (``The Heritage Foundation
+    (The Daily Signal)``).
+    """
+    if name in overrides:
+        return overrides[name]
+    return overrides.get(_strip_qualifier(name))
+
+
+def apply_overrides(
+    names: list[str],
+    name_domains: dict[str, set[str]],
+    overrides: dict[str, set[str]],
+) -> dict[str, set[str]]:
+    """Return ``name_domains`` with overrides applied; an override always wins."""
+    out = dict(name_domains)
+    for name in names:
+        domains = _match_override(name, overrides)
+        if domains is not None:
+            out[name] = set(domains)
+    return out
+
+
+def unresolved_sources(
+    reliability: dict[str, str], name_domains: dict[str, set[str]]
+) -> list[dict]:
+    """List rated sources with no domain decision, most cautious status first.
+
+    These ratings never reach the goggle. A name mapped to an empty set was
+    deliberately marked as having no domain, so it is left out.
+    """
+    order = {status: i for i, status in enumerate(_STATUS_PRECEDENCE)}
+    return sorted(
+        (
+            {"source_name": name, "status": status}
+            for name, status in reliability.items()
+            if name not in name_domains
+        ),
+        key=lambda r: (order.get(r["status"], len(order)), r["source_name"]),
+    )
 
 
 def resolve_domains(names: list[str]) -> dict[str, set[str]]:
@@ -304,6 +374,7 @@ def bridge(
     reliability: dict[str, str],
     name_domains: dict[str, set[str]],
     citations: dict[str, dict],
+    listed: Collection[str] = (),
 ) -> list[dict]:
     """Attach citation counts to each rated source with resolved domain(s).
 
@@ -311,25 +382,30 @@ def bridge(
     ``bbc.co.uk``); the reported domain is the most-cited variant.
     ``distinct_articles`` is summed too, so an article citing more than one
     variant is counted once per variant (a slight over-count for such sources).
+
+    Sources in ``listed`` (domains given by an override or by the upstream table,
+    not guessed from Wikidata) get one row per domain instead: each was named on
+    purpose, so none may be folded away.
     """
     rows = []
     for name, status in reliability.items():
         domains = name_domains.get(name)
         if not domains:
             continue
-        per = {d: citations.get(d, _EMPTY) for d in domains}
-        primary = max(domains, key=lambda d: per[d]["total"])
-        rows.append(
-            {
-                "source_name": name,
-                "status": status,
-                "domain": primary,
-                "total_citations": sum(c["total"] for c in per.values()),
-                "fa_citations": sum(c["fa"] for c in per.values()),
-                "ga_citations": sum(c["ga"] for c in per.values()),
-                "distinct_articles": sum(c["articles"] for c in per.values()),
-            }
-        )
+        groups = [{d} for d in sorted(domains)] if name in listed else [domains]
+        for group in groups:
+            per = {d: citations.get(d, _EMPTY) for d in group}
+            rows.append(
+                {
+                    "source_name": name,
+                    "status": status,
+                    "domain": max(group, key=lambda d: per[d]["total"]),
+                    "total_citations": sum(c["total"] for c in per.values()),
+                    "fa_citations": sum(c["fa"] for c in per.values()),
+                    "ga_citations": sum(c["ga"] for c in per.values()),
+                    "distinct_articles": sum(c["articles"] for c in per.values()),
+                }
+            )
     return rows
 
 
@@ -454,6 +530,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=Path("data/processed/citations_2023_by_domain.csv"),
     )
+    parser.add_argument(
+        "--overrides",
+        type=Path,
+        default=Path("data/domain_overrides.csv"),
+        help="Hand-curated source-to-domain mappings; these win over every other source.",
+    )
     parser.add_argument("--outdir", type=Path, default=Path("outputs"))
     parser.add_argument("--top", type=int, default=50)
     args = parser.parse_args(argv)
@@ -463,9 +545,15 @@ def main(argv: list[str] | None = None) -> int:
         reliability = merge_reliability(reliability, load_reliability(args.wikiproject))
     else:
         print(f"Skipping WikiProject ratings: {args.wikiproject} not found")
-    name_domains = resolve_domains(list(reliability))
+    names = list(reliability)
+    overrides = load_overrides(args.overrides)
+    listed = apply_overrides(names, load_listed_domains(args.perennial), overrides)
+    name_domains = {**resolve_domains([n for n in names if n not in listed]), **listed}
+    unresolved = unresolved_sources(reliability, name_domains)
     citations = load_domain_citations(args.citations)
-    matched = collapse_by_domain(bridge(reliability, name_domains, citations))
+    matched = collapse_by_domain(
+        bridge(reliability, name_domains, citations, listed)
+    )
 
     ranked = sorted(matched, key=lambda r: r["total_citations"], reverse=True)
     red_flags = sorted(
@@ -489,11 +577,19 @@ def main(argv: list[str] | None = None) -> int:
     _write_csv(ranked, args.outdir / "reliability_ranking.csv", rated_fields)
     _write_csv(red_flags, args.outdir / "red_flags.csv", rated_fields)
     _write_csv(gaps, args.outdir / "coverage_gaps.csv", gap_fields)
+    _write_csv(unresolved, args.outdir / "unresolved_sources.csv", ["source_name", "status"])
 
+    resolved = sum(1 for domains in name_domains.values() if domains)
     print(
-        f"Resolved {len(name_domains)}/{len(reliability)} sources to domains; "
+        f"Resolved {resolved}/{len(reliability)} sources to domains; "
         f"{len(matched)} rated+matched, {len(red_flags)} red flags, {len(gaps)} gaps"
     )
+    if unresolved:
+        lost = sum(1 for r in unresolved if r["status"] in UNRELIABLE)
+        print(
+            f"{len(unresolved)} unresolved ({lost} unreliable or deprecated): "
+            f"see {args.outdir / 'unresolved_sources.csv'}; map them in {args.overrides}"
+        )
     return 0
 
 

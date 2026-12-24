@@ -13,7 +13,7 @@ pip install -r requirements.txt
 Download and parse the [Perennial sources](https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources/Perennial_sources) table. The script cleans and validates the data, then writes `perennial_sources.json` and `perennial_sources.csv`:
 
 ```bash
-python scripts/fetch_perennial_sources.py
+python -m scripts.fetch_perennial_sources
 ```
 
 It prints the number of parsed entries (for example, `Fetched 485 sources`). Each record has these fields:
@@ -23,17 +23,19 @@ It prints the number of parsed entries (for example, `Fetched 485 sources`). Eac
 | `source_name` | Name of the publication or website. |
 | `reliability_status` | Two-letter code from the `WP:RSPSTATUS` legend (`gr` = generally reliable, `gu` = generally unreliable, `nc` = no consensus, `d` = deprecated, `m` = marginal). |
 | `notes` | Summary of discussions about the source. |
+| `domains` | Whole sites the entry covers, from the table's "Uses" column (space-separated in the CSV). |
+| `paths` | `host/path` values from the same column, such as `google.com/maps`. These rate one section of a site, so no whole-domain rule is built from them. |
 
-Download the per-WikiProject reliability tables (video games, film, albums, and others), writing `wikiproject_sources.json` and `wikiproject_sources.csv` at the repository root. Both files use the same `source_name`/`reliability_status`/`notes` field schema as the Perennial Sources output above:
+Download the per-WikiProject reliability tables (video games, film, albums, and others), writing `wikiproject_sources.json` and `wikiproject_sources.csv` at the repository root. The CSV has the `source_name`, `reliability_status`, and `notes` fields described above; these pages have no "Uses" column, so there are no domains:
 
 ```bash
-python scripts/fetch_wikiproject_sources.py
+python -m scripts.fetch_wikiproject_sources
 ```
 
 To refresh only when upstream changed, run the update checker. It compares the current revision IDs of the perennial-sources subpages against `revision_ids.json` and re-fetches the tables only if a page has changed since the last run:
 
 ```bash
-python scripts/update_checker.py
+python -m scripts.update_checker
 ```
 
 ## Normalize citation domains
@@ -68,11 +70,21 @@ To normalize additional domains, add mappings to `data/alias_map.json`; see the 
 
 ## Join reliability ratings to citation domains
 
-`core.bridge_reliability` resolves each rated source to its registrable domain via Wikidata, then joins the ratings against the per-domain citation table to produce `outputs/reliability_ranking.csv`, `outputs/red_flags.csv`, and `outputs/coverage_gaps.csv`:
+`core.bridge_reliability` finds each rated source's domains, then joins the ratings against the per-domain citation table to produce `outputs/reliability_ranking.csv`, `outputs/red_flags.csv`, and `outputs/coverage_gaps.csv`:
 
 ```bash
 python -m core.bridge_reliability
 ```
+
+A source's domains come from the first of these that has an answer:
+
+1. `data/domain_overrides.csv`, the hand-curated corrections ([format](configuration.md#datadomain_overridescsv)).
+2. The `domains` column fetched from the Perennial Sources table.
+3. Wikidata's official-website property, looked up by source name. This is a guess: a name can match the wrong article, or an article can list a parent company's site.
+
+Domains from the first two each get their own ranking row. Variants found through Wikidata collapse onto the most-cited one. Citation counts are per registrable domain, so a subdomain row such as `news.yahoo.com` shows zero.
+
+Sources with no domain from any of the three are written to `outputs/unresolved_sources.csv`, worst rating first, and counted in the run's output. Their ratings do not reach the goggles until they are mapped in the override file.
 
 By default it reads `perennial_sources.csv` and, if present, `wikiproject_sources.csv` — the `--wikiproject` input is optional and the bridge falls back to perennial-only (with a printed skip notice) when the file is absent, which is always the case in CI since both source files are gitignored. When a source is rated by both the Perennial Sources list and a WikiProject list, or by more than one WikiProject list, the merged rating is the most cautious of the two before domain resolution runs; domains that end up shared across inputs after resolution are collapsed the same way. A domain untouched by any WikiProject source is unaffected — its row is unchanged from a perennial-only run.
 
@@ -87,7 +99,7 @@ The two `.goggle` files are build artifacts of the reliability data, not hand-ed
 python -m core.build_goggle
 ```
 
-This reads `outputs/reliability_ranking.csv` (produced by `core.bridge_reliability`) and `goggle_overlay.txt`, then writes both goggle variants and `outputs/goggle_gap_candidates.csv` (heavily-cited but unrated domains, for manual review — never auto-added). On a conflict, the curated overlay value wins. Edit `goggle_overlay.txt` by hand to maintain rules the generator can't produce.
+This reads `outputs/reliability_ranking.csv` (produced by `core.bridge_reliability`) and `goggle_overlay.txt`, then writes both goggle variants and `outputs/goggle_gap_candidates.csv` (heavily-cited but unrated domains, for manual review — never auto-added). On a conflict, the curated overlay value wins, with one check: the build stops, writing nothing, when the overlay boosts a whole domain that the data rates unreliable or deprecated. Remove the boost, or record why it stays in `data/boost_exceptions.csv` ([format](configuration.md#databoost_exceptionscsv)). Edit `goggle_overlay.txt` by hand to maintain rules the generator can't produce.
 
 ### Domain exclusions
 

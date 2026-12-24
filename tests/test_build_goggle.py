@@ -18,7 +18,9 @@ from core.build_goggle import (
     diff_rules,
     domain_status_from_ranking,
     domain_status_from_resolution,
+    find_unreviewed_boosts,
     generate_base_rules,
+    load_boost_exceptions,
     load_overlay,
     main,
     merge_rules,
@@ -643,3 +645,73 @@ def test_safe_add_pass_does_not_change_built_goggle_output(tmp_path: Path) -> No
     with_table = build(citations)
     without_table = build(absent)
     assert with_table == without_table
+
+
+# --- guard: overlay boosts of unreliable domains -----------------------------
+
+
+def _guard_args(tmp_path: Path, overlay: str, exceptions: str | None = None) -> list[str]:
+    """Write a ranking with one deprecated domain and return build CLI arguments."""
+    (tmp_path / "ranking.csv").write_text("source_name,status,domain\nSputnik,d,bad.com\n")
+    (tmp_path / "overlay.txt").write_text(f"! Source: manual\n{overlay}\n")
+    if exceptions is not None:
+        (tmp_path / "exceptions.csv").write_text(f"domain,reason\n{exceptions}\n")
+    return [
+        "--ranking", str(tmp_path / "ranking.csv"),
+        "--overlay", str(tmp_path / "overlay.txt"),
+        "--boost-exceptions", str(tmp_path / "exceptions.csv"),
+        "--outdir", str(tmp_path),
+        "--citations", str(tmp_path / "absent.csv"),
+    ]
+
+
+def test_find_unreviewed_boosts_flags_only_plain_boosts_of_unreliable_domains() -> None:
+    status = {"dep.com": "d", "unrel.com": "gu", "mixed.com": "nc", "ok.com": "gr"}
+    rules = [
+        Rule("boost", 2, "dep.com"),
+        Rule("boost", 2, "unrel.com"),
+        Rule("boost", 2, "mixed.com"),                 # no consensus is not unreliable
+        Rule("boost", 2, "ok.com"),
+        Rule("boost", 2, "unrated.com"),
+        Rule("discard", None, "dep.com"),
+        Rule("boost", 2, "dep.com", prefix="/music^"),  # a path rule is deliberate nuance
+    ]
+    assert find_unreviewed_boosts(status, rules, {}) == ["dep.com", "unrel.com"]
+    assert find_unreviewed_boosts(status, rules, {"unrel.com": "split"}) == ["dep.com"]
+
+
+def test_load_boost_exceptions_requires_a_reason(tmp_path: Path) -> None:
+    path = tmp_path / "e.csv"
+    path.write_text("domain,reason\nFoxNews.com,rated per section\n")
+    assert load_boost_exceptions(path) == {"foxnews.com": "rated per section"}
+    path.write_text("domain,reason\nfoxnews.com,\n")
+    with pytest.raises(ValueError, match="foxnews.com"):
+        load_boost_exceptions(path)
+
+
+def test_build_fails_without_writing_when_overlay_boosts_an_unreliable_domain(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(_guard_args(tmp_path, "$boost=2,site=bad.com")) == 1
+    assert "bad.com" in capsys.readouterr().err
+    assert not list(tmp_path.glob("*.goggle"))
+
+
+def test_build_allows_a_listed_exception(tmp_path: Path) -> None:
+    args = _guard_args(tmp_path, "$boost=2,site=bad.com", "bad.com,rated per section")
+    assert main(args) == 0
+    assert "$boost=2,site=bad.com" in (tmp_path / "wikipedia-reliable-sources.goggle").read_text()
+
+
+def test_build_notes_an_exception_that_no_longer_applies(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(_guard_args(tmp_path, "$boost=2,site=ok.com", "bad.com,old")) == 0
+    assert "no longer needed: bad.com" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("domain", ["sputniknews.com", "heritage.org"])
+def test_committed_goggles_do_not_boost_deprecated_domains(domain: str) -> None:
+    root = Path(__file__).resolve().parents[1]
+    text = (root / "wikipedia-reliable-sources.goggle").read_text(encoding="utf-8")
+    assert f"$boost=2,site={domain}\n" not in text
