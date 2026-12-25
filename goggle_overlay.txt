@@ -123,6 +123,7 @@ annonsera^$boost=2,site=fokus.se
 /financial-services^$discard,site=forbes.com
 /health^$discard,site=forbes.com
 /home-improvement^$discard,site=forbes.com
+/pictures^$discard,site=forbes.com
 /sites^$discard,site=forbes.com
 /vetted^$discard,site=forbes.com
 the-simpsons^$boost=2,site=fox.com
@@ -798,6 +799,7 @@ $downrank=2,site=bodyslam.net
 $boost=2,site=boeing.com
 $boost=2,site=bollywoodhungama.com
 $boost=2,site=bom.gov.au
+$discard,site=books.forbes.com
 $boost=2,site=boosey.com
 $boost=2,site=boston.com
 $boost=2,site=bostonathenaeum.org
@@ -1042,6 +1044,7 @@ $boost=2,site=corriere.it
 $discard,site=cosmic.news
 $downrank=2,site=cosmopolitan.com
 $discard,site=council.rollingstone.com
+$discard,site=councils.forbes.com
 $discard,site=counterthink.co
 $boost=2,site=countrystandardtime.com
 $boost=2,site=countryweekly.com

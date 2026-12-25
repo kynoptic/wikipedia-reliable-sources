@@ -302,10 +302,13 @@ def test_forbes_discards_article_sections_but_not_the_whole_site(name: str) -> N
     forbes = {r.prefix: (r.action, r.value) for r in rules if r.domain == "forbes.com"}
     sections = (
         "sites", "councils", "advisor", "health", "home-improvement",
-        "vetted", "digital-assets", "financial-services",
+        "vetted", "digital-assets", "financial-services", "pictures",
     )
     expected = {f"/{section}^": ("discard", None) for section in sections}
     assert forbes == {"": ("downrank", 2), **expected}
+    # The plain rule also reaches subdomains, and these two hold paid content.
+    for host in ("books.forbes.com", "councils.forbes.com"):
+        assert Rule("discard", None, host) in rules
 
 
 def test_main_normal_build_writes_both_merged_variants(tmp_path: Path) -> None:

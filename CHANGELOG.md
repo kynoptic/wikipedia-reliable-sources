@@ -36,8 +36,8 @@ Engineering-facing changes live in [DEVLOG.md](DEVLOG.md).
 - `forbes.com` is no longer discarded as a whole. Its articles from before August
   2010, lists, and profiles now appear, ranked lower. Newer articles stay
   discarded, including those by staff, because staff and contributors publish
-  under the same `/sites` address. So do its council posts, advice sections, and
-  shopping guides
+  under the same `/sites` address. Also discarded are its council posts, advice
+  sections, shopping guides, photo galleries, and Forbes Books pages
 - The build now fails when the curated overlay boosts a domain rated unreliable
   or deprecated, unless `data/boost_exceptions.csv` records why
 - Rebuilding the ranking now stops when a saved source list has no website

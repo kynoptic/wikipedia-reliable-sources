@@ -573,6 +573,7 @@ sport/wwe^$discard,site=express.co.uk
 /financial-services^$discard,site=forbes.com
 /health^$discard,site=forbes.com
 /home-improvement^$discard,site=forbes.com
+/pictures^$discard,site=forbes.com
 /sites^$discard,site=forbes.com
 /vetted^$discard,site=forbes.com
 /blogs^$discard,site=gamasutra.com
@@ -780,6 +781,7 @@ $discard,site=blueberries.news
 $discard,site=bnrmetal.com
 $discard,site=bodycircles.com
 $downrank=2,site=bodyslam.net
+$discard,site=books.forbes.com
 $discard,site=brain.news
 $discard,site=breakthrough.news
 $discard,site=breastfeed.news
@@ -842,6 +844,7 @@ $discard,site=contamination.news
 $discard,site=cosmic.news
 $downrank=2,site=cosmopolitan.com
 $discard,site=council.rollingstone.com
+$discard,site=councils.forbes.com
 $discard,site=counterthink.co
 $discard,site=courage.news
 $discard,site=cracroftspeerage.co.uk
