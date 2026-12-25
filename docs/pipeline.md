@@ -1,6 +1,6 @@
 # Build pipeline
 
-How to regenerate the `.goggle` files from upstream Wikipedia reliability data. The flow has four stages: fetch the rated source lists, normalize citation domains from Featured/Good articles, join the ratings to citation domains, then build the goggles.
+How to regenerate the `.goggle` files from upstream Wikipedia reliability data. The flow has five stages: fetch the rated source lists, normalize citation domains from Featured/Good articles, join the ratings to citation domains, build the goggles, then submit them to Brave.
 
 Install dependencies first, from the repository root:
 
@@ -145,3 +145,19 @@ python -m core.build_goggle --seed-overlay
 ```
 
 Run this against the pristine hand file, before the first generated build overwrites it; the command refuses to seed from an already-generated goggle. Seeding also writes `outputs/goggle_diff.md` — what the base generates versus the hand-maintained goggle: additions, conflicts (where the data disagrees with a curated rule), and the overlay-preserved remainder. The diff reflects that one-time comparison, so a normal build does not regenerate it.
+
+## Submit the rebuilt goggles
+
+Pushing to `main` doesn't change anyone's search results. Brave Search uses its own cached copy of each goggle and fetches a new one only when the URL is [submitted again](https://github.com/brave/goggles-quickstart/blob/main/getting-started.md#updating-a-goggle).
+
+After the rebuilt files are on `main`, enter each of these URLs on [Brave's goggle submission page](https://search.brave.com/goggles/create):
+
+```text
+https://raw.githubusercontent.com/kynoptic/wikipedia-reliable-sources/main/wikipedia-reliable-sources.goggle
+https://raw.githubusercontent.com/kynoptic/wikipedia-reliable-sources/main/wikipedia-reliable-sources-only.goggle
+https://raw.githubusercontent.com/kynoptic/wikipedia-reliable-sources/main/wikipedia-reliable-sources-demote.goggle
+```
+
+GitHub can serve the previous version of a raw file for a few minutes after a push, so open the URL and check that it has your change before submitting it.
+
+Then confirm that each goggle is live: search with it for `site:` plus a domain whose rule changed, such as one that is newly discarded. The [README](../README.md) links to a search page for each goggle. Check all three, because the Search API returns unfiltered results, with no error, for a goggle URL that was never submitted.
