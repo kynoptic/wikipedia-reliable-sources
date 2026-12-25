@@ -1,6 +1,6 @@
 {
   "name": "wikipedia-reliable-sources",
-  "version": "0.1.0",
+  "version": "2026.12.24",
   "private": true,
   "description": "Tooling configuration for linting this repository's Markdown.",
   "type": "module",
