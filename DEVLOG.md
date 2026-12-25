@@ -10,12 +10,11 @@ docs — that do not affect end users. User-facing changes live in
 
 Find each source's domains from Wikipedia itself, and stop bad data from reaching the goggles.
 
-- **Source domains now come from Wikipedia's tables before Wikidata.** Looking a name up on Wikidata could match the wrong article or a parent company's site. It remains the last resort, for Perennial Sources names only.
+- **Wikidata name lookup is now the last resort for finding domains.** It could match the wrong article or a parent company's site. Only Perennial Sources names use it, because WikiProject names are too ambiguous.
 - **Added `data/domain_overrides.csv` for hand-curated domain corrections.** An override beats every other source of domains. A blank domain records that a source has no site to rate.
 - **The bridge now reports rated sources it finds no domain for.** They used to drop out without notice. `outputs/unresolved_sources.csv` lists 311, all from WikiProject pages.
 - **The bridge keeps the most cautious rating when lists disagree.** A plain merge of Perennial Sources and WikiProject ratings would let file order decide which one survives.
 - **Rewrote the WikiProject parser to split tables line by line.** Unbalanced markup on those pages made a full parser swallow every row that followed. When in doubt it leaves the domain empty, because a wrong one reranks a site.
-- **The build now fails when the overlay boosts an unreliable domain.** The overlay wins on conflict, so a hand-added boost could outlive a source's deprecation. `data/boost_exceptions.csv` records deliberate exceptions with reasons.
 - **The build now prints path rules that a site-wide discard cancels.** Brave ranks discard above boost, so those rules have no effect. The ones for seven sites, including YouTube and Facebook, are gone.
 - **Added a safe-add pass that proposes boosts from citation counts.** It only writes reports for human review, because heavy citation in Featured and Good articles suggests reliability without proving it.
 - **The source-list fetchers and update checker now retry when rate-limited.** They share the bridge's request helper, which already waited; before, they failed on the first refusal.

@@ -15,13 +15,14 @@ Rate far more sites, add a filter that only demotes, and correct wrong ratings.
 ### Added
 
 - **Added a third filter that only demotes and hides.** It ranks contentious sources lower and hides unreliable ones. Everything else keeps its normal Brave ranking.
-- **Ratings from eight WikiProject source guides now shape results.** Anime and manga, board and table games, and the NBA are new. The rated list grew from 369 sites to 1,633.
+- **Ratings from eight WikiProject source guides now shape results.** Anime, board games, and the NBA are new; a ninth guide, Film, gives no ratings. The rated list grew from 369 sites to 1,633.
 
 ### Changed
 
 - **Rules now cover every site Wikipedia lists for a source.** All 31 Sputnik sites are hidden, for example. Before, no Sputnik site was.
 - **Forbes articles from before August 2010 now appear, ranked lower.** So do its lists and profiles. Newer articles stay hidden, staff ones included, because staff and contributors share one address.
-- **NewsNation is now boosted instead of hidden.** This matches its generally reliable rating. Its UFO section stays hidden.
+- **Four more sites moved to match their current ratings.** NewsNation is now boosted, not hidden, except its UFO section. Business Insider and Dexerto are now ranked lower, and The Needle Drop is hidden.
+- **Building the filters now fails when a hand-added boost contradicts the ratings.** To keep such a boost, record the reason in `data/boost_exceptions.csv`.
 
 ### Fixed
 
@@ -32,7 +33,7 @@ Rate far more sites, add a filter that only demotes, and correct wrong ratings.
 
 ### Migration
 
-- **Fetch both source lists again before rebuilding the filters yourself.** The rebuild stops when a saved list predates this release. If you only search with the filters, you don't need to do anything.
+- **Fetch both source lists again before rebuilding the reliability ranking.** That step stops when a saved list predates this release. If you only search with the filters, you don't need to do anything.
 
 ## [0.1.0] - 2026-06-26
 
