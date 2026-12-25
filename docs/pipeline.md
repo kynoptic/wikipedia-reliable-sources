@@ -101,7 +101,7 @@ By default it reads `perennial_sources.csv` and, if present, `wikiproject_source
 
 ## Build the goggles
 
-The two `.goggle` files are build artifacts of the reliability data, not hand-edited files. `core.build_goggle` merges two layers:
+The three `.goggle` files are build artifacts of the reliability data, not hand-edited files. `core.build_goggle` merges two layers:
 
 - a **base** layer derived from the data — one `site=` rule per rated domain, with the reliability status mapped to a Goggle action (`gr`→`$boost=2`, `nc`→`$downrank=2`, `gu`/`d`→`$discard`, `m`→no rule); and
 - a curated **overlay** ([`goggle_overlay.txt`](../goggle_overlay.txt)) holding rules the data cannot yet derive: per-topic path-qualified rules (`/*science^…`) and domains added by hand or mined from Featured/Good-article citations.
@@ -110,7 +110,7 @@ The two `.goggle` files are build artifacts of the reliability data, not hand-ed
 python -m core.build_goggle
 ```
 
-This reads `outputs/reliability_ranking.csv` (produced by `core.bridge_reliability`) and `goggle_overlay.txt`, then writes both goggle variants and `outputs/goggle_gap_candidates.csv` (heavily-cited but unrated domains, for manual review — never auto-added). On a conflict, the curated overlay value wins, with one check: the build stops, writing nothing, when the overlay boosts a whole domain that the data rates unreliable or deprecated. Remove the boost, or record why it stays in `data/boost_exceptions.csv` ([format](configuration.md#databoost_exceptionscsv)). The build also prints any path rule that a site-wide discard on the same domain cancels: Brave ranks discard over boost over downrank, so a path rule cannot rescue part of a discarded site. Edit `goggle_overlay.txt` by hand to maintain rules the generator can't produce.
+This reads `outputs/reliability_ranking.csv` (produced by `core.bridge_reliability`) and `goggle_overlay.txt`, then writes the three goggle variants and `outputs/goggle_gap_candidates.csv` (heavily-cited but unrated domains, for manual review — never auto-added). On a conflict, the curated overlay value wins, with one check: the build stops, writing nothing, when the overlay boosts a whole domain that the data rates unreliable or deprecated. Remove the boost, or record why it stays in `data/boost_exceptions.csv` ([format](configuration.md#databoost_exceptionscsv)). The build also prints any path rule that a site-wide discard on the same domain cancels: Brave ranks discard over boost over downrank, so a path rule cannot rescue part of a discarded site. Edit `goggle_overlay.txt` by hand to maintain rules the generator can't produce.
 
 ### Domain exclusions
 

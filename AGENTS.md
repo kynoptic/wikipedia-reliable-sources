@@ -2,17 +2,17 @@
 
 ## Project overview
 
-Wikipedia Goggles builds two [Brave Search Goggle](https://github.com/brave/goggles-quickstart) definitions that rerank search results toward sources the Wikipedia community considers reliable. A Python pipeline fetches reliability data, normalizes citation domains, and regenerates the `.goggle` files. Stack: Python 3, `requests`, `beautifulsoup4`, `mwparserfromhell`, `pytest`.
+Wikipedia Goggles builds three [Brave Search Goggle](https://github.com/brave/goggles-quickstart) definitions that rerank search results toward sources the Wikipedia community considers reliable. A Python pipeline fetches reliability data, normalizes citation domains, and regenerates the `.goggle` files. Stack: Python 3, `requests`, `beautifulsoup4`, `mwparserfromhell`, `pytest`.
 
 ## Commands
 
 ```bash
 pip install -r requirements.txt   # install dependencies
 pytest                            # run the test suite
-python -m core.build_goggle       # regenerate both .goggle files from reliability data
+python -m core.build_goggle       # regenerate all three .goggle files from reliability data
 ```
 
-The full data pipeline (fetch → normalize → build) is documented in the [build pipeline guide](docs/pipeline.md).
+The full data pipeline (fetch → normalize → join → build → submit to Brave) is documented in the [build pipeline guide](docs/pipeline.md).
 
 ## Architecture
 
@@ -20,7 +20,7 @@ The full data pipeline (fetch → normalize → build) is documented in the [bui
   - `fetch_articles.py`, `fetch_wikitext.py`, `extract_refs.py` – gather Featured/Good-article citations
   - `clean_sources.py`, `process_citations.py` – normalize and rank citation domains
   - `bridge_reliability.py` – merge the rated source lists into `outputs/reliability_ranking.csv`
-  - `build_goggle.py` – emit the two `.goggle` files from the ranking plus `goggle_overlay.txt`
+  - `build_goggle.py` – emit the three `.goggle` files from the ranking plus `goggle_overlay.txt`
   - `utils/` – shared helpers such as `normalize_url.py`
 - `scripts/` – standalone CLIs: `fetch_perennial_sources.py`, `fetch_wikiproject_sources.py`, `update_checker.py`
 - `data/` – raw and processed datasets; `outputs/` – generated rankings and reports

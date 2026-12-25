@@ -38,7 +38,7 @@ Requires Python 3. From the repository root:
 ```bash
 pip install -r requirements.txt   # install dependencies
 pytest                            # run the test suite
-python -m core.build_goggle       # regenerate both .goggle files
+python -m core.build_goggle       # regenerate all three .goggle files
 ```
 
 The `.goggle` files are build artifacts of the reliability data, not hand-edited. To regenerate them from upstream — fetching the source lists, normalizing citation domains, and merging the curated overlay — see the [build pipeline guide](docs/pipeline.md).

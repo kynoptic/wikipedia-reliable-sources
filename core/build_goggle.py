@@ -9,10 +9,10 @@ file. Generation has two layers:
   derive: per-topic path-qualified rules (``/*science^...``) and domains added
   by hand or mined from Featured/Good-article citations.
 
-The build merges base and overlay (overlay wins on conflict) and renders both
-goggle variants. A diff report records what the generator is missing relative to
-the committed goggle; coverage gaps (heavily-cited but unrated domains) are
-reported for human review, never auto-added.
+The build merges base and overlay (overlay wins on conflict) and renders all
+three goggle variants. A diff report records what the generator is missing
+relative to the committed goggle; coverage gaps (heavily-cited but unrated
+domains) are reported for human review, never auto-added.
 """
 
 from __future__ import annotations

@@ -26,6 +26,10 @@ Post-processed reports and summaries generated from the dataset.
   preserved in the curated overlay
 * **[`goggle_gap_candidates.csv`](./goggle_gap_candidates.csv)** – Unrated domains
   surfaced for manual review when building the goggles; never auto-added
+* **[`safe_add_candidates.csv`](./safe_add_candidates.csv)** – Unrated domains cited
+  heavily enough by Featured and Good articles to propose a boost; never auto-added
+* **[`safe_add_overlay_seed.txt`](./safe_add_overlay_seed.txt)** – The same proposals
+  as ready-to-paste overlay rules
 
 ## Usage
 
