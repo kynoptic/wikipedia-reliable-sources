@@ -5,6 +5,11 @@
 #   - Body lines (if present) start with "- ", or are Git trailers
 #     ("Closes: #12", "Signed-off-by: A Name <a@example.com>") or bare issue
 #     references such as "Closes #12"
+#   - Body bullets sit on consecutive lines, with no blank line between two
+#   - Body bullets start with a capital letter, a name styled lowercase, or code
+#     in backticks
+#   - Recognizable code in the subject, a bullet, or a BREAKING CHANGE footer is
+#     wrapped in backticks
 #   - Body lines do not exceed 100 characters
 #   - BREAKING CHANGE: footer lines are permitted
 #
@@ -143,10 +148,12 @@ while IFS= read -r raw || [ -n "${raw}" ]; do
         esac
     fi
 
-    normalized[${#normalized[@]}]="${raw}"
+    # Git strips a line of only whitespace to blank, so it reads as blank here.
     case "${raw}" in
         *[![:space:]]*) has_content=1 ;;
+        *) raw='' ;;
     esac
+    normalized[${#normalized[@]}]="${raw}"
 done < "${commit_msg_file}"
 
 # A message of nothing but comments used to end the run here. The filter was a
@@ -244,6 +251,184 @@ trailer_grammar_re='^[A-Za-z][A-Za-z0-9-]*: +[^[:space:]]'
 issue_reference_shape_re='^[A-Za-z][A-Za-z0-9-]* +#'
 issue_reference_grammar_re='^[A-Za-z][A-Za-z0-9-]*( +#[0-9]+,?)* +#[0-9]+ *$'
 
+# Names that look like code or open with a lowercase letter, as their owners style
+# them. No pattern can tell such a name from code — "iPhone" and "executeScript"
+# share a shape, as do "Node.js" and "setup.js" — so the names are listed, and
+# anything unlisted is capitalized or wrapped in backticks. Matching is
+# case-sensitive: "macos" is not the styled name.
+product_names=(
+    macOS iOS iPadOS tvOS watchOS visionOS
+    iPhone iPad iPod iMac iCloud iMessage iTunes iMCP iTerm2 eSIM
+    npm pnpm pip pytest mypy pandas spaCy webpack esbuild markdownlint pre-commit
+    jQuery gRPC vLLM xAI mTLS
+    curl jq llama.cpp mise nginx ntfy.sh systemd tmux
+    Node.js Next.js Vue.js Nuxt.js Express.js Three.js D3.js Chart.js Alpine.js
+    eBay arXiv
+    kHz kWh mAh dB pH
+)
+
+# A name ends where the word does: at a space, a hyphen, a slash, or closing
+# punctuation. "pytest.ini", "npm_config", and "pipes" only open with one.
+product_name_alternatives=''
+for product_name in "${product_names[@]}"; do
+    product_name_alternatives="${product_name_alternatives:+${product_name_alternatives}|}${product_name//./[.]}"
+done
+product_name_end='s?($|[^A-Za-z0-9_.]|[.]($|[^A-Za-z0-9_]))'
+opens_with_name_re="^(${product_name_alternatives})${product_name_end}"
+contains_name_re="(^|[^A-Za-z0-9_])(${product_name_alternatives})${product_name_end}"
+
+# What one word must look like to count as code. Each alternative is a shape
+# that prose does not produce; a shape prose shares is left out, so a PascalCase
+# class ("GitHub"), an ALLCAPS word, and a two-word path ("before/after") pass.
+file_extensions='md|sh|bash|zsh|py|json|jsonc|jsonl|ya?ml|toml|js|mjs|cjs|jsx|ts|tsx|css|html?|txt|swift|rb|go|rs|sql|csv|lock|plist|ini|cfg|conf|env|log|xml|svg|zip'
+code_word_re='^--[A-Za-z]|^-[A-Za-z]$'                                  # --flag, -f
+code_word_re="${code_word_re}"'|^[.][a-z]'                              # .gitignore
+code_word_re="${code_word_re}"'|^(~|[.][.]?)?/[A-Za-z.]'                # ~/x ./x /x
+code_word_re="${code_word_re}"'|[A-Za-z0-9_-][A-Za-z0-9_-]/$|/[.][a-z]' # core/ x/.y
+code_word_re="${code_word_re}"'|/[*]|[*]/'                              # core/**
+code_word_re="${code_word_re}"'|^[$][A-Za-z_{(]'                        # $VAR ${VAR}
+code_word_re="${code_word_re}"'|^@[a-z][a-z0-9-]*/[a-z]'                # @scope/name
+code_word_re="${code_word_re}"'|^_+[a-z]|[A-Za-z0-9]_[A-Za-z0-9]'       # _x snake_case
+code_word_re="${code_word_re}"'|[A-Za-z0-9]\(\)'                        # call()
+code_word_re="${code_word_re}"'|(^|[^A-Za-z0-9])[a-z][a-z0-9]*[A-Z]'    # camelCase
+code_word_re="${code_word_re}""|[A-Za-z0-9_*-][.](${file_extensions})(\$|[^A-Za-z0-9])"
+
+# A command is code only with its subcommand: "npm" alone is the product, and
+# "the git history" is prose.
+command_re='(^|[^A-Za-z0-9_./-])((npm|pnpm|yarn) (run|test|ci|install|audit|publish)|npx [a-z@][A-Za-z0-9@/_-]*|git (add|checkout|cherry-pick|clean|clone|commit|config|diff|fetch|log|ls-files|ls-remote|merge|mv|pull|push|rebase|reset|restore|revert|rm|show|stash|status|switch|tag|worktree)|gh (api|auth|issue|pr|release|repo|run)|tea (api|issues|pr|pulls|repos)|op (item|read)|brew (install|upgrade)|pip install|docker (build|compose|run)|codex exec)($|[^A-Za-z0-9-])'
+
+# Sets PROSE to a line with its backticked spans blanked. A run of backticks
+# closes at the next run as long, as Markdown reads it; one that never closes
+# wraps nothing, so what follows it is still checked.
+PROSE=''
+strip_code_spans() {
+    local rest="${1}" ticks
+    PROSE=''
+    while [[ "${rest}" == *'`'* ]]; do
+        PROSE="${PROSE}${rest%%'`'*} "
+        rest="${rest#*'`'}"
+        ticks='`'
+        while [ "${rest:0:1}" = '`' ]; do
+            ticks="${ticks}"'`'
+            rest="${rest:1}"
+        done
+        if [[ "${rest}" == *"${ticks}"* ]]; then
+            rest="${rest#*"${ticks}"}"
+        fi
+    done
+    PROSE="${PROSE}${rest}"
+}
+
+# Sets CODE_WORD to the code in one word, without the punctuation around it, or
+# to nothing. URLs and email addresses are neither code nor prose.
+CODE_WORD=''
+find_code_word() {
+    local word="${1}" bare
+    CODE_WORD=''
+    case "${word}" in
+        *://*|?*@?*.?*) return 0 ;;
+    esac
+    while :; do
+        case "${word}" in
+            [\"\'\(\[\{\<]*) word="${word:1}" ;;
+            '**'*) word="${word:2}" ;;
+            *) break ;;
+        esac
+    done
+    while :; do
+        case "${word}" in
+            *'()') break ;;
+            *"'s"|*'**') word="${word%??}" ;;
+            *[\"\'\)\],\;:!?.\>]) word="${word%?}" ;;
+            *) break ;;
+        esac
+    done
+    # Listed names come out only once a word looks like code, since most do not.
+    [[ "${word}" =~ ${code_word_re} ]] || return 0
+    bare="${word}"
+    while [[ "${bare}" =~ ${contains_name_re} ]]; do
+        bare="${bare/${BASH_REMATCH[2]}/X}"
+    done
+    if [[ "${bare}" =~ ${code_word_re} ]]; then
+        CODE_WORD="${word}"
+    fi
+}
+
+# check_bare_code <text> <line>: the text is what to read, the line what to show.
+check_bare_code() {
+    # A plain pattern match is far cheaper than the expressions above, and no
+    # line without one of these can hold code, so most lines stop here.
+    case "${1}" in
+        *[_/\$@]*|*'()'*|*[a-z0-9][A-Z]*|*.[A-Za-z]*|-*|*[!A-Za-z0-9]-*) ;;
+        *'npm '*|*'yarn '*|*'npx '*|*'git '*|*'gh '*|*'tea '*|*'op '*|*'brew '*|*'pip '*|*'docker '*|*'codex '*) ;;
+        *) return 0 ;;
+    esac
+
+    local word rest found=''
+    strip_code_spans "${1}"
+    # Split on whitespace with globbing off, or a "*" in the message would
+    # expand to the files in the working directory.
+    set -f
+    for word in ${PROSE}; do
+        find_code_word "${word}"
+        if [ -n "${CODE_WORD}" ]; then
+            case ", ${found}, " in
+                *", ${CODE_WORD}, "*) ;;
+                *) found="${found:+${found}, }${CODE_WORD}" ;;
+            esac
+        fi
+    done
+    set +f
+    rest="${PROSE}"
+    while [[ "${rest}" =~ ${command_re} ]]; do
+        found="${found:+${found}, }${BASH_REMATCH[2]}"
+        rest="${rest#*"${BASH_REMATCH[2]}"}"
+    done
+    if [ -n "${found}" ]; then
+        echo "Code must be wrapped in backticks: ${found}"
+        echo "  Pass the message with 'git commit -F <file>' or in single quotes: inside double"
+        echo "  quotes the shell runs whatever the backticks hold"
+        echo "  For a product name, such as Node.js, add it to product_names in ${0##*/}"
+        echo "  Offending line: ${2}"
+        errors=$((errors + 1))
+    fi
+}
+
+# A bullet starts with a capital letter, a listed name, or backticked code. Bare
+# code there is check_bare_code's to report, not a missing capital. A digit, a
+# quotation, an amount, an emoji, and bold text all open legitimately.
+check_bullet_start() {
+    local text="${1#- }"
+    case "${text}" in
+        [A-Z]*) return 0 ;;
+    esac
+    text="${text#"${text%%[![:space:]]*}"}"
+
+    [[ "${text}" =~ ^[a-z] ]] || return 0
+    [[ "${text}" =~ ${opens_with_name_re} ]] && return 0
+    find_code_word "${text%%[[:space:]]*}"
+    [ -z "${CODE_WORD}" ] || return 0
+
+    echo "Body bullet must start with a capital letter, or with code wrapped in backticks"
+    echo "  For a name styled lowercase, such as macOS, add it to product_names in ${0##*/}"
+    echo "  Offending line: ${1}"
+    errors=$((errors + 1))
+}
+
+# Git writes these subjects itself, quoting a branch or an older subject.
+git_subject_re='^(Merge |Revert "|Reapply "|(fixup|squash|amend)! )'
+# The type and scope, where backticks cannot go.
+subject_prefix_re='^[a-z]+([(][^)]*[)])?!?: *'
+
+check_subject_code() {
+    local text="${1}"
+    [[ "${text}" =~ ${git_subject_re} ]] && return 0
+    if [[ "${text}" =~ ${subject_prefix_re} ]]; then
+        text="${text:${#BASH_REMATCH[0]}}"
+    fi
+    check_bare_code "${text}" "${1}"
+}
+
 report_malformed_trailer() {
     echo "Malformed Git trailer: needs 'Token-Name: value' with a space after the colon"
     echo "  Offending line: ${1}"
@@ -277,6 +462,8 @@ report_prose() {
 # terms rather than folded into the body.
 line_count=${#normalized[@]}
 line_index=0
+previous_shape=''
+blank_since_previous=0
 while [ "${line_index}" -lt "${line_count}" ]; do
     line="${normalized[${line_index}]}"
     line_index=$((line_index + 1))
@@ -288,6 +475,7 @@ while [ "${line_index}" -lt "${line_count}" ]; do
             echo "Subject line too long (${CHAR_LEN} > 50 chars): ${line}"
             errors=$((errors + 1))
         fi
+        check_subject_code "${line}"
         continue
     fi
 
@@ -300,12 +488,33 @@ while [ "${line_index}" -lt "${line_count}" ]; do
         continue
     fi
 
-    [ -z "${line}" ] && continue
+    # A blank run is judged by its two neighbours once the second one is known.
+    # Before the first body line it has no neighbour above, and at the end of
+    # the message none below, so neither is recorded as an error.
+    if [ -z "${line}" ]; then
+        if [ -n "${previous_shape}" ]; then
+            blank_since_previous=1
+        fi
+        continue
+    fi
 
+    shape='other'
     if [[ "${line}" =~ ${bullet_re} ]]; then
-        :
+        shape='bullet'
+        # `git commit -m subject -m "- one" -m "- two"` joins its paragraphs
+        # with a blank line, so each bullet passes the shape check alone while
+        # the list arrives spaced apart. Only bullet-to-bullet is wrong: Git
+        # itself wants a blank line ahead of a trailer block.
+        if [ "${previous_shape}" = 'bullet' ] && [ "${blank_since_previous}" -eq 1 ]; then
+            echo "Blank line between body bullets: put list items on consecutive lines"
+            echo "  Offending line: ${line}"
+            errors=$((errors + 1))
+        fi
+        check_bullet_start "${line}"
+        check_bare_code "${line#- }" "${line}"
     elif [[ "${line}" =~ ${breaking_change_shape_re} ]]; then
         [[ "${line}" =~ ${breaking_change_grammar_re} ]] || report_malformed_trailer "${line}"
+        check_bare_code "${line#BREAKING CHANGE:}" "${line}"
     elif [[ "${line}" =~ ${trailer_shape_re} ]]; then
         [[ "${line}" =~ ${trailer_grammar_re} ]] || report_malformed_trailer "${line}"
     elif [[ "${line}" =~ ${issue_reference_shape_re} ]]; then
@@ -313,6 +522,8 @@ while [ "${line_index}" -lt "${line_count}" ]; do
     else
         report_prose "${line}"
     fi
+    previous_shape="${shape}"
+    blank_since_previous=0
 
     # Line length
     char_len "${line}"
@@ -329,4 +540,4 @@ fi
 # Reminders for conventions that cannot be automated
 echo "Reminder: verify manually —"
 echo "  - Subject uses imperative mood (\"add feature\", not \"adds feature\")"
-echo "  - Code, filenames, and identifiers are wrapped in backticks"
+echo "  - Code this check cannot recognize, such as a class name, is in backticks"
